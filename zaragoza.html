@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaragoza — Lara e Pedro Henrique</title>
+<meta name="description" content="Zaragoza para a Lara e o Pedro Henrique: Basílica del Pilar, Aljafería, La Seo, rio Ebro, comidas típicas, áudio da cidade e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Zaragoza</h1>
+  <p class="subtitle">A capital de Aragão às margens do Ebro — para a Lara e o Pedro Henrique</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história da cidade</h2>
+    <div class="card chapter blue">
+      <h3>Zaragoza, a capital de Aragão</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/02-zaragoza.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p>Vocês chegam a <strong>Zaragoza</strong> em <strong>30 de dezembro</strong> e seguem para Barcelona no dia seguinte — uma parada curtinha, mas cheia de história. Zaragoza é a <strong>capital de Aragão</strong>, uma cidade de dois mil anos às margens do <strong>rio Ebro</strong>: foi romana, muçulmana, capital de um reino que virou império do Mediterrâneo e, hoje, é famosa pela Basílica del Pilar e pelas torres mudéjares de tijolo e cerâmica.</p>
+      <p>Em poucas horas dá para ver o essencial: o Pilar e La Seo, a Aljafería, a Puente de Piedra e as muralhas romanas — tudo perto, num passeio a pé pelo centro histórico. E, para a história do reino e de Fernando, o Católico, há uma página escondida só dela, logo abaixo.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">Pontos importantes para conhecer</h2>
+    <p style="margin:0 4px 16px">A parada é curtinha — 30 e 31 de dezembro — então estes são os pontos que contam a história de Aragão em poucas horas de passeio.</p>
+
+    <div class="card dark">
+      <span class="place-tag">Basílica del Pilar</span>
+      <figure class="photo"><img src="img/pilar.jpg" alt="Basílica del Pilar de Zaragoza às margens do rio Ebro" loading="lazy"><figcaption>A Basílica del Pilar às margens do rio Ebro, o cartão-postal de Zaragoza. Foto: Ymblanter, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>O coração de Zaragoza</h3>
+      <p>Segundo a tradição, a Virgem Maria apareceu ao apóstolo <strong>Tiago</strong> sobre um <strong>pilar</strong> de jaspe às margens do Ebro — e pediu que ali se construísse uma igreja. A basílica atual, enorme, com suas torres e cúpulas coloridas, guarda esse pilar e afrescos pintados por <strong>Goya</strong>, que nasceu pertinho dali, em Fuendetodos. É o símbolo máximo da cidade e de Aragão.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Palacio de la Aljafería</span>
+      <figure class="photo"><img src="img/aljaferia.jpg" alt="Palacio de la Aljafería em Zaragoza, com suas torres de pedra" loading="lazy"><figcaption>A Aljafería: palácio islâmico que virou residência dos reis de Aragão. Foto: Fernando, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Do palácio islâmico à sede das Cortes</h3>
+      <p>A Aljafería nasceu como palácio dos reis muçulmanos de Zaragoza, no século XI, com pátios de arcos entrelaçados que parecem renda de pedra. Depois da conquista de 1118, virou residência dos <strong>reis de Aragão</strong> — Fernando e Isabel também passaram por ali. Hoje, é a sede das <strong>Cortes de Aragón</strong>, o parlamento da região: mil anos de história no mesmo edifício.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">La Seo e o mudéjar</span>
+      <figure class="photo portrait"><img src="img/zaragoza-la-seo.jpg" alt="Abside mudéjar da catedral de La Seo, em tijolo e cerâmica azul e branca" loading="lazy"><figcaption>A abside mudéjar de La Seo: tijolo e cerâmica desenhando geometrias. Foto: Zarateman, CC0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A outra catedral</h3>
+      <p>Zaragoza tem duas catedrais: além do Pilar, a <strong>La Seo</strong>, a poucos passos dali, mistura estilos de séculos — e sua parede externa de tijolo com cerâmica colorida é obra-prima da arte <strong>mudéjar</strong>, a arte dos muçulmanos que permaneceram sob domínio cristão, típica de Aragão e Patrimônio Mundial.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">Ebro, ponte e muralhas</span>
+      <figure class="photo"><img src="img/zaragoza-muralhas-romanas.jpg" alt="Muralhas romanas de Caesaraugusta, em Zaragoza" loading="lazy"><figcaption>As muralhas romanas da antiga Caesaraugusta. Foto: Tramullas, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Dois mil anos em uma caminhada</h3>
+      <ul>
+        <li><strong>Puente de Piedra</strong> — a ponte de pedra sobre o rio <strong>Ebro</strong>, com a vista clássica para o Pilar.</li>
+        <li><strong>Muralhas romanas</strong> — restos da antiga <strong>Caesaraugusta</strong>, a cidade fundada pelos romanos em homenagem ao imperador Augusto.</li>
+        <li><strong>Torres mudéjares</strong> — os campanários de tijolo decorado espalhados pelo centro histórico.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="historia-especial">
+    <h2 id="historia-especial">Uma história especial</h2>
+    <div class="card dark">
+      <h3>Goya, o rapaz de Fuendetodos que pintou no Pilar</h3>
+      <p><strong>Francisco de Goya</strong> nasceu em <strong>1746</strong> em Fuendetodos, uma vilinha a poucos quilômetros de Zaragoza, e aprendeu a pintar na cidade. Ainda jovem, recebeu a encomenda dos sonhos: pintar afrescos nas cúpulas da <strong>Basílica del Pilar</strong>, o templo mais importante de Aragão.</p>
+      <p>Mas o sonho teve atritos: o projeto era supervisionado pelo cunhado, Francisco Bayeu, pintor da corte, e o jovem Goya não aceitava bem correções no seu trabalho. Houve discussões, cartas e mágoas — e, mesmo assim, os afrescos ficaram: olhem para cima dentro da basílica e procurem a cúpula <em>Regina Martyrum</em>, pintada por ele em 1780–1781.</p>
+      <p>Anos depois, Goya se tornaria o pintor mais famoso da Espanha. Mas foi em Zaragoza, na basílica da sua terra, que o rapaz de Fuendetodos mostrou pela primeira vez do que era capaz. Quando vocês entrarem no Pilar, lembrem-se de olhar para o teto. 🎨</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="destaque">
+    <h2 id="destaque">Para continuar a história</h2>
+    <div class="card green">
+      <span class="place-tag">Destaque · Página escondida</span>
+      <h3>O Reino de Aragão e Fernando, o Católico</h3>
+      <p>Zaragoza foi a capital de um reino que cresceu dos Pireneus até dominar o Mediterrâneo — e o rei mais famoso dele, <strong>Fernando II de Aragão</strong>, é, segundo a história da família, ancestral do Pedro Henrique. É a história que a Lara tanto queria conhecer: o reino, o casamento com Isabel, o filho que Fernando teve antes do casamento e muito mais.</p>
+      <a class="link-btn" href="aragao.html">Conhecer a história do Reino de Aragão →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quadro-informativo">
+    <h2 id="quadro-informativo">Quadro informativo</h2>
+    <div class="card dark">
+      <h3>Zaragoza em resumo</h3>
+      <ul>
+        <li><strong>Habitantes:</strong> cerca de 686 mil (município)</li>
+        <li><strong>Língua:</strong> espanhol</li>
+        <li><strong>Moeda:</strong> euro (€)</li>
+        <li><strong>Origem histórica:</strong> fundada pelos romanos como Caesaraugusta, em homenagem ao imperador Augusto, e capital histórica de Aragão.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="comidas-tipicas">
+    <h2 id="comidas-tipicas">Comidas típicas</h2>
+
+    <div class="card green">
+      <span class="place-tag">Ternasco de Aragão</span>
+      <figure class="photo"><img src="img/zaragoza-comida-ternasco.jpg" alt="Paleta de ternasco assada e dourada, servida com batatas" loading="lazy"><figcaption>Paleta de ternasco assada, com batatas. Foto: Willtron, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>O cordeiro assado de Aragão</h3>
+      <p>Cordeiro jovem aragonês, assado lentamente até a pele dourar e ficar crocante. É o prato de carne mais emblemático da região, muitas vezes servido com batatas.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">Borrajas</span>
+      <figure class="photo"><img src="img/zaragoza-comida-borrajas.jpg" alt="Prato de borrajas cozidas com batatas, ao lado de uma galheta de azeite" loading="lazy"><figcaption>Borrajas cozidas com batatas, prontas para regar com azeite. Foto: Xufanc, CC BY-SA 3.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A verdura verde de Zaragoza</h3>
+      <p>Talos verdes cozidos e servidos com um fio de azeite, frequentemente acompanhados de batatas. É uma verdura muito típica de Aragão e pouco comum fora da região.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">Frutas de Aragón</span>
+      <figure class="photo"><img src="img/zaragoza-comida-frutas-de-aragon.jpg" alt="Frutas de Aragón embaladas em papéis coloridos, com placa escrita à mão" loading="lazy"><figcaption>Frutas de Aragón em seus papéis coloridos. Foto: Jose Felix, CC BY 2.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Frutas cristalizadas com chocolate</h3>
+      <p>Pedaços de frutas cristalizadas cobertos de chocolate, embalados um a um em papéis coloridos. São o doce clássico de Zaragoza para provar e levar de lembrança.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz de Zaragoza</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre Zaragoza e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="#">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var questions = [
+    {
+        "q": "Em que dias Lara e Pedro Henrique ficam em Zaragoza?",
+        "options": [
+            "29 e 30 de dezembro",
+            "30 e 31 de dezembro",
+            "1 e 2 de janeiro",
+            "5 e 6 de janeiro"
+        ],
+        "answer": 1,
+        "note": "A parada é curtinha: chegam em 30 e seguem para Barcelona em 31 de dezembro."
+    },
+    {
+        "q": "Qual rio passa por Zaragoza?",
+        "options": [
+            "O Tejo",
+            "O Douro",
+            "O Ebro",
+            "O Guadalquivir"
+        ],
+        "answer": 2,
+        "note": "O Ebro é o rio da Basílica del Pilar e da Puente de Piedra."
+    },
+    {
+        "q": "Segundo a tradição, a quem a Virgem Maria apareceu sobre um pilar em Zaragoza?",
+        "options": [
+            "A Santo Antônio",
+            "A São Pedro",
+            "Ao rei Afonso I",
+            "Ao apóstolo Tiago"
+        ],
+        "answer": 3,
+        "note": "A tradição conta que a Virgem apareceu ao apóstolo Tiago às margens do Ebro."
+    },
+    {
+        "q": "Qual pintor famoso fez afrescos na Basílica del Pilar?",
+        "options": [
+            "Velázquez",
+            "El Greco",
+            "Goya",
+            "Picasso"
+        ],
+        "answer": 2,
+        "note": "Francisco de Goya, nascido em Fuendetodos, pertinho de Zaragoza, pintou nas cúpulas do Pilar."
+    },
+    {
+        "q": "Onde nasceu Goya?",
+        "options": [
+            "Em Zaragoza",
+            "Em Fuendetodos",
+            "Em Madrid",
+            "Em Barcelona"
+        ],
+        "answer": 1,
+        "note": "Goya nasceu em Fuendetodos, a poucos quilômetros de Zaragoza — e voltou para pintar no Pilar."
+    },
+    {
+        "q": "A Aljafería foi palácio de quem, originalmente?",
+        "options": [
+            "Dos romanos",
+            "Dos reis de Castela",
+            "Dos reis muçulmanos de Zaragoza",
+            "Dos visigodos"
+        ],
+        "answer": 2,
+        "note": "Construída no século XI pelos reis muçulmanos; depois virou residência dos reis de Aragão."
+    },
+    {
+        "q": "O que funciona hoje na Aljafería?",
+        "options": [
+            "Um hotel",
+            "As Cortes de Aragón",
+            "A estação de trem",
+            "Um mercado"
+        ],
+        "answer": 1,
+        "note": "Hoje ela abriga as Cortes de Aragón, o parlamento da região."
+    },
+    {
+        "q": "Zaragoza tem duas catedrais. Quais são?",
+        "options": [
+            "Pilar e La Seo",
+            "La Seo e Santo Tomé",
+            "Pilar e Santa María la Blanca",
+            "La Seo e Alcázar"
+        ],
+        "answer": 0,
+        "note": "A Basílica del Pilar e La Seo ficam a poucos passos uma da outra."
+    },
+    {
+        "q": "O que é a arte mudéjar, tão típica de Zaragoza?",
+        "options": [
+            "Arte romana",
+            "Arte dos muçulmanos sob domínio cristão",
+            "Pintura renascentista",
+            "Arte visigoda"
+        ],
+        "answer": 1,
+        "note": "Tijolo e cerâmica colorida em geometrias: o mudéjar aragonês é Patrimônio Mundial."
+    },
+    {
+        "q": "Como se chamava Zaragoza na época romana?",
+        "options": [
+            "Tarraco",
+            "Hispalis",
+            "Caesaraugusta",
+            "Emerita Augusta"
+        ],
+        "answer": 2,
+        "note": "Caesaraugusta, em homenagem ao imperador Augusto — daí o nome Zaragoza."
+    },
+    {
+        "q": "Em homenagem a qual imperador foi fundada Caesaraugusta?",
+        "options": [
+            "Júlio César",
+            "Augusto",
+            "Trajano",
+            "Constantino"
+        ],
+        "answer": 1,
+        "note": "Augusto, o primeiro imperador romano; as muralhas da cidade dele ainda estão lá."
+    },
+    {
+        "q": "Qual é a ponte de pedra clássica sobre o Ebro, com vista para o Pilar?",
+        "options": [
+            "Puente de Piedra",
+            "Ponte de Alcântara",
+            "Ponte de São Martinho",
+            "Puente del Tercer Milenio"
+        ],
+        "answer": 0,
+        "note": "A Puente de Piedra é o mirante clássico para fotografar a basílica."
+    },
+    {
+        "q": "Quem conquistou Zaragoza em 1118 e fez dela capital de Aragão?",
+        "options": [
+            "Fernando II",
+            "Jaime I",
+            "Afonso I, o Batalhador",
+            "Ramiro I"
+        ],
+        "answer": 2,
+        "note": "Afonso I, o Batalhador, tomou a cidade em 1118."
+    },
+    {
+        "q": "Quantos habitantes tem Zaragoza, aproximadamente?",
+        "options": [
+            "86 mil",
+            "686 mil",
+            "1,7 milhão",
+            "3,4 milhões"
+        ],
+        "answer": 1,
+        "note": "Cerca de 686 mil habitantes no município — é a capital de Aragão."
+    },
+    {
+        "q": "Qual é a moeda usada em Zaragoza?",
+        "options": [
+            "Florim",
+            "Libra",
+            "Euro",
+            "Peseta"
+        ],
+        "answer": 2,
+        "note": "Euro, como em toda a Espanha."
+    },
+    {
+        "q": "O que é o ternasco de Aragão?",
+        "options": [
+            "Um doce de chocolate",
+            "Cordeiro jovem assado",
+            "Uma verdura verde",
+            "Um queijo"
+        ],
+        "answer": 1,
+        "note": "Cordeiro aragonês assado lentamente, prato emblemático da região."
+    },
+    {
+        "q": "O que são as borrajas?",
+        "options": [
+            "Frutas cristalizadas",
+            "Um tipo de massa",
+            "Talos verdes cozidos com azeite",
+            "Um vinho"
+        ],
+        "answer": 2,
+        "note": "Uma verdura muito típica de Aragão, servida cozida com um fio de azeite."
+    },
+    {
+        "q": "O que são as Frutas de Aragón?",
+        "options": [
+            "Frutas frescas do mercado",
+            "Frutas cristalizadas cobertas de chocolate",
+            "Um licor de frutas",
+            "Uma salada de frutas"
+        ],
+        "answer": 1,
+        "note": "O doce clássico de Zaragoza, embalado um a um em papéis coloridos."
+    },
+    {
+        "q": "Quando são as Fiestas del Pilar, a grande festa de Zaragoza?",
+        "options": [
+            "Em outubro",
+            "No Natal",
+            "Na Páscoa",
+            "Em agosto"
+        ],
+        "answer": 0,
+        "note": "As festas em honra à Virgem do Pilar acontecem em outubro, com a Ofrenda de Flores."
+    },
+    {
+        "q": "Que grande exposição internacional Zaragoza recebeu em 2008?",
+        "options": [
+            "Uma Olimpíada",
+            "A Expo 2008, sobre água",
+            "Uma feira de livros",
+            "Um mundial de futebol"
+        ],
+        "answer": 1,
+        "note": "A Expo Zaragoza 2008, dedicada à água, deixou pontes e pavilhões junto ao Ebro."
+    },
+    {
+        "q": "Quem foi arcebispo de Zaragoza por mais de 40 anos, com sede em La Seo?",
+        "options": [
+            "Fernando II",
+            "Afonso de Aragão, filho de Fernando",
+            "Goya",
+            "Jaime I"
+        ],
+        "answer": 1,
+        "note": "Afonso, o filho que Fernando teve antes do casamento — a história completa está na página de Aragão."
+    }
+];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = "Perfeito! Vocês já podem guiar o passeio por Zaragoza. 👑";
+    } else if (score >= 16) {
+      msg = "Muito bem! O Pilar e a Aljafería vão fazer ainda mais sentido agora.";
+    } else if (score >= 11) {
+      msg = "Bom começo! Ouçam a história da cidade no caminho e tentem outra vez.";
+    } else {
+      msg = "Zaragoza guarda dois mil anos mesmo. Ouçam o áudio com calma e joguem de novo!";
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+
+</script>
+
+</body>
+</html>
