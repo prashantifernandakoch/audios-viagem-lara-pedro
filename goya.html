@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Francisco Goya — Lara e Pedro Henrique</title>
+<meta name="description" content="A história de Francisco Goya para a Lara e o Pedro Henrique: de Fuendetodos e do Pilar de Zaragoza à corte de Madrid, às Pinturas Negras e ao exílio em Bordeaux, com áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Francisco Goya</h1>
+  <p class="subtitle">O rapaz de Fuendetodos que pintou reis, majas e pesadelos — de Zaragoza a Madrid</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca-goya">
+    <h2 id="ouca-goya">🎧 Ouça a história de Francisco Goya</h2>
+    <div class="card chapter blue">
+      <h3>De Fuendetodos aos pesadelos: a vida de Goya</h3>
+      <p class="meta">A história completa, para ouvir com calma no caminho · ~5 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/goya-historia.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p>Lara, Pedro Henrique: <strong>Francisco Goya</strong> é o fio que liga duas paradas da viagem de vocês. Ele nasceu pertinho de <strong>Zaragoza</strong>, pintou no teto da <strong>Basílica del Pilar</strong> ainda jovem e, décadas depois, virou o pintor mais famoso da <strong>corte de Madrid</strong> — e o autor dos quadros mais arrepiantes do <strong>Museu do Prado</strong>. 🎨</p>
+      <p>Nesta página está a história dele inteira: o rapaz teimoso de Aragão, o pintor dos reis, o surdo que enxergava tudo e o velhinho exilado que pintou pesadelos nas paredes de casa.</p>
+      <a class="link-btn" href="zaragoza.html">Ver a página de Zaragoza →</a>
+      <a class="link-btn" href="madrid.html">Ver a página de Madrid →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="fuendetodos">
+    <h2 id="fuendetodos">De Fuendetodos ao teto do Pilar</h2>
+    <div class="card">
+      <figure class="photo portrait"><img src="img/goya-autorretrato.jpg" alt="Autorretrato de Francisco Goya, já mais velho, de casaco escuro" loading="lazy"><figcaption>Autorretrato de Goya (1815), já surdo e consagrado. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p><strong>Francisco de Goya y Lucientes</strong> nasceu em <strong>1746</strong> em <strong>Fuendetodos</strong>, uma aldeiazinha a poucos quilômetros de Zaragoza. O pai era <strong>dourador</strong> — artesão que aplicava folha de ouro em altares — e o menino aprendeu desenho em Zaragoza, a cidade que vocês conhecem em 30 e 31 de dezembro.</p>
+      <p>Jovem e ambicioso, Goya tentou a sorte em Madrid, viajou à Itália e voltou para Aragão para a encomenda dos sonhos: pintar afrescos nas cúpulas da <strong>Basílica del Pilar</strong>, o templo mais importante da sua terra. O afresco dele, <strong><em>Regina Martyrum</em></strong> (Rainha dos Mártires, 1780–1781), continua lá no teto.</p>
+      <figure class="photo"><img src="img/goya-pilar.jpg" alt="Cúpula Regina Martyrum, pintada por Goya, no teto da Basílica del Pilar" loading="lazy"><figcaption>A cúpula <em>Regina Martyrum</em> no Pilar: quando entrarem na basílica, olhem para o teto. Foto: José Luis Filpo Cabana, CC BY 4.0 (Wikimedia Commons).</figcaption></figure>
+      <p>Mas o sonho teve atritos: o projeto era supervisionado pelo cunhado, <strong>Francisco Bayeu</strong>, pintor da corte e irmão da esposa de Goya, <strong>Josefa</strong>. O jovem Goya não aceitava bem correções no seu trabalho — houve discussões, cartas atravessadas e mágoas de família. Mesmo assim, o afresco ficou: foi em Zaragoza, na basílica da sua terra, que o rapaz de Fuendetodos mostrou pela primeira vez do que era capaz.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="corte">
+    <h2 id="corte">Pintor da corte — e a surdez que mudou tudo</h2>
+    <div class="card green">
+      <p>De volta a Madrid, Goya não parou de subir: pintou tapeçarias para os palácios reais, retratos da nobreza e, em <strong>1799</strong>, virou o <strong>primeiro pintor da corte do rei Carlos IV</strong>. O retrato que ele fez da família real é famoso até hoje: o rei e a rainha aparecem sem nenhum retoque, com todos os defeitos à mostra. Muita gente se pergunta como ele teve coragem de pintar os patrões daquele jeito — e como eles aceitaram.</p>
+      <p>Mas a vida dele já tinha virado do avesso antes disso: em <strong>1792</strong>, uma <strong>doença misteriosa</strong> quase o matou e o deixou <strong>completamente surdo</strong> para o resto da vida. Isolado do mundo dos sons, Goya passou a olhar a sociedade com olhos ainda mais afiados — e a pintura dele nunca mais foi a mesma.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="caprichos-majas">
+    <h2 id="caprichos-majas">Caprichos, Majas e a Inquisição</h2>
+    <div class="card blue">
+      <figure class="photo"><img src="img/goya-maja-vestida.jpg" alt="La maja vestida, de Goya: mulher reclinada de roupa branca, olhando para o espectador" loading="lazy"><figcaption><em>La maja vestida</em> (c. 1800): a mesma pose e o mesmo olhar direto da irmã desnuda. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Em <strong>1799</strong>, Goya publicou <strong><em>Los Caprichos</em></strong>: 80 gravuras que zombavam da ignorância, dos casamentos por interesse, dos frades e dos poderosos. A mais famosa mostra um homem dormindo sobre a mesa, cercado de corujas, com a legenda <em>“o sono da razão produz monstros”</em>. A sátira era tão afiada que ele logo tirou a obra de venda, com medo de represálias.</p>
+      <p>Da mesma época são as duas <strong>Majas</strong>: a <strong>vestida</strong> e a <strong>desnuda</strong> — o mesmo corpo, a mesma pose reclinada, o mesmo olhar direto para quem olha, uma com roupa e outra sem. A desnuda era escandalosa para a Espanha da época: anos depois, a <strong>Inquisição</strong> chamou Goya para se explicar sobre aquela nudez tão direta. Ele escapou, mas o quadro ficou guardado a sete chaves por muito tempo. Hoje, as duas irmãs estão lado a lado no Prado.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="guerra">
+    <h2 id="guerra">2 e 3 de maio de 1808: o quadro que inventou a pintura moderna</h2>
+    <div class="card">
+      <figure class="photo"><img src="img/goya-3-maio.jpg" alt="O Três de Maio de 1808, de Goya: homem de camisa branca diante do pelotão de fuzilamento francês" loading="lazy"><figcaption><em>O Três de Maio de 1808</em> (1814): a lanterna no chão, o homem de camisa branca e o pelotão sem rosto. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Em <strong>1808</strong>, as tropas de <strong>Napoleão</strong> ocuparam a Espanha e o povo de Madrid se revoltou no dia <strong>2 de maio</strong>. No dia seguinte, os franceses <strong>fuzilaram os revoltosos</strong> em massa. Goya viveu aqueles anos de guerra e, em 1814, pintou a cena em <strong><em>O Três de Maio de 1808</em></strong>: um homem de camisa branca, de braços abertos diante do pelotão, iluminado por uma lanterna no chão, com os corpos dos já executados aos seus pés.</p>
+      <p>É considerado o <strong>primeiro quadro moderno da história</strong>: não há heróis, glória nem deuses — só o horror, pintado do lado das vítimas. Goya ainda fez uma série inteira de gravuras sobre o tema, <strong><em>Os Desastres da Guerra</em></strong>, tão cruas que só foram publicadas décadas depois da morte dele. No Prado, fiquem um tempo diante do Três de Maio: ele é enorme, e de perto arrepia.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pinturas-negras">
+    <h2 id="pinturas-negras">As Pinturas Negras e o Saturno</h2>
+    <div class="card dark">
+      <figure class="photo portrait"><img src="img/goya-saturno.jpg" alt="Saturno devorando o filho, de Goya: o deus de olhos arregalados comendo o corpo do filho" loading="lazy"><figcaption><em>Saturno devorando o filho</em> (1819–1823), uma das Pinturas Negras da Quinta del Sordo. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Já velho, surdo e desiludido com a política espanhola, Goya se retirou para uma casa nos arredores de Madrid, a <strong>Quinta del Sordo</strong> — a “casa do surdo”. Nas paredes da sala de jantar, <strong>só para ele mesmo</strong>, sem encomenda de ninguém, pintou as chamadas <strong>Pinturas Negras</strong>: cenas escuras e estranhas, quase pesadelos, que ninguém era para ver.</p>
+      <p>A mais famosa é <strong><em>Saturno devorando o filho</em></strong>: o deus do tempo, de olhos arregalados, comendo o próprio filho para não ser destronado por ele, como dizia a profecia. É uma imagem que ninguém esquece depois de ver — e que hoje, transferida das paredes para telas, está no Prado.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="exilio">
+    <h2 id="exilio">Exílio em Bordeaux e o descanso sob a luz</h2>
+    <div class="card green">
+      <p>Em <strong>1824</strong>, com a Espanha outra vez nas mãos de um rei absolutista, Goya — já com <strong>78 anos</strong> — se exilou em <strong>Bordeaux</strong>, na França. Longe de casa, continuou pintando e desenhando até morrer, em <strong>1828</strong>, com <strong>82 anos</strong>. Um desenho famoso dessa fase mostra um ancião de bengalas com a legenda: <em>“Ainda aprendo”</em>.</p>
+      <p>Muito tempo depois, os restos dele foram levados de volta para Madrid e enterrados na ermida de <strong>San Antonio de la Florida</strong> — justamente <strong>sob os afrescos alegres e luminosos</strong> que ele tinha pintado na juventude. O pintor dos pesadelos descansa debaixo da sua pintura mais luminosa. 🌤️</p>
+    </div>
+    <div class="card dark">
+      <h3>Goya em sete datas</h3>
+      <ul class="timeline">
+        <li><span class="year">1746</span><span class="what">Nasce em Fuendetodos, pertinho de Zaragoza.</span></li>
+        <li><span class="year">1780</span><span class="what">Pinta o afresco Regina Martyrum no teto do Pilar — e briga com o cunhado Bayeu.</span></li>
+        <li><span class="year">1792</span><span class="what">Uma doença misteriosa o deixa completamente surdo.</span></li>
+        <li><span class="year">1799</span><span class="what">Vira primeiro pintor da corte de Carlos IV e publica Los Caprichos.</span></li>
+        <li><span class="year">1808</span><span class="what">A revolta de Madrid contra Napoleão: 2 e 3 de maio, que ele pintará em 1814.</span></li>
+        <li><span class="year">1819</span><span class="what">Na Quinta del Sordo, pinta as Pinturas Negras, incluindo o Saturno.</span></li>
+        <li><span class="year">1828</span><span class="what">Morre exilado em Bordeaux, aos 82 anos, ainda pintando.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">O que ver na viagem</h2>
+    <div class="card green">
+      <span class="place-tag">Zaragoza · 30 e 31 de dezembro</span>
+      <h3>O teto do Pilar e o Museo Goya</h3>
+      <p>Na <strong>Basílica del Pilar</strong>, olhem para o teto e procurem a cúpula <strong><em>Regina Martyrum</em></strong>, o afresco do jovem Goya que brigou com o cunhado. E no centro da cidade, o <strong>Museo Goya</strong> guarda as séries de gravuras dele — <em>Caprichos</em>, <em>Desastres da Guerra</em>, <em>Tauromaquia</em> e <em>Disparates</em> — para ver de pertinho, linha por linha.</p>
+      <a class="link-btn" href="zaragoza.html">Pontos importantes de Zaragoza →</a>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Madrid · gran finale</span>
+      <h3>O Prado inteiro de Goya</h3>
+      <p>No <strong>Museu do Prado</strong> está a maior coleção de Goya do mundo: <strong><em>O Três de Maio</em></strong>, as duas <strong>Majas</strong>, a família de Carlos IV e as <strong>Pinturas Negras</strong>, com o <strong>Saturno</strong>. Se sobrar tempo, a ermida de <strong>San Antonio de la Florida</strong>, onde ele está enterrado sob os próprios afrescos, é um passeio lindo e tranquilo.</p>
+      <a class="link-btn" href="madrid.html">Pontos importantes de Madrid →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="destaque">
+    <h2 id="destaque">Para continuar a história</h2>
+    <div class="card green">
+      <span class="place-tag">Destaque · Página escondida</span>
+      <h3>O Reino de Aragão e Fernando, o Católico</h3>
+      <p>Goya nasceu na terra de Aragão — o reino que cresceu dos Pireneus até dominar o Mediterrâneo e cujo rei mais famoso, <strong>Fernando II</strong>, é, segundo a história da família, ancestral do Pedro Henrique. É a história que a Lara tanto queria conhecer.</p>
+      <a class="link-btn" href="aragao.html">Conhecer a história do Reino de Aragão →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz do Goya</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre o rapaz de Fuendetodos que pintou reis e pesadelos — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="zaragoza.html">← Voltar para Zaragoza</a> · <a href="madrid.html">Madrid →</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+
+var questions = [
+    { q:"Em que vilinha, pertinho de Zaragoza, nasceu Francisco Goya em 1746?", options:["Sos del Rey Católico","Fuendetodos","Calatayud","Teruel"], answer:1, note:"Goya nasceu em Fuendetodos, em Aragão, e aprendeu a pintar em Zaragoza — a parada de vocês em 30 e 31 de dezembro." },
+    { q:"Qual era o ofício do pai de Goya?", options:["Pintor da corte","Ferreiro","Dourador de altares","Escultor"], answer:2, note:"O pai era dourador: aplicava folha de ouro em altares e retábulos. A arte era o ofício da família." },
+    { q:"Como se chama o afresco que o jovem Goya pintou numa cúpula da Basílica del Pilar?", options:["Regina Martyrum","Las Meninas","Los Caprichos","A Maja Vestida"], answer:0, note:"Regina Martyrum, Rainha dos Mártires, pintado em 1780–1781. No Pilar, olhem para o teto e procurem a cúpula dele." },
+    { q:"Com quem Goya teve atritos durante os afrescos do Pilar?", options:["Com o rei Carlos IV","Com o cunhado, Francisco Bayeu","Com Velázquez","Com Napoleão"], answer:1, note:"O projeto era supervisionado pelo cunhado, Francisco Bayeu, pintor da corte — e o jovem Goya não aceitava bem correções." },
+    { q:"Em 1799, Goya virou o primeiro pintor da corte de qual rei?", options:["Felipe II","Fernando II de Aragão","Carlos IV","Felipe V"], answer:2, note:"Carlos IV o nomeou primer pintor de cámara em 1799 — o topo da carreira de um pintor na Espanha." },
+    { q:"O retrato da família de Carlos IV, pintado por Goya, é famoso por quê?", options:["Por esconder o rei atrás de uma cortina","Por mostrar a família real sem retoques, com todos os defeitos","Por ter sido pintado em um dia","Por ser todo em preto e branco"], answer:1, note:"Goya pintou os patrões sem lisonja nenhuma — e eles aceitaram. Até hoje todo mundo se pergunta como." },
+    { q:"O que aconteceu com Goya depois de uma doença misteriosa, em 1792?", options:["Ele perdeu a visão","Ele ficou completamente surdo","Ele parou de pintar por dez anos","Ele se mudou para a Itália"], answer:1, note:"A doença quase o matou e o deixou surdo para o resto da vida. A surdez afiou ainda mais o olhar dele sobre a sociedade." },
+    { q:"Como se chama a série de gravuras em que Goya zombou da ignorância e dos poderosos?", options:["Los Caprichos","As Pinturas Negras","Las Majas","A Tauromaquia"], answer:0, note:"Los Caprichos (1799): 80 gravuras de sátira social. A mais famosa mostra um homem dormindo sobre a mesa — 'o sono da razão produz monstros'." },
+    { q:"Qual é a relação entre La maja vestida e La maja desnuda?", options:["São mãe e filha","Mesma pose e mesmo corpo: uma com roupa, outra sem","Foram pintadas por artistas diferentes","A vestida é uma cópia feita séculos depois"], answer:1, note:"As duas Majas têm a mesma pose e o mesmo olhar direto. A desnuda causou escândalo — e as duas estão hoje no Prado." },
+    { q:"Quem chamou Goya para se explicar sobre a nudez da Maja desnuda?", options:["O rei Carlos IV","A Inquisição","O cunhado Bayeu","A Academia de Belas-Artes"], answer:1, note:"Anos depois de pintá-la, a Inquisição o interrogou sobre a obra. Goya escapou, mas o quadro ficou guardado a sete chaves por muito tempo." },
+    { q:"O que aconteceu em Madrid no dia 2 de maio de 1808?", options:["A coroação de Carlos IV","A revolta do povo contra a ocupação francesa de Napoleão","A inauguração do Museu do Prado","O casamento de Fernando e Isabel"], answer:1, note:"O povo de Madrid se levantou contra as tropas de Napoleão. No dia seguinte, os franceses fuzilaram os revoltosos." },
+    { q:"Em O Três de Maio de 1808, o que ilumina a cena do fuzilamento?", options:["A lua cheia","Uma lanterna no chão","Tochas dos soldados","O nascer do sol"], answer:1, note:"Uma lanterna cúbica no chão ilumina o homem de camisa branca, de braços abertos diante do pelotão — sem heróis, só o horror." },
+    { q:"Como se chamava a casa onde Goya, já velho, pintou as Pinturas Negras nas paredes?", options:["Quinta del Sordo","Palacio de la Aljafería","Casa de Pilatos","Villa Medici"], answer:0, note:"A Quinta del Sordo, a 'casa do surdo', nos arredores de Madrid. Ele pintou nas paredes da sala de jantar, só para ele mesmo." },
+    { q:"Na Pintura Negra mais famosa, por que Saturno devora o próprio filho?", options:["Por fome, depois de uma guerra","Para não ser destronado por ele, como dizia uma profecia","Por ordem de Júpiter","Para protegê-lo de um monstro"], answer:1, note:"Segundo o mito, Saturno temia a profecia de que um filho o destronaria — e devorava os filhos ao nascer. Os olhos arregalados dele ninguém esquece." },
+    { q:"Para qual cidade francesa Goya se exilou em 1824, já com 78 anos?", options:["Paris","Bordeaux","Marselha","Lyon"], answer:1, note:"Bordeaux, onde ele continuou pintando até o fim — e onde morreu em 1828, com 82 anos." },
+    { q:"Onde os restos de Goya descansam hoje, em Madrid?", options:["Na catedral de La Almudena","No Museu do Prado","Na ermida de San Antonio de la Florida, sob os afrescos que ele pintou","Na Plaza Mayor"], answer:2, note:"Sob os afrescos alegres da juventude dele. O pintor dos pesadelos descansa debaixo da sua pintura mais luminosa." },
+    { q:"Com quantos anos Goya morreu?", options:["62 anos","72 anos","82 anos","92 anos"], answer:2, note:"82 anos — e pintando até o fim. Um desenho famoso da velhice dele mostra um ancião de bengalas com a legenda: 'Ainda aprendo'." },
+    { q:"Como se chamava a esposa de Goya, irmã do cunhado com quem ele brigou no Pilar?", options:["Josefa Bayeu","Aldonza Ruiz de Ivorra","Isabel de Castela","Germana de Foix"], answer:0, note:"Josefa Bayeu. Dos muitos filhos do casal, só Javier chegou à idade adulta — a mortalidade infantil da época era brutal." },
+    { q:"Além de Los Caprichos, que outra série de gravuras Goya fez sobre os horrores da guerra contra Napoleão?", options:["Os Desastres da Guerra","As Quatro Estações","Os Triunfos","As Metamorfoses"], answer:0, note:"Los Desastres de la Guerra: gravuras cruas sobre a invasão francesa, publicadas só décadas depois da morte dele." },
+    { q:"Em Zaragoza, onde vocês podem ver de perto as gravuras de Goya?", options:["Na Aljafería","No Museo Goya","Na catedral de La Seo","Nas muralhas romanas"], answer:1, note:"O Museo Goya, no centro de Zaragoza, guarda as séries de gravuras dele: Caprichos, Desastres, Tauromaquia e Disparates." },
+    { q:"Em qual museu de Madrid estão O Três de Maio, as Majas e o Saturno?", options:["Museu Reina Sofía","Museu Thyssen","Museu do Prado","Museu Sorolla"], answer:2, note:"O Prado guarda a maior coleção de Goya do mundo — é a parada obrigatória de vocês no gran finale da viagem." }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita ao Pilar e ao Prado. 🎨';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Goya aprovaria — o Pilar e o Prado vão fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam a história do Goya e tentem outra vez.';
+    } else {
+      msg = 'A vida do Goya foi longa e intensa mesmo — 82 anos! Releiam com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antoni Gaudí — Lara e Pedro Henrique</title>
+<meta name="description" content="A história de Antoni Gaudí para a Lara e o Pedro Henrique: da Casa Vicens à Sagrada Família, o arquiteto da natureza, e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Antoni Gaudí</h1>
+  <p class="subtitle">O arquiteto que plantava prédios — e fez de Barcelona uma floresta de pedra</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca-gaudi">
+    <h2 id="ouca-gaudi">🎧 Ouça a história de Gaudí</h2>
+    <div class="card chapter blue">
+      <h3>Antoni Gaudí, o arquiteto da natureza</h3>
+      <p class="meta">A história completa, com detalhes, para ouvir com calma · ~4:30 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/gaudi-historia.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p>Esta é a página do <strong>Antoni Gaudí</strong> (1852–1926), o arquiteto que vocês vão encontrar em quase toda esquina de Barcelona: na basílica que ainda cresce, na casa do dragão, no parque da salamandra e na “pedreira” ondulada do Passeig de Gràcia. 🦎</p>
+      <p>Os pontos da cidade — Bairro Gótico, Montjuïc, Tibidabo, comidas típicas e o áudio de Barcelona — estão na página da cidade:</p>
+      <a class="link-btn" href="barcelona.html">Ver a página de Barcelona →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="biografia">
+    <h2 id="biografia">Um louco ou um gênio?</h2>
+    <div class="card">
+      <figure class="photo portrait"><img src="img/gaudi-retrato.jpg" alt="Retrato do jovem Antoni Gaudí, em 1878, ano de sua formatura" loading="lazy"><figcaption>Antoni Gaudí em 1878, aos 26 anos, no ano em que se formou arquiteto. Foto: Pau Audouard, domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Gaudí nasceu em <strong>1852</strong>, em <strong>Reus</strong>, na Catalunha, filho de um <strong>caldeireiro</strong> — artesão que trabalhava o cobre. Na oficina do pai, vendo chapas de metal virarem formas curvas, ele aprendeu a pensar em três dimensões. Criança de saúde frágil, passava longas temporadas no campo, observando plantas, insetos e pedras: essa natureza da infância nunca mais saiu da obra dele.</p>
+      <p>Jovem, mudou-se para <strong>Barcelona</strong> e formou-se arquiteto em <strong>1878</strong>. Conta a lenda que o diretor da escola, ao entregar o diploma, teria dito: <em>não sei se demos o título a um louco ou a um gênio</em>. O tempo mostrou que era um gênio — teimoso, que não aceitava uma linha reta se a natureza pudesse resolver melhor.</p>
+      <p>O grande encontro da vida dele foi com <strong>Eusebi Güell</strong>, industrial riquíssimo que virou seu <strong>mecenas</strong> e bancou quase tudo: o Palau Güell, a cripta da Colònia Güell e o Park Güell. Com essa liberdade, Gaudí virou o nome maior do <strong>modernismo catalão</strong>, movimento que buscava uma arquitetura própria da Catalunha, cheia de cor, artesanato e identidade.</p>
+      <p>Na <strong>Casa Vicens</strong> (1883–1885), sua primeira obra importante, ele já misturava azulejos coloridos, tijolos e formas orientais como ninguém. Depois vieram o <strong>Park Güell</strong> (1900–1914), a <strong>Casa Batlló</strong> (1904–1906) e a <strong>Casa Milà, a La Pedrera</strong> (1906–1912) — e, acima de tudo, a <strong>Sagrada Família</strong>, que ele assumiu em <strong>1883</strong>, aos 31 anos, e à qual dedicou os últimos 43 anos de vida. Ela segue <strong>inacabada</strong> até hoje, mais de 140 anos depois do início, seguindo os modelos e desenhos que ele deixou.</p>
+      <p>Nos últimos anos, Gaudí vivia quase como um monge: dormia numa caminha dentro da oficina da Sagrada Família, com roupas gastas, só pensando na obra. Em <strong>7 de junho de 1926</strong>, foi <strong>atropelado por um bonde</strong> em Barcelona e, como parecia um mendigo, ninguém o reconheceu: os taxistas se recusavam a levá-lo, com medo de não receber, e ele foi parar num hospital de pobres. Morreu três dias depois, aos 73 anos. Barcelona parou para o enterro, e ele foi sepultado na <strong>cripta da própria Sagrada Família</strong>, debaixo da obra que sonhou.</p>
+    </div>
+    <div class="card dark">
+      <h3>Gaudí em sete datas</h3>
+      <ul class="timeline">
+        <li><span class="year">1852</span><span class="what">Nasce em Reus, filho de um caldeireiro catalão.</span></li>
+        <li><span class="year">1878</span><span class="what">Forma-se arquiteto em Barcelona: “um louco ou um gênio”.</span></li>
+        <li><span class="year">1883</span><span class="what">Assume a Sagrada Família e começa a Casa Vicens, sua primeira obra importante.</span></li>
+        <li><span class="year">1900</span><span class="what">Começa o Park Güell, o condomínio de luxo que virou parque.</span></li>
+        <li><span class="year">1906</span><span class="what">Conclui a Casa Batlló, a casa do dragão de Sant Jordi.</span></li>
+        <li><span class="year">1912</span><span class="what">Conclui a Casa Milà, a La Pedrera, a “pedreira” ondulada.</span></li>
+        <li><span class="year">1926</span><span class="what">Atropelado por um bonde e confundido com um mendigo, morre e é enterrado na cripta da Sagrada Família.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="natureza">
+    <h2 id="natureza">A natureza como livro de arquitetura</h2>
+    <div class="card blue">
+      <p>Gaudí dizia que a <strong>natureza era o seu grande livro</strong>. Ele estudava a geometria das conchas, das folhas, dos ossos e das árvores — e transformava isso em estrutura, não só em enfeite.</p>
+      <ul>
+        <li><strong>Arcos catenários:</strong> a curva que uma corrente pendurada desenha sozinha; invertida, vira um arco que se sustenta com elegância e quase sem esforço — como na cripta da Colònia Güell e na Casa Batlló.</li>
+        <li><strong>Colunas como árvores:</strong> na Sagrada Família, as colunas se ramificam no alto como galhos, sustentando uma abóbada que é uma floresta de pedra, com a luz dos vitrais mudando de cor conforme a hora do dia.</li>
+        <li><strong>Trencadís:</strong> o mosaico de cerâmica e vidro quebrados que cobre a salamandra e o banco ondulado do Park Güell — reaproveitamento virando arte.</li>
+        <li><strong>Formas do mar e da montanha:</strong> a fachada da Casa Batlló ondula como água; a da La Pedrera, como uma montanha de pedra esculpida pelo vento.</li>
+      </ul>
+      <p>Não é à toa que várias obras dele são <strong>Patrimônio Mundial da UNESCO</strong>: o Park Güell, a Casa Batlló, a La Pedrera, a Casa Vicens e, na Sagrada Família, a fachada do Nascimento e a cripta.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">O que ver na viagem</h2>
+    <p style="margin:0 4px 16px">Em Barcelona, de 31 de dezembro a 5 de janeiro, estes são os quatro encontros com Gaudí que não podem faltar:</p>
+
+    <div class="card dark">
+      <span class="place-tag">Sagrada Família</span>
+      <figure class="photo portrait"><img src="img/gaudi-sagrada.jpg" alt="A fachada do Nascimento da Sagrada Família, com suas torres esculpidas" loading="lazy"><figcaption>A fachada do Nascimento da Sagrada Família, a única que Gaudí viu quase pronta. Foto: Julian Lupyan, CC0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A floresta de pedra que ainda cresce</h3>
+      <p>Serão <strong>18 torres</strong> no total; a maior, a de Jesus, terá 172,5 metros — um pouquinho abaixo da colina de Montjuïc, porque a obra do homem não devia superar a de Deus. Por dentro, reparem nas <strong>colunas-árvore</strong> e na luz colorida dos vitrais. E lembrem: Gaudí descansa na cripta, debaixo de tudo isso.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Park Güell</span>
+      <figure class="photo portrait"><img src="img/gaudi-guell.jpg" alt="A salamandra de mosaico colorido do Park Güell, com a sala de colunas ao fundo" loading="lazy"><figcaption>A salamandra de trencadís do Park Güell, guardando a escadaria. Foto: Ronny Siegel, CC BY 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>O condomínio que virou conto de fadas</h3>
+      <p>Nasceu como condomínio de luxo do mecenas <strong>Eusebi Güell</strong> e foi um fracasso de vendas — só duas casas construídas. Sorte nossa: virou parque, com a <strong>salamandra de mosaico</strong> (o “drac”), a sala de colunas inclinadas e o <strong>banco ondulado</strong> de trencadís, de onde se vê a cidade inteira até o mar.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">Casa Batlló</span>
+      <figure class="photo portrait"><img src="img/gaudi-batllo.jpg" alt="A fachada colorida da Casa Batlló, com o telhado de escamas de dragão" loading="lazy"><figcaption>A Casa Batlló, no Passeig de Gràcia: ossos, escamas e um dragão no telhado. Foto: Daniel Kraft, CC BY-SA 3.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A casa do dragão de Sant Jordi</h3>
+      <p>O telhado de escamas é o lombo de um <strong>dragão</strong>, as varandas parecem <strong>ossos e máscaras</strong> (a “Casa dos Ossos”) e a torre com a cruz é a espada de <strong>Sant Jordi</strong>, o padroeiro da Catalunha. É a lenda catalã mais querida, contada em pedra e cerâmica.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">La Pedrera · Casa Milà</span>
+      <figure class="photo"><img src="img/gaudi-pedrera.jpg" alt="A fachada ondulada de pedra da Casa Milà, a La Pedrera" loading="lazy"><figcaption>A Casa Milà, a La Pedrera: uma montanha de pedra ondulada no Passeig de Gràcia. Foto: Thomas Ledl, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A pedreira que ondula</h3>
+      <p>A poucos passos da Casa Batlló, a fachada da <strong>Casa Milà</strong> ondula como o mar ou uma montanha esculpida pelo vento — o apelido <strong>La Pedrera</strong> (“a pedreira”) nasceu como deboche e virou nome oficial. No telhado, as chaminés parecem guerreiros de pedra guardando a cidade.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Se sobrar tempo</span>
+      <h3>Casa Vicens e Colònia Güell</h3>
+      <p>Se o roteiro permitir, dois extras preciosos: a <strong>Casa Vicens</strong>, em Gràcia, a primeira obra importante de Gaudí, cheia de azulejos coloridos; e a <strong>cripta da Colònia Güell</strong>, em Santa Coloma de Cervelló, a uma curta viagem de trem — o laboratório onde ele ensaiou os arcos inclinados da Sagrada Família.</p>
+      <a class="link-btn" href="barcelona.html">← Voltar para a página de Barcelona</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz do Gaudí</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre o arquiteto da natureza e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="barcelona.html">← Voltar para Barcelona</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+var questions = [
+    { q:"Em que cidade nasceu Antoni Gaudí, em 1852?", options:["Barcelona", "Reus", "Girona", "Tarragona"], answer:1, note:"Gaudí nasceu em Reus, na Catalunha, em 25 de junho de 1852 — Barcelona virou a cidade da obra dele." },
+    { q:"Qual era a profissão do pai de Gaudí?", options:["Pedreiro", "Arquiteto", "Caldeireiro (artesão do cobre)", "Carpinteiro"], answer:2, note:"O pai trabalhava o cobre na oficina da família — dizem que ali Gaudí aprendeu a pensar em formas curvas e em três dimensões." },
+    { q:"Ao entregar o diploma de arquiteto a Gaudí, em 1878, o diretor da escola teria dito que não sabia se formava…", options:["Um louco ou um gênio", "Um pintor ou um escultor", "Um engenheiro ou um poeta", "Um mestre ou um aprendiz"], answer:0, note:"A frase famosa resume Gaudí: para os contemporâneos, ele parecia meio louco; para a história, era um gênio." },
+    { q:"Quem foi o grande mecenas (patrocinador) de Gaudí?", options:["O rei Alfonso XIII", "Eusebi Güell", "Josep Batlló", "Pere Milà"], answer:1, note:"Eusebi Güell, industrial riquíssimo, bancou o Palau Güell, o Park Güell e a Colònia Güell — e deu liberdade total ao arquiteto." },
+    { q:"Qual foi a primeira obra importante de Gaudí, cheia de azulejos coloridos?", options:["Casa Batlló", "La Pedrera", "Casa Vicens", "Palau Güell"], answer:2, note:"A Casa Vicens (1883–1885), no bairro de Gràcia, já misturava cerâmica, tijolo e formas orientais como ninguém." },
+    { q:"Em que ano Gaudí assumiu a construção da Sagrada Família?", options:["1878", "1882", "1883", "1900"], answer:2, note:"A obra começara em 1882 com outro arquiteto; em 1883, aos 31 anos, Gaudí assumiu — e dedicou a ela os últimos 43 anos de vida." },
+    { q:"Quantas torres terá a Sagrada Família quando estiver completa?", options:["12", "18", "24", "8"], answer:1, note:"Serão 18 torres: 12 dos apóstolos, 4 dos evangelistas, 1 da Virgem Maria e a maior, a de Jesus." },
+    { q:"A torre de Jesus terá 172,5 metros. Por que Gaudí não a fez mais alta?", options:["Faltava dinheiro", "A prefeitura proibiu", "Ele não queria superar a colina de Montjuïc, obra de Deus", "O terreno não aguentava"], answer:2, note:"Montjuïc tem cerca de 177 metros: para Gaudí, a obra do homem não devia superar a obra de Deus." },
+    { q:"Na Casa Batlló, o telhado de escamas coloridas representa o quê?", options:["Uma onda do mar", "O lombo de um dragão", "Uma montanha", "Uma concha"], answer:1, note:"É o dragão da lenda de Sant Jordi (São Jorge), padroeiro da Catalunha — a torre com a cruz seria a espada cravada nele." },
+    { q:"Por que os barceloneses chamam a Casa Batlló de “Casa dos Ossos”?", options:["Foi um cemitério", "As varandas e colunas parecem ossos", "É feita de mármore branco", "Ali morava um médico"], answer:1, note:"As varandas parecem máscaras ou ossos, e as colunas da fachada lembram ossos de verdade." },
+    { q:"La Pedrera é o apelido de qual prédio?", options:["Casa Vicens", "Casa Batlló", "Casa Milà", "Palau Güell"], answer:2, note:"A Casa Milà (1906–1912) ganhou o apelido de La Pedrera, “a pedreira”, porque a fachada ondulada lembrava uma montanha de pedra." },
+    { q:"O Park Güell nasceu para ser o quê?", options:["Um jardim botânico", "Um condomínio de luxo", "Um cemitério", "Um mercado"], answer:1, note:"Era para ser um condomínio de casas de luxo, mas só duas foram construídas. O fracasso de vendas virou o parque mais famoso de Barcelona." },
+    { q:"Como se chama a técnica de mosaico de cerâmica quebrada usada na salamandra do Park Güell?", options:["Azulejo", "Trencadís", "Fresco", "Vitral"], answer:1, note:"O trencadís reaproveita pedaços de cerâmica e vidro — a salamandra colorida, o “drac”, é o símbolo do parque." },
+    { q:"Gaudí usava arcos catenários, inspirados em quê?", options:["Na curva de uma corrente pendurada", "Nas ondas do mar", "Nos galhos das árvores", "Nas conchas"], answer:0, note:"Uma corrente pendurada pelas pontas desenha sozinha a curva ideal; invertida, ela vira um arco que se sustenta com elegância." },
+    { q:"Por dentro da Sagrada Família, as colunas foram desenhadas para lembrar o quê?", options:["Velas de navio", "Árvores de uma floresta", "Torres de castelo", "Ondas"], answer:1, note:"As colunas se ramificam no alto como galhos, e a luz dos vitrais muda de cor conforme a hora: é uma floresta de pedra." },
+    { q:"Como Gaudí morreu, em 1926?", options:["Numa queda na obra", "Atropelado por um bonde", "De uma doença longa no hospital", "Num acidente de trem"], answer:1, note:"Em 7 de junho de 1926, um bonde o atropelou em Barcelona. Ele morreu três dias depois, aos 73 anos." },
+    { q:"Por que ninguém reconheceu Gaudí depois do atropelamento?", options:["Ele estava viajando disfarçado", "Parecia um mendigo, com roupas gastas", "Não tinha documentos", "Estava sem barba"], answer:1, note:"Ele vivia quase como um monge, com roupas gastas; os taxistas se recusavam a levá-lo, com medo de não receber." },
+    { q:"Onde Gaudí está enterrado?", options:["No cemitério de Montjuïc", "Em Reus, sua cidade natal", "Na cripta da Sagrada Família", "Na catedral de Barcelona"], answer:2, note:"Ele descansa na cripta da própria Sagrada Família, debaixo da obra da vida dele." },
+    { q:"Várias obras de Gaudí são reconhecidas pela UNESCO como…", options:["Reservas naturais", "Patrimônio Mundial", "Maravilhas do mundo antigo", "Parques nacionais"], answer:1, note:"Park Güell, Casa Batlló, La Pedrera, Casa Vicens e a fachada do Nascimento e a cripta da Sagrada Família estão na lista do Patrimônio Mundial." },
+    { q:"Na Colònia Güell, o que Gaudí construiu como laboratório das ideias da Sagrada Família?", options:["Uma escola", "Uma cripta de arcos inclinados", "Uma fábrica", "Um teatro"], answer:1, note:"A cripta da Colònia Güell, em Santa Coloma de Cervelló, foi o ensaio dos arcos e colunas inclinadas que ele usaria na basílica." },
+    { q:"Gaudí é o nome maior de qual movimento artístico catalão?", options:["Modernismo catalão", "Barroco", "Neoclassicismo", "Romantismo"], answer:0, note:"O modernismo catalão buscava uma arte própria da Catalunha, cheia de cor, artesanato, natureza e identidade." }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! A Lara e o Pedro Henrique já podem guiar a visita por Barcelona — Gaudí aprovaria. 🦎';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Barcelona vai fazer ainda mais sentido agora — reparem nos dragões escondidos.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam a história do Gaudí e tentem outra vez.';
+    } else {
+      msg = 'Gaudí é cheio de detalhes mesmo! Releiam com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>
