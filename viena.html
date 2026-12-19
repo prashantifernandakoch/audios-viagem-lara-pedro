@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viena (Wien) — Lara e Pedro Henrique</title>
+<meta name="description" content="A história de Viena para a Lara e o Pedro Henrique: Hofburg, Schönbrunn, ópera, Klimt, cafés, áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .cross-btn{display:block;text-align:center;background:var(--teal-dark);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 24px;min-height:56px;margin-top:16px}
+  .cross-btn:active{background:var(--teal)}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Viena (Wien)</h1>
+  <p class="subtitle">A capital do império, da valsa e dos cafés — para a Lara e o Pedro Henrique</p>
+</header>
+<div class="wrap">
+
+  <section aria-labelledby="pontos">
+    <h2 id="pontos">Pontos importantes para conhecer</h2>
+    <p style="margin:0 4px 16px">Lara e Pedro Henrique, vocês ficam em Viena de <strong>9 a 12 de janeiro</strong> — tempo de sobra para a cidade dos Habsburgo, da valsa e dos cafés. Viena foi capital de um império imenso e, ao mesmo tempo, a casa de Mozart, Beethoven e Strauss. Preparem os casacos: janeiro aqui é frio de verdade, e nada combina mais com ele que um chocolate quente num café vienense.</p>
+    <div class="card dark">
+      <span class="place-tag">Hofburg e Museu Sisi</span>
+      <figure class="photo"><img src="img/viena-hofburg.jpg" alt="Fachada curva do Hofburg, em Viena, com suas cúpulas verdes" loading="lazy"><figcaption>O Hofburg, a residência de inverno dos Habsburgo no coração de Viena. Foto: Diego Delso, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>O palácio de inverno dos Habsburgo</h3>
+      <p>O Hofburg foi a residência dos Habsburgo por mais de <strong>seiscentos anos</strong> e cresceu ala sobre ala, como uma cidade dentro da cidade: palácios, capela, biblioteca, a Escola Espanhola de Equitação dos cavalos lipizzanos e hoje também a sede da presidência da Áustria. É aqui que fica o <strong>Museu Sisi</strong>, com os vestidos e objetos pessoais da imperatriz — a visita que conecta Viena à página escondida dela.</p>
+    </div>
+    <div class="card green">
+      <span class="place-tag">Palácio de Schönbrunn</span>
+      <figure class="photo"><img src="img/viena-schonbrunn.jpg" alt="Fachada amarela do palácio de Schönbrunn, em Viena" loading="lazy"><figcaption>Schönbrunn, o palácio de verão amarelo dos Habsburgo. Foto: Diego Delso, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>O palácio de verão amarelo</h3>
+      <p>Schönbrunn era a residência de verão da corte, transformada por <strong>Maria Teresa</strong> num palácio de <strong>1.441 cômodos</strong> pintado do famoso “amarelo Schönbrunn”. Nos jardins ficam a Gloriette, no alto da colina, e o <strong>zoológico mais antigo do mundo ainda em funcionamento</strong>, fundado em 1752. Foi aqui que o pequeno Mozart tocou para Maria Teresa — e, reza a lenda, pulou no colo dela e lhe deu um beijo.</p>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Catedral de Santo Estêvão</span>
+      <figure class="photo portrait"><img src="img/viena-catedral-santo-estevao.jpg" alt="Catedral de Santo Estêvão, em Viena, com torre alta e telhado colorido" loading="lazy"><figcaption>A catedral de Santo Estêvão e seu telhado de telhas coloridas. Foto: C.Stadler/Bwag, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>O “Steffl”, coração de Viena</h3>
+      <p>Os vienenses chamam a catedral carinhosamente de <strong>“Steffl”</strong>. A torre sul, gótica, tem <strong>136 metros</strong> e foi por séculos o ponto mais alto da cidade. O telhado é um mosaico de cerca de <strong>230 mil telhas coloridas</strong> formando desenhos e a águia de duas cabeças dos Habsburgo. Mozart se casou aqui em 1782 — e foi aqui também que aconteceu a missa de corpo presente dele, em 1791.</p>
+    </div>
+    <div class="card dark">
+      <span class="place-tag">Ringstrasse e a Ópera</span>
+      <h3>A avenida dos palácios — e a noite de ópera de vocês</h3>
+      <p>Em 1857, o imperador Francisco José mandou derrubar as muralhas de Viena e, no lugar, nasceu a <strong>Ringstrasse</strong>, uma avenida circular ladeada de edifícios monumentais: Parlamento, Prefeitura, Universidade, museus gêmeos e a <strong>Ópera Estatal</strong>, inaugurada em 1869 com <em>Don Giovanni</em>, de Mozart. É nela que vocês assistem, em <strong>11 de janeiro</strong>, a <strong><em>A Noiva Vendida</em></strong> (<em>Prodaná nevěsta</em>), a ópera cômica do tcheco <strong>Bedřich Smetana</strong> — uma história de aldeia, amor e um casamenteiro enrolado, com danças folclóricas que são puro ritmo. Reparem na abertura: é uma das mais alegres do repertório.</p>
+    </div>
+    <div class="card green">
+      <span class="place-tag">Belvedere e O Beijo, de Klimt</span>
+      <figure class="photo"><img src="img/viena-belvedere.jpg" alt="Palácio Belvedere, em Viena, refletido no espelho de água" loading="lazy"><figcaption>O Belvedere Superior refletido no espelho de água dos jardins. Foto: Martin Falbisoner, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Um palácio barroco e um beijo de ouro</h3>
+      <p>O Belvedere foi construído como residência de verão do <strong>príncipe Eugênio de Saboia</strong>, o grande general dos Habsburgo. Hoje é museu — e guarda a pintura mais famosa da Áustria: <strong><em>O Beijo</em></strong> (1908–1909), de <strong>Gustav Klimt</strong>, um casal abraçado coberto de folhas de ouro. Ver o quadro de perto, depois de atravessar os jardins entre os dois palácios, é um dos momentos clássicos de Viena.</p>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Cafés vienenses e Sachertorte</span>
+      <h3>A arte de ficar horas num café</h3>
+      <p>Os cafés de Viena são uma instituição: mesas de mármore, garçons de smoking, jornais do mundo todo e o direito de ficar horas com um único café. Peçam um <strong>Melange</strong> (o cappuccino vienense) e uma fatia de <strong>Sachertorte</strong>, o bolo de chocolate com damasco criado em 1832 pelo jovem aprendiz <strong>Franz Sacher</strong>, de apenas 16 anos, para o príncipe Metternich. A cultura dos cafés vienenses é patrimônio reconhecido pela UNESCO — aproveitem sem pressa, como manda a tradição.</p>
+    </div>
+    <div class="card dark">
+      <span class="place-tag">A cidade da música</span>
+      <h3>Mozart, Beethoven e a valsa de Strauss</h3>
+      <ul>
+        <li><strong>Mozart</strong> viveu seus últimos dez anos em Viena, compôs <em>As Bodas de Fígaro</em> e <em>A Flauta Mágica</em> aqui e morreu na cidade em 1791, aos 35 anos.</li>
+        <li><strong>Beethoven</strong> chegou a Viena em 1792 para estudar com Haydn e nunca mais saiu — foi aqui que compôs a Nona Sinfonia, já completamente surdo.</li>
+        <li><strong>Johann Strauss II</strong>, o “rei da valsa”, fez Viena dançar com <em>O Danúbio Azul</em> (1867), hoje quase um hino informal da Áustria.</li>
+      </ul>
+      <p>Não é exagero: em Viena, a música clássica não é passado — é o barulho de fundo da cidade, das salas de concerto aos músicos de rua vestidos a caráter.</p>
+    </div>
+  </section>
+  <section aria-labelledby="ouca">
+    <h2 id="ouca">Ouça a história da cidade</h2>
+    <div class="card chapter green">
+      <h3>Viena, a capital do império e da valsa</h3>
+      <p class="meta">Para ouvir no trem, chegando de Bratislava · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/06-viena.mp3"></audio>
+    </div>
+  </section>
+  <section aria-labelledby="historia">
+    <h2 id="historia">Uma história especial</h2>
+    <div class="card">
+      <h3>O bolo que foi parar no tribunal</h3>
+      <p>Em 1832, o príncipe Metternich pediu uma sobremesa especial para um jantar importante, mas o chef da casa adoeceu. Quem assumiu foi o aprendiz <strong>Franz Sacher</strong>, de 16 anos, que inventou um bolo de chocolate com uma camada de geleia de damasco e cobertura brilhante: a <strong>Sachertorte</strong>. O príncipe aprovou — e o bolo virou lenda.</p>
+      <p>Décadas depois, o filho de Franz fundou o <strong>Hotel Sacher</strong>, que vendia o bolo como “o original”. Mas a confeitaria <strong>Demel</strong>, onde Franz tinha trabalhado e aperfeiçoado a receita, também reivindicava o título. A disputa foi parar nos tribunais e durou anos: só em 1963 houve acordo — o hotel ficou com o selo de “Sachertorte original” e a Demel passou a vender a sua como “Sachertorte Demel”, com a geleia em outra camada.</p>
+      <p>Ou seja, Lara e Pedro Henrique: em Viena, vocês podem fazer o teste mais gostoso da viagem — provar as duas versões e decidir de que lado estão. A ciência agradece.</p>
+    </div>
+    <div class="card dark">
+      <span class="place-tag">Página escondida</span>
+      <h3>A Sissi em Viena</h3>
+      <p>Viena é a cidade onde a Sissi viveu, sofreu com a corte e virou lenda: o Museu Sisi no Hofburg, os aposentos em Schönbrunn e o túmulo sempre florido na Cripta dos Capuchinhos. Antes de visitar, ouçam os capítulos 3 e 4 do audiobook dela — a cidade vai ganhar outra camada.</p>
+      <a class="cross-btn" href="sissi.html">Abrir a página da Imperatriz Sissi 👑</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz — Viena (Wien)</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre Viena e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="#">← Voltar para o site da viagem</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var questions = [
+    {
+        "q": "Viena é a capital de qual país?",
+        "options": [
+            "Eslováquia",
+            "Hungria",
+            "Áustria",
+            "Alemanha"
+        ],
+        "answer": 2,
+        "note": "Viena — Wien, em alemão — é a capital da Áustria e foi o coração do Império Habsburgo."
+    },
+    {
+        "q": "O Hofburg foi, por mais de seiscentos anos…",
+        "options": [
+            "a residência dos Habsburgo",
+            "a casa de Mozart",
+            "um mosteiro",
+            "uma fortaleza romana"
+        ],
+        "answer": 0,
+        "note": "O Hofburg cresceu ala sobre ala e hoje abriga também a presidência da Áustria."
+    },
+    {
+        "q": "Onde fica o Museu Sisi, com os vestidos da imperatriz?",
+        "options": [
+            "No Belvedere",
+            "Na catedral",
+            "Na Ópera",
+            "No Hofburg"
+        ],
+        "answer": 3,
+        "note": "O Museu Sisi fica no Hofburg, junto aos aposentos imperiais."
+    },
+    {
+        "q": "Schönbrunn era o palácio de…",
+        "options": [
+            "inverno",
+            "verão",
+            "caça",
+            "coroação"
+        ],
+        "answer": 1,
+        "note": "Schönbrunn, o palácio amarelo, era a residência de verão da corte."
+    },
+    {
+        "q": "Qual imperatriz transformou Schönbrunn num palácio grandioso?",
+        "options": [
+            "Maria Antonieta",
+            "Catarina, a Grande",
+            "Maria Teresa",
+            "Sissi"
+        ],
+        "answer": 2,
+        "note": "Maria Teresa fez de Schönbrunn o centro da vida da corte no verão."
+    },
+    {
+        "q": "Quantos cômodos tem o palácio de Schönbrunn?",
+        "options": [
+            "440",
+            "44",
+            "144",
+            "1.441"
+        ],
+        "answer": 3,
+        "note": "São 1.441 cômodos — dá para se perder com estilo."
+    },
+    {
+        "q": "O que há nos jardins de Schönbrunn, fundado em 1752?",
+        "options": [
+            "O zoológico mais antigo do mundo ainda em funcionamento",
+            "Um parque de diversões",
+            "Uma pista de gelo",
+            "Um labirinto de espelhos"
+        ],
+        "answer": 0,
+        "note": "O Tiergarten Schönbrunn, de 1752, é o zoológico mais antigo do mundo ainda aberto."
+    },
+    {
+        "q": "Como os vienenses chamam carinhosamente a Catedral de Santo Estêvão?",
+        "options": [
+            "Stephansplatz",
+            "Steffl",
+            "Dom",
+            "Ring"
+        ],
+        "answer": 1,
+        "note": "“Steffl” é o apelido afetuoso da catedral, coração de Viena."
+    },
+    {
+        "q": "Qual é a altura da torre sul da Catedral de Santo Estêvão?",
+        "options": [
+            "186 metros",
+            "86 metros",
+            "106 metros",
+            "136 metros"
+        ],
+        "answer": 3,
+        "note": "136 metros — por séculos, foi o ponto mais alto de Viena."
+    },
+    {
+        "q": "O telhado da catedral é feito de cerca de…",
+        "options": [
+            "telhas de madeira",
+            "vidro colorido",
+            "230 mil telhas coloridas",
+            "mil telhas de ouro"
+        ],
+        "answer": 2,
+        "note": "As telhas formam desenhos e a águia de duas cabeças dos Habsburgo."
+    },
+    {
+        "q": "Quem se casou na Catedral de Santo Estêvão em 1782?",
+        "options": [
+            "Mozart",
+            "Klimt",
+            "Beethoven",
+            "Strauss"
+        ],
+        "answer": 0,
+        "note": "Mozart casou-se com Constanze Weber ali — e a missa de corpo presente dele também foi na catedral."
+    },
+    {
+        "q": "A Ringstrasse de Viena nasceu no lugar de quê?",
+        "options": [
+            "Do rio Danúbio",
+            "Das antigas muralhas da cidade",
+            "De um bosque imperial",
+            "Do mercado medieval"
+        ],
+        "answer": 1,
+        "note": "Francisco José mandou derrubar as muralhas em 1857 e a avenida circular nasceu no lugar."
+    },
+    {
+        "q": "Com qual ópera a Ópera Estatal de Viena foi inaugurada, em 1869?",
+        "options": [
+            "A Flauta Mágica",
+            "A Noiva Vendida",
+            "Don Giovanni",
+            "Carmen"
+        ],
+        "answer": 2,
+        "note": "A inauguração foi com <em>Don Giovanni</em>, de Mozart."
+    },
+    {
+        "q": "Qual ópera vocês assistem em Viena, em 11 de janeiro?",
+        "options": [
+            "A Noiva Vendida, de Smetana",
+            "O Barbeiro de Sevilha, de Rossini",
+            "A Traviata, de Verdi",
+            "As Bodas de Fígaro, de Mozart"
+        ],
+        "answer": 0,
+        "note": "<em>A Noiva Vendida</em> (<em>Prodaná nevěsta</em>), do tcheco Bedřich Smetana, é uma comédia de aldeia cheia de danças."
+    },
+    {
+        "q": "De que país era o compositor Bedřich Smetana?",
+        "options": [
+            "Áustria",
+            "Hungria",
+            "Itália",
+            "Tchecoslováquia (Boêmia)"
+        ],
+        "answer": 3,
+        "note": "Smetana era tcheco, da Boêmia — e <em>A Noiva Vendida</em> é a ópera nacional do país dele."
+    },
+    {
+        "q": "Qual pintura famosa de Gustav Klimt fica no Belvedere?",
+        "options": [
+            "O Grito",
+            "O Beijo",
+            "A Noite Estrelada",
+            "As Meninas"
+        ],
+        "answer": 1,
+        "note": "<em>O Beijo</em> (1908–1909), o casal coberto de ouro, é a obra mais famosa da Áustria."
+    },
+    {
+        "q": "O Belvedere foi construído como residência de verão de quem?",
+        "options": [
+            "Do príncipe Eugênio de Saboia",
+            "De Maria Teresa",
+            "Do imperador Francisco José",
+            "De Mozart"
+        ],
+        "answer": 0,
+        "note": "O príncipe Eugênio, grande general dos Habsburgo, mandou construir o Belvedere."
+    },
+    {
+        "q": "Quem criou a Sachertorte, em 1832?",
+        "options": [
+            "O príncipe Metternich",
+            "Um chef francês famoso",
+            "Maria Teresa",
+            "Franz Sacher, aprendiz de 16 anos"
+        ],
+        "answer": 3,
+        "note": "O chef adoeceu e o aprendiz Franz Sacher, de 16 anos, inventou o bolo para o príncipe Metternich."
+    },
+    {
+        "q": "A Sachertorte leva uma camada de geleia de qual fruta?",
+        "options": [
+            "Laranja",
+            "Morango",
+            "Damasco",
+            "Framboesa"
+        ],
+        "answer": 2,
+        "note": "Chocolate com geleia de damasco e cobertura brilhante — e uma disputa histórica pelo título de “original”."
+    },
+    {
+        "q": "Quem compôs a valsa <em>O Danúbio Azul</em>?",
+        "options": [
+            "Beethoven",
+            "Johann Strauss II",
+            "Haydn",
+            "Mozart"
+        ],
+        "answer": 1,
+        "note": "Strauss II, o “rei da valsa”, compôs <em>O Danúbio Azul</em> em 1867."
+    },
+    {
+        "q": "Beethoven compôs a Nona Sinfonia em Viena já…",
+        "options": [
+            "completamente surdo",
+            "cego",
+            "aposentado",
+            "criança"
+        ],
+        "answer": 0,
+        "note": "Beethoven chegou a Viena em 1792 e compôs a Nona já sem ouvir nada."
+    }
+];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita ao Hofburg. 👑';
+    } else if (score >= 16) {
+      msg = 'Muito bem! A Sissi aprovaria — Viena vai fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Ouçam a história de Viena no trem e tentem outra vez.';
+    } else {
+      msg = 'Viena é muita história junta mesmo. Ouçam o áudio com calma e joguem de novo!';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>

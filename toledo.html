@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toledo — Lara e Pedro Henrique</title>
+<meta name="description" content="Toledo para a Lara e o Pedro Henrique: Alcázar, catedral, El Greco, bairro judeu, marzipã, áudio da cidade e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Toledo</h1>
+  <p class="subtitle">A Cidade das Três Culturas — para a Lara e o Pedro Henrique</p>
+</header>
+
+<div class="wrap">
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p>No dia <strong>19 de janeiro</strong>, vocês fazem o bate-volta de Madrid a <strong>Toledo</strong> — uma das cidades mais antigas e mais bonitas da Espanha, empoleirada numa colina abraçada pela curva do <strong>rio Tejo</strong>.</p>
+      <p>Toledo já foi <strong>capital</strong> do reino visigodo e uma das cidades mais importantes da Espanha medieval. Nela conviveram, durante séculos, <strong>três culturas — cristã, judaica e muçulmana</strong> — e é por isso que ela é chamada de Cidade das Três Culturas. Preparem-se para ruelas de pedra, igrejas, sinagogas, mesquitas e o quadro mais famoso de El Greco, tudo a poucos passos um do outro.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pontos">
+    <h2 id="pontos">Pontos importantes para conhecer</h2>
+    <div class="card dark">
+      <span class="place-tag">Alcázar de Toledo</span>
+      <figure class="photo"><img src="img/toledo-panorama.jpg" alt="Panorama de Toledo com o Alcázar e a torre da catedral" loading="lazy"><figcaption>Toledo ao entardecer: o Alcázar à esquerda e a torre da catedral à direita. Foto: Diliff, CC BY 2.5 (Wikimedia Commons).</figcaption></figure>
+      <h3>A fortaleza no ponto mais alto</h3>
+      <p>O <strong>Alcázar</strong> domina Toledo do ponto mais alto da cidade, onde já houve uma fortaleza romana. A construção atual, um palácio-fortaleza de pedra com quatro torres, foi erguida no século XVI sob <strong>Carlos I</strong> — o imperador Carlos V — como residência real.</p>
+      <p>Ao longo dos séculos, o Alcázar foi palácio, prisão, quartel e academia militar, e sofreu cercos e incêndios, inclusive na Guerra Civil Espanhola. Hoje abriga o Museu do Exército e a biblioteca regional — mas, mesmo só por fora, ele é o cartão-postal que vocês verão de quase todos os mirantes.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Catedral de Toledo</span>
+      <figure class="photo"><img src="img/toledo-catedral.jpg" alt="Torre da catedral de Toledo vista de uma ruela estreita" loading="lazy"><figcaption>A torre da catedral de Toledo surgindo no fim de uma ruela do centro histórico. Foto: Ввласенко, CC BY-SA 3.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A catedral primaz da Espanha</h3>
+      <p>A catedral gótica de Toledo começou a ser construída em <strong>1226</strong>, sob Fernando III, sobre o lugar da antiga mesquita maior. É a sede do arcebispo primaz da Espanha — daí ser chamada de <strong>Catedral Primada</strong> — e uma das grandes obras do gótico europeu.</p>
+      <p>Por dentro, procurem o <strong>Transparente</strong>: um altar barroco esculpido em mármore e bronze, com uma abertura no teto que deixa um feixe de luz cair sobre o sacrário, como um raio de céu. E reparem na custódia de prata dourada de Arfe, obra-prima da ourivesaria que sai em procissão no Corpus Christi.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">El Greco em Santo Tomé</span>
+      <figure class="photo portrait"><img src="img/toledo-el-greco.jpg" alt="O Enterro do Conde de Orgaz, pintura de El Greco" loading="lazy"><figcaption>O Enterro do Conde de Orgaz (1586–1588), de El Greco, na igreja de Santo Tomé. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <h3>O quadro que conta um milagre</h3>
+      <p>Na pequena igreja de <strong>Santo Tomé</strong> está a obra mais famosa de <strong>El Greco</strong>, o pintor grego que fez de Toledo a sua casa: <em>O Enterro do Conde de Orgaz</em>, pintado entre <strong>1586 e 1588</strong>. O quadro conta a lenda de que, no enterro do conde Gonzalo Ruiz, em 1323, os santos Agostinho e Estêvão desceram do céu para depositar o corpo na sepultura.</p>
+      <p>A parte de baixo mostra os nobres de Toledo da época de El Greco, com rostos reais e golas brancas; a de cima, o céu em turbilhão, com as figuras alongadas típicas do pintor. O menino que aponta para a cena é Jorge Manuel, filho de El Greco. É um quadro para olhar devagar, de baixo para cima.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">Bairro judeu</span>
+      <h3>Sinagogas de renda de pedra</h3>
+      <p>Toledo teve uma das comunidades judaicas mais importantes da Espanha medieval. No antigo bairro judeu, a <strong>Santa María la Blanca</strong> é uma sinagoga do século XII, construída por artesãos muçulmanos em estilo mudéjar: fileiras de arcos brancos sobre colunas, como uma floresta de pedra clara.</p>
+      <p>Perto dali, a sinagoga <strong>El Tránsito</strong>, do século XIV, guarda inscrições em hebraico e hoje abriga o Museu Sefardita, que conta a história dos judeus espanhóis. Caminhar por essas ruelas é entender, com os pés, o que significa “cidade das três culturas”.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Cristo de la Luz</span>
+      <h3>A mesquita de mil anos</h3>
+      <p>A pequena mesquita do <strong>Cristo de la Luz</strong> foi construída em <strong>999</strong>, quando Toledo era muçulmana, e é um tesouro em miniatura: nove abóbadas diferentes, cada uma com seu desenho de tijolos, sobre colunas reaproveitadas de construções anteriores.</p>
+      <p>Depois da conquista cristã, ela virou igreja e ganhou uma abside mudéjar — a arte dos muçulmanos que permaneceram sob domínio cristão, misturando técnicas islâmicas a edifícios cristãos. Em poucos metros quadrados, vocês veem as três culturas se encontrando na pedra.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">Rio Tejo e as pontes</span>
+      <figure class="photo"><img src="img/toledo-ponte-sao-martinho.jpg" alt="Ponte de São Martinho sobre o rio Tejo, em Toledo" loading="lazy"><figcaption>A Ponte de São Martinho, medieval, sobre a curva do rio Tejo. Foto: Carlos Delgado, CC BY-SA 3.0 es (Wikimedia Commons).</figcaption></figure>
+      <h3>A cidade abraçada pelo rio</h3>
+      <p>O <strong>Tejo</strong> faz uma curva quase fechada em volta de Toledo, transformando a colina numa fortaleza natural — é por isso que a cidade foi tão disputada e tão bem defendida. Duas pontes medievais ligam as margens: a de <strong>Alcântara</strong>, de origem romana, e a de <strong>São Martinho</strong>, do século XIV, com suas torres nas extremidades.</p>
+      <p>Se sobrar um tempinho, atravessem a ponte de São Martinho ou subam a um mirante do outro lado do rio: a vista de Toledo inteira, com o Alcázar e a catedral sobre os telhados, é a imagem que pintores e fotógrafos perseguem há séculos.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">Zocodover e o marzipã</span>
+      <h3>A praça e o doce da cidade</h3>
+      <p>A praça de <strong>Zocodover</strong> é o coração social de Toledo desde a época muçulmana, quando ali funcionava um mercado de animais — o nome vem do árabe <em>sūq ad-dawābb</em>, mercado das bestas. Hoje é o ponto de encontro, com cafés e o arco que leva às ruelas do centro.</p>
+      <p>É o lugar de provar o doce mais famoso da cidade: o <strong>marzipã de Toledo</strong>, feito de amêndoas moídas e açúcar, com denominação de origem própria. A tradição atribui a receita às freiras do convento de Santo Domingo, e as vitrines das confeitarias, cheias de figurinhas de marzipã, são um espetáculo à parte. Levem uma caixinha para o trem de volta a Madrid.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ouca">
+    <h2 id="ouca">Ouça a história da cidade</h2>
+    <div class="card chapter blue">
+      <h3>Toledo, a Cidade das Três Culturas</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/10-toledo.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="historia-especial">
+    <h2 id="historia-especial">Uma história especial</h2>
+    <div class="card dark">
+      <h3>A cidade que traduziu o mundo</h3>
+      <p>Quando <strong>Afonso VI</strong> tomou Toledo em <strong>1085</strong>, a cidade era um centro de saber muçulmano, com bibliotecas cheias de obras de matemática, astronomia, medicina e filosofia — muitas delas traduções do grego para o árabe, outras escritas por sábios árabes e judeus.</p>
+      <p>No século XII, sob a proteção do arcebispo Raimundo, formou-se em Toledo a chamada <strong>Escola de Tradutores</strong>: equipes de cristãos, judeus e muçulmanos trabalhando juntos, passando os textos do árabe para o latim — às vezes com uma etapa em castelhano ou hebraico no caminho. Por Toledo, a Europa medieval redescobriu Aristóteles, Euclides e a álgebra.</p>
+      <p>É uma história bonita para lembrar enquanto vocês passeiam: a cidade das três culturas não foi só um lugar de convivência — foi uma ponte pela qual o conhecimento atravessou línguas e religiões e mudou o pensamento europeu. Poucos bate-voltas de um dia carregam tanta história.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="destaque">
+    <h2 id="destaque">Para continuar a história</h2>
+    <div class="card green">
+      <span class="place-tag">Destaque · O Reino de Aragão</span>
+      <h3>De Toledo a Granada: Fernando, Isabel e o fim da Reconquista</h3>
+      <p>Toledo foi um marco da longa Reconquista cristã da península: tomada em 1085, ela abriu caminho para o avanço dos reinos cristãos. Quatro séculos depois, <strong>Fernando II de Aragão</strong> e <strong>Isabel de Castela</strong> — os Reis Católicos — completaram esse processo com a conquista de <strong>Granada em 1492</strong>, o último reino muçulmano da península.</p>
+      <p>Em Toledo, os Reis Católicos mandaram construir o mosteiro de <strong>San Juan de los Reyes</strong>, joia do gótico isabelino. E Fernando é justamente o rei ancestral do Pedro Henrique, cuja história vocês conheceram em Zaragoza. Relembrem a saga de Aragão na página escondida do reino.</p>
+      <a class="link-btn" href="aragao.html">Conhecer a história do Reino de Aragão →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz de Toledo</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre Toledo e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="#">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var questions = [
+    {
+        "q": "Por que Toledo é chamada de Cidade das Três Culturas?",
+        "options": [
+            "Porque tem três catedrais",
+            "Porque nela conviveram cristãos, judeus e muçulmanos",
+            "Porque foi capital de três países",
+            "Porque fala três línguas hoje"
+        ],
+        "answer": 1,
+        "note": "Cristã, judaica e muçulmana: as três culturas deixaram igrejas, sinagogas e mesquitas lado a lado."
+    },
+    {
+        "q": "Qual rio abraça Toledo numa curva quase fechada?",
+        "options": [
+            "O Ebro",
+            "O Douro",
+            "O Tejo",
+            "O Guadalquivir"
+        ],
+        "answer": 2,
+        "note": "O Tejo envolve a colina de Toledo e fez dela uma fortaleza natural."
+    },
+    {
+        "q": "Toledo já foi capital de qual reino antigo?",
+        "options": [
+            "Do reino visigodo",
+            "Do reino de Aragão",
+            "Do reino de Portugal",
+            "Do império romano"
+        ],
+        "answer": 0,
+        "note": "Capital visigoda e, depois, uma das cidades mais importantes da Espanha medieval."
+    },
+    {
+        "q": "Quem tomou Toledo em 1085?",
+        "options": [
+            "Fernando III",
+            "Carlos I",
+            "El Cid, sozinho",
+            "Afonso VI"
+        ],
+        "answer": 3,
+        "note": "Afonso VI tomou Toledo em 1085, um marco da Reconquista."
+    },
+    {
+        "q": "Sob qual rei foi erguido o Alcázar atual, no século XVI?",
+        "options": [
+            "Afonso VI",
+            "Carlos I (o imperador Carlos V)",
+            "Felipe II",
+            "Fernando II de Aragão"
+        ],
+        "answer": 1,
+        "note": "Carlos I fez do Alcázar um palácio-fortaleza real, com suas quatro torres."
+    },
+    {
+        "q": "O que funciona hoje no Alcázar?",
+        "options": [
+            "Um hotel de luxo",
+            "A estação de trem",
+            "O Museu do Exército e a biblioteca regional",
+            "Um mercado"
+        ],
+        "answer": 2,
+        "note": "Depois de palácio, prisão e academia militar, hoje ele abriga museu e biblioteca."
+    },
+    {
+        "q": "Em que ano começou a construção da catedral gótica de Toledo?",
+        "options": [
+            "999",
+            "1226",
+            "1492",
+            "1085"
+        ],
+        "answer": 1,
+        "note": "Começou em 1226, sob Fernando III, sobre o lugar da antiga mesquita maior."
+    },
+    {
+        "q": "Por que a catedral é chamada de Primada?",
+        "options": [
+            "Porque foi a primeira da Espanha",
+            "Porque é a mais alta",
+            "Porque guarda o primeiro sino",
+            "Porque é a sede do arcebispo primaz da Espanha"
+        ],
+        "answer": 3,
+        "note": "Primada vem de primaz: o arcebispo de Toledo é o primaz da Igreja espanhola."
+    },
+    {
+        "q": "O que é o Transparente da catedral?",
+        "options": [
+            "Um altar barroco com abertura no teto que deixa cair um feixe de luz",
+            "Uma janela de vidro colorido",
+            "Uma ponte de cristal",
+            "Um espelho gigante"
+        ],
+        "answer": 0,
+        "note": "Um feixe de luz cai pelo teto sobre o sacrário, como um raio de céu esculpido em mármore e bronze."
+    },
+    {
+        "q": "Onde está O Enterro do Conde de Orgaz, de El Greco?",
+        "options": [
+            "Na catedral",
+            "No Alcázar",
+            "Na igreja de Santo Tomé",
+            "No Museu do Prado"
+        ],
+        "answer": 2,
+        "note": "Na pequena igreja de Santo Tomé — o quadro mais famoso de El Greco, no lugar para onde foi pintado."
+    },
+    {
+        "q": "Segundo a lenda do quadro, quem desceu do céu no enterro do conde?",
+        "options": [
+            "Anjos com trombetas",
+            "Os santos Agostinho e Estêvão",
+            "A Virgem Maria",
+            "São Tiago"
+        ],
+        "answer": 1,
+        "note": "Santo Agostinho e Santo Estêvão teriam depositado pessoalmente o corpo do conde na sepultura."
+    },
+    {
+        "q": "Quem é o menino que aponta para a cena no quadro de El Greco?",
+        "options": [
+            "O próprio conde criança",
+            "Um anjo disfarçado",
+            "O rei Felipe II",
+            "Jorge Manuel, filho de El Greco"
+        ],
+        "answer": 3,
+        "note": "Jorge Manuel, filho do pintor, aponta para o milagre — como quem diz: olhem isto."
+    },
+    {
+        "q": "A Santa María la Blanca, no bairro judeu, era originalmente...",
+        "options": [
+            "Uma sinagoga do século XII em estilo mudéjar",
+            "Uma mesquita",
+            "Um palácio real",
+            "Um mercado coberto"
+        ],
+        "answer": 0,
+        "note": "Sinagoga construída por artesãos muçulmanos: arcos brancos como uma floresta de pedra clara."
+    },
+    {
+        "q": "O que abriga hoje a sinagoga El Tránsito?",
+        "options": [
+            "Uma biblioteca infantil",
+            "Um restaurante",
+            "O Museu Sefardita",
+            "Um teatro"
+        ],
+        "answer": 2,
+        "note": "O Museu Sefardita, que conta a história dos judeus espanhóis, entre inscrições em hebraico."
+    },
+    {
+        "q": "Em que ano foi construída a mesquita do Cristo de la Luz?",
+        "options": [
+            "1085",
+            "999",
+            "1226",
+            "1492"
+        ],
+        "answer": 1,
+        "note": "Em 999, quando Toledo era muçulmana — um tesouro em miniatura, com nove abóbadas diferentes."
+    },
+    {
+        "q": "O que é a arte mudéjar?",
+        "options": [
+            "Arte dos romanos",
+            "Arte das catedrais góticas francesas",
+            "Pintura renascentista",
+            "Arte dos muçulmanos sob domínio cristão, misturando técnicas islâmicas"
+        ],
+        "answer": 3,
+        "note": "Mudéjar é esse encontro na pedra: técnicas islâmicas em edifícios cristãos e judaicos."
+    },
+    {
+        "q": "Quais são as duas pontes medievais de Toledo citadas nesta página?",
+        "options": [
+            "Alcântara e São Martinho",
+            "Ponte Pietra e Ponte Velha",
+            "Triana e Alcântara",
+            "São Martinho e Ponte Romana de Córdoba"
+        ],
+        "answer": 0,
+        "note": "Alcântara, de origem romana, e São Martinho, do século XIV, com torres nas extremidades."
+    },
+    {
+        "q": "De onde vem o nome da praça Zocodover?",
+        "options": [
+            "De um rei visigodo",
+            "Do árabe: mercado das bestas",
+            "De uma família de mercadores",
+            "Do latim: praça alta"
+        ],
+        "answer": 1,
+        "note": "Do árabe sūq ad-dawābb, mercado dos animais — ali se comerciava desde a época muçulmana."
+    },
+    {
+        "q": "Do que é feito o marzipã de Toledo?",
+        "options": [
+            "De mel e nozes",
+            "De farinha e canela",
+            "De amêndoas moídas e açúcar",
+            "De chocolate e laranja"
+        ],
+        "answer": 2,
+        "note": "Amêndoas e açúcar, com denominação de origem — tradição atribuída às freiras de Santo Domingo."
+    },
+    {
+        "q": "O que fazia a Escola de Tradutores de Toledo, no século XII?",
+        "options": [
+            "Ensinava línguas a turistas",
+            "Traduzia obras do árabe para o latim, com equipes das três culturas",
+            "Imprimia os primeiros livros",
+            "Traduzia a Bíblia para o grego"
+        ],
+        "answer": 1,
+        "note": "Cristãos, judeus e muçulmanos traduzindo juntos: por Toledo, a Europa redescobriu Aristóteles e a álgebra."
+    },
+    {
+        "q": "Com a conquista de qual cidade, em 1492, Fernando e Isabel completaram a Reconquista?",
+        "options": [
+            "Toledo",
+            "Sevilha",
+            "Valência",
+            "Granada"
+        ],
+        "answer": 3,
+        "note": "Granada, o último reino muçulmano da península — quatro séculos depois da tomada de Toledo."
+    }
+];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = "Perfeito! Vocês já podem guiar o bate-volta a Toledo. 🏰";
+    } else if (score >= 16) {
+      msg = "Muito bem! As três culturas aprovariam — Toledo vai fazer ainda mais sentido agora.";
+    } else if (score >= 11) {
+      msg = "Bom começo! Ouçam a história da cidade no trem e tentem outra vez.";
+    } else {
+      msg = "Toledo guarda muitos séculos mesmo. Ouçam o áudio com calma e joguem de novo!";
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bratislava — Lara e Pedro Henrique</title>
+<meta name="description" content="A história de Bratislava para a Lara e o Pedro Henrique: castelo, coroações húngaras, Ponte UFO, Čumil, áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .cross-btn{display:block;text-align:center;background:var(--teal-dark);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 24px;min-height:56px;margin-top:16px}
+  .cross-btn:active{background:var(--teal)}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Bratislava</h1>
+  <p class="subtitle">A cidade das coroações, à beira do Danúbio — para a Lara e o Pedro Henrique</p>
+</header>
+<div class="wrap">
+
+  <section aria-labelledby="pontos">
+    <h2 id="pontos">Pontos importantes para conhecer</h2>
+    <p style="margin:0 4px 16px">Lara e Pedro Henrique, vocês chegam a Bratislava em <strong>8 de janeiro</strong> e seguem viagem no dia 9 — uma parada curtinha, mas cheia de história: esta cidade já foi capital e cidade de coroações da Hungria, viu nascer a Eslováquia independente e fica à beira do Danúbio, encostada na Áustria e na Hungria. É a única capital do mundo que faz fronteira com dois países.</p>
+    <div class="card dark">
+      <span class="place-tag">Castelo de Bratislava</span>
+      <figure class="photo"><img src="img/bratislava-castelo.jpg" alt="Castelo branco de Bratislava sobre a colina, visto do rio Danúbio" loading="lazy"><figcaption>O castelo de Bratislava, com suas quatro torres, vigiando o Danúbio. Foto: Ingo Mehling, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A mesa virada sobre o Danúbio</h3>
+      <p>O castelo branco de quatro torres, no alto da colina, é o símbolo da cidade — os eslovacos brincam que ele parece uma <strong>mesa virada de pernas para o ar</strong>. No século XVIII, foi residência real de <strong>Maria Teresa</strong>. Em 1811, um incêndio o destruiu quase todo, e ele ficou em ruínas por mais de um século, até ser reconstruído nos anos 1950 e 1960. Hoje abriga o museu de história e os terraços têm a vista mais bonita do Danúbio e da cidade velha.</p>
+    </div>
+    <div class="card green">
+      <span class="place-tag">Cidade velha e Porta de São Miguel</span>
+      <figure class="photo portrait"><img src="img/bratislava-porta-de-sao-miguel.jpg" alt="Arco da Porta de São Miguel, em Bratislava, com placa de Maria Teresa" loading="lazy"><figcaption>Passando pela Porta de São Miguel: reparem na placa de Maria Teresa sobre o arco. Foto: Radler59, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A última porta da muralha</h3>
+      <p>A cidade velha é um labirinto de ruelas de pedra, praças e cafés, perfeita para passear sem pressa no frio de janeiro. A <strong>Porta de São Miguel</strong>, com sua torre verde coroada pela estátua do arcanjo Miguel vencendo o dragão, é a <strong>única porta preservada</strong> das muralhas medievais. Sob o arco, uma placa de bronze marca o “quilômetro zero” da Eslováquia, com as distâncias até outras capitais — procurem <strong>Lisboa e Madrid</strong> nela!</p>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Catedral de São Martinho</span>
+      <h3>Onde coroavam os reis da Hungria</h3>
+      <p>Esta catedral gótica, aos pés do castelo, foi palco de <strong>dezenove coroações</strong> de reis e rainhas da Hungria entre 1563 e 1830 — inclusive a de <strong>Maria Teresa, em 1741</strong>. No alto da torre, em vez de uma cruz, brilha uma <strong>réplica dourada da coroa húngara</strong> sobre uma almofada. É o sinal de que Bratislava, que os alemães chamavam de <strong>Pressburg</strong> e os húngaros de <strong>Pozsony</strong>, foi por quase três séculos a capital do Reino da Hungria.</p>
+    </div>
+    <div class="card dark">
+      <span class="place-tag">Danúbio e Ponte SNP (UFO)</span>
+      <figure class="photo"><img src="img/bratislava-ponte-ufo.jpg" alt="Ponte SNP sobre o Danúbio, com a torre em forma de disco voador" loading="lazy"><figcaption>A Ponte SNP e sua torre-disco voador sobre o Danúbio. Foto: Pudelek (Marcin Szala), CC BY-SA 3.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Um disco voador sobre o rio</h3>
+      <p>O Danúbio corta a cidade e é a grande estrada da Europa Central — o mesmo rio que vocês viram em Budapeste e verão em Viena. A ponte mais famosa é a <strong>Ponte SNP</strong>, inaugurada em 1972, com um restaurante e mirante em forma de <strong>disco voador</strong> no topo do pilone, a cerca de 95 metros de altura. SNP são as iniciais da <strong>Insurreição Nacional Eslovaca</strong>, o levante de 1944 contra a ocupação nazista. A construção da ponte, na época comunista, demoliu parte da cidade velha — um contraste que conta muito da história recente do país.</p>
+    </div>
+    <div class="card green">
+      <span class="place-tag">Čumil, o observador</span>
+      <figure class="photo"><img src="img/bratislava-cumil.jpg" alt="Estátua de bronze do Čumil saindo de um bueiro em Bratislava" loading="lazy"><figcaption>O Čumil espiando a rua — cuidado para não tropeçar nele! Foto: Jakub Hałun, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>O trabalhador que sai do bueiro</h3>
+      <p>Na esquina de duas ruas da cidade velha, um homem de bronze sai de um bueiro com um sorriso maroto: é o <strong>Čumil</strong> (pronuncia-se mais ou menos “tchúmil”), que significa “o observador”. Criado em 1997, ele virou o mascote de Bratislava — e já foi atropelado algumas vezes por motoristas distraídos, por isso hoje tem até placa de aviso. Dizem que esfregar o capacete dele dá sorte: vale tentar, Lara e Pedro Henrique!</p>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Da Tchecoslováquia à Eslováquia</span>
+      <h3>Uma independência sem um tiro</h3>
+      <p>Em 1989, a <strong>Revolução de Veludo</strong> derrubou pacificamente o regime comunista na Tchecoslováquia. Poucos anos depois, tchecos e eslovacos decidiram se separar também em paz: em <strong>1º de janeiro de 1993</strong>, nasceu a <strong>Eslováquia</strong> independente, com Bratislava como capital — o chamado “divórcio de veludo”. A cidade que vocês visitam é, portanto, uma capital jovem de um país jovem, com uma história bem mais antiga que ele.</p>
+    </div>
+  </section>
+  <section aria-labelledby="ouca">
+    <h2 id="ouca">Ouça a história da cidade</h2>
+    <div class="card chapter blue">
+      <h3>Bratislava, a cidade das coroações</h3>
+      <p class="meta">Para ouvir no caminho, entre Budapeste e Viena · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/05-bratislava.mp3"></audio>
+    </div>
+  </section>
+  <section aria-labelledby="historia">
+    <h2 id="historia">Uma história especial</h2>
+    <div class="card">
+      <h3>A rainha que pediu ajuda aos húngaros</h3>
+      <p>Em 1741, a jovem <strong>Maria Teresa</strong> tinha acabado de herdar o trono dos Habsburgo e quase toda a Europa se aliou contra ela para tomar suas terras. Desesperada, ela foi a Pressburg — a Bratislava de hoje — coroar-se rainha da Hungria na Catedral de São Martinho e pedir ajuda aos nobres húngaros reunidos na dieta da cidade.</p>
+      <p>Conta a tradição que ela apareceu diante deles vestida de luto, com o bebê José nos braços, e que os nobres, emocionados, desembainharam as espadas gritando em latim <em>“Vitam et sanguinem!”</em> — “Nossa vida e nosso sangue!”. Com o apoio húngaro, Maria Teresa salvou o império e reinou por quarenta anos. Os historiadores dizem que a cena foi um pouco enfeitada depois, mas o fato é que foi aqui, nesta cidadezinha à beira do Danúbio, que o destino dos Habsburgo mudou.</p>
+      <p>E é essa ligação com a Hungria que conecta Bratislava à história da <strong>Sissi</strong>: um século depois, ela seria coroada rainha da Hungria em Budapeste e amada pelos húngaros como Maria Teresa foi. Se quiserem reler essa história, ela está na <a href="sissi.html">página escondida da Imperatriz Sissi</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz — Bratislava</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre Bratislava e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="#">← Voltar para o site da viagem</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var questions = [
+    {
+        "q": "Bratislava é a capital de qual país?",
+        "options": [
+            "Hungria",
+            "Áustria",
+            "Eslováquia",
+            "República Tcheca"
+        ],
+        "answer": 2,
+        "note": "A Eslováquia nasceu em 1º de janeiro de 1993, no pacífico “divórcio de veludo” com os tchecos."
+    },
+    {
+        "q": "Qual rio passa por Bratislava?",
+        "options": [
+            "Danúbio",
+            "Elba",
+            "Vístula",
+            "Reno"
+        ],
+        "answer": 0,
+        "note": "O Danúbio é a grande estrada da Europa Central: vocês o viram em Budapeste e o verão em Viena."
+    },
+    {
+        "q": "Como os alemães chamavam Bratislava antigamente?",
+        "options": [
+            "Wien",
+            "Pozsony",
+            "Krakau",
+            "Pressburg"
+        ],
+        "answer": 3,
+        "note": "Pressburg em alemão, Pozsony em húngaro — nomes que contam quem já mandou na cidade."
+    },
+    {
+        "q": "Bratislava foi capital de qual reino por quase três séculos?",
+        "options": [
+            "Reino da Boêmia",
+            "Reino da Hungria",
+            "Reino da Polônia",
+            "Reino da Sérvia"
+        ],
+        "answer": 1,
+        "note": "Quando os otomanos ocuparam Buda, a capital húngara se mudou para Pressburg, a Bratislava de hoje."
+    },
+    {
+        "q": "Quantas torres tem o castelo de Bratislava?",
+        "options": [
+            "Duas",
+            "Três",
+            "Quatro",
+            "Seis"
+        ],
+        "answer": 2,
+        "note": "Quatro torres nos cantos — por isso dizem que o castelo parece uma mesa virada de pernas para o ar."
+    },
+    {
+        "q": "Em que ano um incêndio destruiu o castelo de Bratislava?",
+        "options": [
+            "1918",
+            "1945",
+            "1741",
+            "1811"
+        ],
+        "answer": 3,
+        "note": "Depois do incêndio de 1811, ele ficou em ruínas por mais de um século, até a reconstrução nos anos 1950–60."
+    },
+    {
+        "q": "A Porta de São Miguel é especial porque…",
+        "options": [
+            "é a única porta preservada das muralhas medievais",
+            "é a porta mais alta da Europa",
+            "foi construída pelos romanos",
+            "nunca foi aberta"
+        ],
+        "answer": 0,
+        "note": "Sob o arco fica o “quilômetro zero” da Eslováquia, com distâncias até outras capitais."
+    },
+    {
+        "q": "Quem aparece na estátua no topo da torre da Porta de São Miguel?",
+        "options": [
+            "Um rei húngaro",
+            "O arcanjo Miguel vencendo o dragão",
+            "Maria Teresa",
+            "São Martinho"
+        ],
+        "answer": 1,
+        "note": "É o arcanjo Miguel, que dá nome à porta, sobre a torre verde da cidade velha."
+    },
+    {
+        "q": "Na Catedral de São Martinho, quem foi coroada rainha da Hungria em 1741?",
+        "options": [
+            "Isabel da Baviera",
+            "Catarina, a Grande",
+            "Sissi",
+            "Maria Teresa"
+        ],
+        "answer": 3,
+        "note": "Maria Teresa foi coroada aqui e pediu ajuda aos nobres húngaros para salvar o império."
+    },
+    {
+        "q": "O que brilha no alto da torre da Catedral de São Martinho?",
+        "options": [
+            "Um galo de bronze",
+            "Uma estrela",
+            "Uma réplica dourada da coroa húngara",
+            "Uma cruz de ouro"
+        ],
+        "answer": 2,
+        "note": "A réplica da coroa sobre uma almofada lembra as dezenove coroações que aconteceram ali."
+    },
+    {
+        "q": "Quantas coroações de reis e rainhas da Hungria houve na Catedral de São Martinho?",
+        "options": [
+            "Dezenove",
+            "Cinco",
+            "Três",
+            "Quarenta"
+        ],
+        "answer": 0,
+        "note": "Foram dezenove coroações, entre 1563 e 1830, na época em que Bratislava era a capital húngara."
+    },
+    {
+        "q": "A Ponte SNP, sobre o Danúbio, tem no topo…",
+        "options": [
+            "um farol",
+            "um restaurante em forma de disco voador",
+            "um castelo",
+            "uma igreja"
+        ],
+        "answer": 1,
+        "note": "O “UFO” fica a cerca de 95 metros de altura, com restaurante e mirante sobre o rio."
+    },
+    {
+        "q": "O que significa a sigla SNP, da ponte de Bratislava?",
+        "options": [
+            "Sociedade Nacional de Pontes",
+            "Sul, Norte e Ponte",
+            "Insurreição Nacional Eslovaca",
+            "Serviço Naval do Danúbio"
+        ],
+        "answer": 2,
+        "note": "É uma homenagem ao levante eslovaco de 1944 contra a ocupação nazista."
+    },
+    {
+        "q": "Em que ano a Ponte SNP foi inaugurada?",
+        "options": [
+            "1972",
+            "1945",
+            "1989",
+            "1993"
+        ],
+        "answer": 0,
+        "note": "Inaugurada em 1972, na época comunista — a obra demoliu parte da cidade velha."
+    },
+    {
+        "q": "O que é o Čumil?",
+        "options": [
+            "Um bolo típico",
+            "Um castelo",
+            "Um rio",
+            "Uma estátua de um homem saindo do bueiro"
+        ],
+        "answer": 3,
+        "note": "Criado em 1997, o “observador” de bronze virou o mascote mais fotografado da cidade."
+    },
+    {
+        "q": "O que o nome Čumil significa?",
+        "options": [
+            "O guardião",
+            "O observador",
+            "O trabalhador",
+            "O viajante"
+        ],
+        "answer": 1,
+        "note": "Ele observa a rua com um sorriso maroto — e dizem que esfregar o capacete dele dá sorte."
+    },
+    {
+        "q": "Como se chamou a revolução pacífica de 1989 na Tchecoslováquia?",
+        "options": [
+            "Revolução de Veludo",
+            "Primavera de Praga",
+            "Revolução dos Cravos",
+            "Revolução de Outubro"
+        ],
+        "answer": 0,
+        "note": "A Revolução de Veludo derrubou o regime comunista sem violência."
+    },
+    {
+        "q": "Quando nasceu a Eslováquia independente?",
+        "options": [
+            "28 de outubro de 1918",
+            "17 de novembro de 1989",
+            "1º de maio de 2004",
+            "1º de janeiro de 1993"
+        ],
+        "answer": 3,
+        "note": "O “divórcio de veludo” separou tchecos e eslovacos em paz, em 1º de janeiro de 1993."
+    },
+    {
+        "q": "Bratislava é a única capital do mundo que…",
+        "options": [
+            "já foi capital de outro reino",
+            "fica à beira de um rio",
+            "faz fronteira com dois países",
+            "tem um castelo"
+        ],
+        "answer": 2,
+        "note": "Ela encosta na Áustria e na Hungria — Viena fica pertinho, logo ali do outro lado da fronteira."
+    },
+    {
+        "q": "Segundo a tradição, o que os nobres húngaros gritaram para Maria Teresa em Pressburg?",
+        "options": [
+            "“Fora os Habsburgo!”",
+            "“Nossa vida e nosso sangue!”",
+            "“Deus salve a Hungria!”",
+            "“Viva a rainha!”"
+        ],
+        "answer": 1,
+        "note": "“Vitam et sanguinem!” — com esse apoio, Maria Teresa salvou o império e reinou quarenta anos."
+    },
+    {
+        "q": "Qual imperatriz, um século depois de Maria Teresa, também foi coroada rainha da Hungria e amada pelos húngaros?",
+        "options": [
+            "Sissi",
+            "Vitória",
+            "Catarina de Médici",
+            "Maria Antonieta"
+        ],
+        "answer": 0,
+        "note": "A Sissi foi coroada em Budapeste em 1867 — a história dela está na página escondida da imperatriz."
+    }
+];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita ao castelo de Bratislava. 🏰';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Maria Teresa aprovaria — a cidade das coroações vai fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Ouçam a história de Bratislava no caminho e tentem outra vez.';
+    } else {
+      msg = 'Bratislava tem mais história do que parece mesmo. Ouçam o áudio com calma e joguem de novo!';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>

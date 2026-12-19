@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salzburgo (Salzburg) — Lara e Pedro Henrique</title>
+<meta name="description" content="A história de Salzburgo para a Lara e o Pedro Henrique: Mozart, fortaleza, Mirabell, o sal, áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .cross-btn{display:block;text-align:center;background:var(--teal-dark);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 24px;min-height:56px;margin-top:16px}
+  .cross-btn:active{background:var(--teal)}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Salzburgo (Salzburg)</h1>
+  <p class="subtitle">A cidade do sal, de Mozart e das montanhas — para a Lara e o Pedro Henrique</p>
+</header>
+<div class="wrap">
+
+  <section aria-labelledby="pontos">
+    <h2 id="pontos">Pontos importantes para conhecer</h2>
+    <p style="margin:0 4px 16px">Lara e Pedro Henrique, vocês chegam a Salzburgo em <strong>12 de janeiro</strong> e ficam até o dia 14. O nome da cidade já entrega o segredo dela: <em>Salz</em> é <strong>sal</strong> e <em>Burg</em> é <strong>fortaleza</strong> — “fortaleza do sal”. Foi o sal, o “ouro branco” das montanhas vizinhas, que enriqueceu os príncipes-arcebispos que governaram Salzburgo por séculos e construíram esta cidade barroca entre o rio Salzach e os Alpes. E, claro, foi aqui que nasceu Mozart.</p>
+    <div class="card dark">
+      <span class="place-tag">Casa natal de Mozart</span>
+      <figure class="photo"><img src="img/salzburgo-casa-mozart.jpg" alt="Fachada amarela da casa natal de Mozart, na Getreidegasse, em Salzburgo" loading="lazy"><figcaption>A casa amarela da Getreidegasse onde Mozart nasceu. Foto: Hiroki Ogawa, CC BY 3.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Onde nasceu o gênio</h3>
+      <p>Na <strong>Getreidegasse nº 9</strong>, a rua comercial mais famosa da cidade velha, com suas placas de ferro forjado, fica a casa amarela onde <strong>Wolfgang Amadeus Mozart nasceu em 27 de janeiro de 1756</strong>. A família morou ali por mais de vinte anos, e hoje o museu guarda instrumentos, cartas e retratos da família — inclusive da irmã <strong>Nannerl</strong>, também musicista talentosíssima, que tocava em turnê com o irmão quando os dois eram crianças-prodígio.</p>
+    </div>
+    <div class="card green">
+      <span class="place-tag">Fortaleza de Hohensalzburg</span>
+      <figure class="photo"><img src="img/salzburgo-fortaleza.jpg" alt="Fortaleza branca de Hohensalzburg sobre a colina, em Salzburgo" loading="lazy"><figcaption>A fortaleza de Hohensalzburg vigiando a cidade velha. Foto: Andreas Stiasny, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A fortaleza que nunca caiu</h3>
+      <p>No alto da colina, a fortaleza de Hohensalzburg é uma das <strong>maiores fortalezas medievais preservadas da Europa</strong>. Começou a ser construída em <strong>1077</strong>, pelo arcebispo Gebhard, e foi crescendo por séculos para proteger o sal e o poder dos príncipes-arcebispos. Nunca foi tomada em batalha — em 1800, foi entregue aos franceses sem luta. Subam pelo funicular e reparem nos aposentos dourados e na vista: em dia claro, os Alpes fecham o horizonte.</p>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Palácio e Jardins de Mirabell</span>
+      <figure class="photo"><img src="img/salzburgo-mirabell.jpg" alt="Jardins de Mirabell com a fortaleza de Hohensalzburg ao fundo" loading="lazy"><figcaption>Os jardins de Mirabell, com a fortaleza ao fundo. Foto: Isiwal, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Um palácio nascido de uma história de amor</h3>
+      <p>Em 1606, o príncipe-arcebispo <strong>Wolf Dietrich</strong> mandou construir um palácio fora das muralhas para a sua amada, <strong>Salome Alt</strong>, com quem teve quinze filhos — um escândalo para um arcebispo! O palácio ganhou depois o nome de Mirabell. Os jardins geométricos, com a fonte do Pégaso, ficaram mundialmente famosos como cenário do filme <strong><em>A Noviça Rebelde</em></strong> (<em>The Sound of Music</em>): é nas escadarias daqui que Maria e as crianças cantam “Dó-Ré-Mi”.</p>
+    </div>
+    <div class="card dark">
+      <span class="place-tag">Catedral de Salzburgo</span>
+      <figure class="photo"><img src="img/salzburgo-catedral.jpg" alt="Catedral de Salzburgo com suas torres e cúpula verdes" loading="lazy"><figcaption>A catedral barroca de Salzburgo, com suas torres verdes. Foto: Flocci Nivis, CC BY 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Onde Mozart foi batizado</h3>
+      <p>A catedral barroca, consagrada em <strong>1628</strong>, é o coração da cidade velha, cercada de praças onde acontece o festival de Salzburgo. Foi aqui que <strong>Mozart foi batizado</strong>, um dia depois de nascer — a pia batismal ainda está lá — e onde ele trabalhou como músico da corte do arcebispo, compondo missas para as celebrações. As torres e a cúpula verdes viraram o cartão-postal da cidade, junto com a fortaleza.</p>
+    </div>
+    <div class="card green">
+      <span class="place-tag">O sal e os príncipes-arcebispos</span>
+      <h3>O ouro branco que construiu a cidade</h3>
+      <p>Salzburgo não era só uma cidade: era um <strong>Estado independente</strong>, governado por príncipes-arcebispos que eram ao mesmo tempo chefes da Igreja e governantes, com exército, moeda e corte próprios. A riqueza vinha do <strong>sal</strong> extraído das minas das montanhas vizinhas, como as de Hallein, e transportado pelo rio Salzach. Esse poder durou até <strong>1803</strong>, quando o principado foi secularizado nas guerras napoleônicas. Todo o barroco dourado que vocês veem foi pago com sal.</p>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">A Noviça Rebelde</span>
+      <h3>Salzburgo no cinema</h3>
+      <p>O filme <strong><em>A Noviça Rebelde</em></strong> (1965), com Julie Andrews, conta a história real da família von Trapp e foi filmado em Salzburgo: os jardins de Mirabell, a abadia de Nonnberg (onde Maria era noviça), o gazebo do palácio de Hellbrunn e o lago do <strong>palácio de Leopoldskron</strong>, cuja fachada para a água é a “casa” da família no filme. Curiosidade: durante muito tempo, o filme fez mais sucesso no resto do mundo do que na própria Áustria.</p>
+    </div>
+  </section>
+  <section aria-labelledby="ouca">
+    <h2 id="ouca">Ouça a história da cidade</h2>
+    <div class="card chapter blue">
+      <h3>Salzburgo, a cidade do sal e de Mozart</h3>
+      <p class="meta">Para ouvir no trem, vindo de Viena · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/07-salzburgo.mp3"></audio>
+    </div>
+  </section>
+  <section aria-labelledby="historia">
+    <h2 id="historia">Uma história especial</h2>
+    <div class="card">
+      <h3>O chute que libertou Mozart</h3>
+      <p>Mozart passou a juventude a serviço do príncipe-arcebispo <strong>Hieronymus Colloredo</strong>, que o tratava como um criado qualquer: salário baixo, obrigação de comer com os empregados e proibição de se apresentar por conta própria. Em 1781, durante uma estadia em Viena, Mozart pediu demissão — e o arcebispo se recusou a liberá-lo.</p>
+      <p>Depois de semanas de humilhações, o conde Arco, mordomo do arcebispo, resolveu a questão do pior jeito: segundo o próprio Mozart contou em carta ao pai, foi <strong>expulso da sala com um chute no traseiro</strong>. Humilhado, mas livre, Mozart ficou em Viena e começou a carreira independente que produziria suas maiores obras. Ou seja: um dos maiores gênios da música foi “demitido” a pontapés — e Salzburgo, que o tratou tão mal, hoje vive da fama dele.</p>
+    </div>
+    <div class="card dark">
+      <span class="place-tag">Página escondida</span>
+      <h3>A Sissi e as montanhas de Salzburgo</h3>
+      <p>Salzburgo era a porta para a região dos lagos e dos Alpes que a Sissi tanto amava — o ar livre que ela buscava longe da corte de Viena. Perto daqui fica também o palácio de Leopoldskron, à beira do lago. É a história do capítulo 5 do audiobook dela: ouçam olhando as montanhas.</p>
+      <a class="cross-btn" href="sissi.html">Abrir a página da Imperatriz Sissi 👑</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz — Salzburgo (Salzburg)</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre Salzburgo e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="#">← Voltar para o site da viagem</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var questions = [
+    {
+        "q": "O que significa “Salz”, em Salzburgo?",
+        "options": [
+            "Música",
+            "Rio",
+            "Sal",
+            "Montanha"
+        ],
+        "answer": 2,
+        "note": "<em>Salz</em> é sal e <em>Burg</em> é fortaleza: Salzburgo é a “fortaleza do sal”."
+    },
+    {
+        "q": "Qual rio passa por Salzburgo?",
+        "options": [
+            "Salzach",
+            "Enns",
+            "Danúbio",
+            "Inn"
+        ],
+        "answer": 0,
+        "note": "O Salzach transportava o sal das montanhas — o nome dele também vem do sal."
+    },
+    {
+        "q": "Quem nasceu em Salzburgo em 27 de janeiro de 1756?",
+        "options": [
+            "Beethoven",
+            "Haydn",
+            "Strauss",
+            "Mozart"
+        ],
+        "answer": 3,
+        "note": "Wolfgang Amadeus Mozart nasceu na casa amarela da Getreidegasse nº 9."
+    },
+    {
+        "q": "Em qual rua fica a casa natal de Mozart?",
+        "options": [
+            "Mirabellplatz",
+            "Getreidegasse",
+            "Ringstrasse",
+            "Kärntner Strasse"
+        ],
+        "answer": 1,
+        "note": "A Getreidegasse, com suas placas de ferro forjado, é a rua mais famosa da cidade velha."
+    },
+    {
+        "q": "Como se chamava a irmã de Mozart, também musicista talentosa?",
+        "options": [
+            "Maria",
+            "Constanze",
+            "Nannerl",
+            "Salome"
+        ],
+        "answer": 2,
+        "note": "Nannerl tocava em turnê com o irmão quando os dois eram crianças-prodígio."
+    },
+    {
+        "q": "Em que ano começou a construção da fortaleza de Hohensalzburg?",
+        "options": [
+            "1277",
+            "1556",
+            "1756",
+            "1077"
+        ],
+        "answer": 3,
+        "note": "O arcebispo Gebhard começou a fortaleza em 1077, para proteger o sal e o poder da cidade."
+    },
+    {
+        "q": "A fortaleza de Hohensalzburg é famosa por…",
+        "options": [
+            "nunca ter sido tomada em batalha",
+            "ser feita de sal",
+            "ter o maior sino da Europa",
+            "ter sido destruída três vezes"
+        ],
+        "answer": 0,
+        "note": "Nunca caiu em batalha: em 1800, foi entregue aos franceses sem luta."
+    },
+    {
+        "q": "Quem mandou construir o palácio de Mirabell, em 1606?",
+        "options": [
+            "Maria Teresa",
+            "O príncipe-arcebispo Wolf Dietrich",
+            "O imperador Francisco José",
+            "Mozart"
+        ],
+        "answer": 1,
+        "note": "Wolf Dietrich construiu Mirabell para a amada, Salome Alt — um escândalo para um arcebispo."
+    },
+    {
+        "q": "Para quem Wolf Dietrich construiu o palácio de Mirabell?",
+        "options": [
+            "Para o imperador",
+            "Para Mozart",
+            "Para a irmã dele",
+            "Para Salome Alt, sua amada"
+        ],
+        "answer": 3,
+        "note": "Salome Alt teve quinze filhos com o arcebispo — e ganhou um palácio."
+    },
+    {
+        "q": "Em qual filme os jardins de Mirabell ficaram famosos no mundo todo?",
+        "options": [
+            "O Terceiro Homem",
+            "Sissi",
+            "A Noviça Rebelde",
+            "Amadeus"
+        ],
+        "answer": 2,
+        "note": "É nas escadarias de Mirabell que Maria e as crianças cantam “Dó-Ré-Mi” em <em>A Noviça Rebelde</em>."
+    },
+    {
+        "q": "A catedral de Salzburgo foi consagrada em que ano?",
+        "options": [
+            "1628",
+            "1756",
+            "1077",
+            "1492"
+        ],
+        "answer": 0,
+        "note": "A catedral barroca foi consagrada em 1628 e é o coração da cidade velha."
+    },
+    {
+        "q": "O que aconteceu com Mozart na catedral de Salzburgo?",
+        "options": [
+            "Ele se casou",
+            "Ele foi batizado",
+            "Ele foi coroado",
+            "Ele deu o primeiro concerto"
+        ],
+        "answer": 1,
+        "note": "Mozart foi batizado ali um dia depois de nascer — a pia batismal ainda está na catedral."
+    },
+    {
+        "q": "Quem governava Salzburgo como Estado independente?",
+        "options": [
+            "Os Habsburgo",
+            "Um rei eleito",
+            "Os príncipes-arcebispos",
+            "A República de Veneza"
+        ],
+        "answer": 2,
+        "note": "Os príncipes-arcebispos eram chefes da Igreja e governantes, com exército e moeda próprios."
+    },
+    {
+        "q": "De onde vinha a riqueza de Salzburgo?",
+        "options": [
+            "Do sal das montanhas vizinhas",
+            "Do vinho",
+            "Da seda",
+            "Do ouro"
+        ],
+        "answer": 0,
+        "note": "O sal, o “ouro branco”, pagou todo o barroco dourado da cidade."
+    },
+    {
+        "q": "Até que ano durou o principado dos arcebispos de Salzburgo?",
+        "options": [
+            "1918",
+            "1945",
+            "1756",
+            "1803"
+        ],
+        "answer": 3,
+        "note": "O principado foi secularizado em 1803, nas guerras napoleônicas."
+    },
+    {
+        "q": "Qual palácio, à beira de um lago, é a “casa” da família von Trapp no filme?",
+        "options": [
+            "Hellbrunn",
+            "Leopoldskron",
+            "Schönbrunn",
+            "Mirabell"
+        ],
+        "answer": 1,
+        "note": "A fachada do palácio de Leopoldskron para o lago é a casa da família em <em>A Noviça Rebelde</em>."
+    },
+    {
+        "q": "Quem era o príncipe-arcebispo patrão de Mozart?",
+        "options": [
+            "Hieronymus Colloredo",
+            "Paris Lodron",
+            "Wolf Dietrich",
+            "Gebhard"
+        ],
+        "answer": 0,
+        "note": "Colloredo tratava Mozart como um criado e se recusava a liberá-lo."
+    },
+    {
+        "q": "Como Mozart foi finalmente “demitido” da corte de Salzburgo, em 1781?",
+        "options": [
+            "Por carta do imperador",
+            "Ele fugiu de noite",
+            "Com uma festa de despedida",
+            "Com um chute no traseiro do conde Arco"
+        ],
+        "answer": 3,
+        "note": "Segundo o próprio Mozart contou ao pai, foi expulso com um chute — humilhado, mas livre."
+    },
+    {
+        "q": "Para qual cidade Mozart foi depois de deixar Salzburgo?",
+        "options": [
+            "Paris",
+            "Praga",
+            "Viena",
+            "Londres"
+        ],
+        "answer": 2,
+        "note": "Em Viena, Mozart começou a carreira independente que produziria suas maiores obras."
+    },
+    {
+        "q": "Salzburgo era a porta para a região que qual imperatriz amava?",
+        "options": [
+            "Maria Antonieta",
+            "Sissi",
+            "Vitória",
+            "Catarina, a Grande"
+        ],
+        "answer": 1,
+        "note": "A Sissi amava os lagos e os Alpes da região — é a história do capítulo 5 do audiobook dela."
+    },
+    {
+        "q": "Em que ano foi lançado o filme <em>A Noviça Rebelde</em>?",
+        "options": [
+            "1965",
+            "1975",
+            "1985",
+            "1955"
+        ],
+        "answer": 0,
+        "note": "O filme de 1965, com Julie Andrews, apresentou Salzburgo ao mundo inteiro."
+    }
+];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita à casa de Mozart. 🎼';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Mozart aprovaria — Salzburgo vai fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Ouçam a história de Salzburgo no trem e tentem outra vez.';
+    } else {
+      msg = 'Salzburgo guarda muita história mesmo. Ouçam o áudio com calma e joguem de novo!';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>

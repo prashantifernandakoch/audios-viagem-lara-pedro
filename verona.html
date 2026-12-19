@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verona — Lara e Pedro Henrique</title>
+<meta name="description" content="Verona para a Lara e o Pedro Henrique: Arena romana, Casa de Julieta, Dante, os Della Scala, áudio da cidade e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Verona</h1>
+  <p class="subtitle">A cidade de Romeu e Julieta — e de dois mil anos de história, para a Lara e o Pedro Henrique</p>
+</header>
+
+<div class="wrap">
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p>Vocês chegam a <strong>Verona em 14 de janeiro</strong> e ficam até o dia 15 — tempo suficiente para uma cidade que parece um museu a céu aberto, mas continua viva, com mercado, cafés e gente atravessando pontes romanas a caminho do trabalho.</p>
+      <p>Verona foi cidade romana, capital dos senhores Della Scala na Idade Média, cenário da história de amor mais famosa do mundo e refúgio de Dante exilado. Tudo isso cabe num centro histórico que se percorre a pé, abraçado pela curva do <strong>rio Ádige</strong>. Preparem os olhos: quase cada esquina guarda dois mil anos.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pontos">
+    <h2 id="pontos">Pontos importantes para conhecer</h2>
+    <div class="card dark">
+      <span class="place-tag">Arena de Verona</span>
+      <figure class="photo"><img src="img/verona-arena.jpg" alt="Exterior da Arena de Verona, anfiteatro romano de pedra com arcos" loading="lazy"><figcaption>A Arena de Verona, anfiteatro romano do século I que virou o templo da ópera ao ar livre. Foto: NorbertNagel, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>O Coliseu que virou casa de ópera</h3>
+      <p>Construída por volta do <strong>ano 30 d.C.</strong>, a Arena é um anfiteatro romano mais antigo que o Coliseu de Roma — e, ao contrário dele, continua em pleno uso. Na Antiguidade, recebia cerca de <strong>30 mil espectadores</strong> para lutas de gladiadores e espetáculos; um terremoto em 1117 derrubou quase todo o anel externo, do qual sobrou só um pedaço, a famosa <em>ala</em>.</p>
+      <p>Desde <strong>1913</strong>, quando <em>Aida</em>, de Verdi, abriu o festival de ópera de verão, a Arena é sinônimo de música sob as estrelas. Em janeiro vocês a verão em modo inverno, sem o palco de verão — mas reparem na pedra rosada e imaginem a multidão romana entrando pelos arcos.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Casa de Julieta</span>
+      <figure class="photo"><img src="img/verona-julieta.jpg" alt="O balcão de pedra da Casa de Julieta, em Verona" loading="lazy"><figcaption>O balcão de pedra da Casa de Julieta — criado no século XX para a história de Shakespeare. Foto: Guilhem Dulous, CC BY-SA 1.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Tradição e ficção, de mãos dadas</h3>
+      <p>Aqui vale separar o fato da lenda, sem estragar a magia: <strong>Romeu e Julieta são personagens de ficção</strong>, da peça de Shakespeare escrita nos anos 1590 — ele nunca esteve em Verona. A casa medieval pertencia à família <strong>Cappello</strong>, cujo nome lembra os Capuleto da peça, e foi isso que ligou o endereço à história.</p>
+      <p>O balcão de pedra, tão fotografado, só foi acrescentado nos <strong>anos 1930</strong>, no século XX. Mesmo assim, o pátio virou lugar de peregrinação romântica: há uma estátua de Julieta, bilhetes de amor nas paredes e até um clube de voluntárias que responde às cartas endereçadas a ela. Ficção ou não, poucos lugares no mundo falam tanto de amor.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">Piazza delle Erbe</span>
+      <figure class="photo"><img src="img/verona-praca-ervas.jpg" alt="Vista aérea da Piazza delle Erbe e dos telhados de Verona" loading="lazy"><figcaption>A Piazza delle Erbe vista do alto, com a Torre dei Lamberti ao fundo. Foto: High Contrast, CC BY 3.0 de (Wikimedia Commons).</figcaption></figure>
+      <h3>O mercado sobre o fórum romano</h3>
+      <p>A praça mais animada de Verona ocupa o lugar do antigo <strong>fórum romano</strong> — ou seja, há dois mil anos as pessoas se encontram e comerciam exatamente ali. O nome vem do mercado de ervas e verduras (<em>erbe</em>) que funcionava na praça; hoje há barracas, cafés e o vai-e-vem do centro.</p>
+      <p>Reparem na fonte com a <strong>Madonna Verona</strong>, estátua romana reaproveitada na Idade Média, nas fachadas pintadas das casas e na <strong>Torre dei Lamberti</strong>, de 84 metros, que domina a vista. É o lugar perfeito para um café olhando a cidade passar.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">Rio Ádige e Ponte Pietra</span>
+      <figure class="photo"><img src="img/verona-ponte-pietra.jpg" alt="Ponte Pietra sobre o rio Ádige, em Verona" loading="lazy"><figcaption>A Ponte Pietra sobre o rio Ádige, com a igreja de San Giorgio in Braida ao fundo. Foto: Ввласенко, CC BY-SA 3.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A curva do rio que abraça a cidade</h3>
+      <p>O <strong>Ádige</strong>, segundo rio mais longo da Itália, faz uma grande curva em Verona e desenha o centro histórico. A <strong>Ponte Pietra</strong> é a ponte mais antiga da cidade, de origem romana: destruída na Segunda Guerra Mundial, foi reconstruída com as pedras originais recuperadas do rio.</p>
+      <p>Atravessando a ponte, vocês chegam ao <strong>Teatro Romano</strong>, do século I a.C., escavado na colina, e podem subir ao <strong>Castel San Pietro</strong> para a vista mais bonita de Verona: telhados, torres e o rio desenhando um S. Ao entardecer de janeiro, a luz é especial.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Os Della Scala</span>
+      <h3>Os senhores da escada</h3>
+      <p>Entre <strong>1262 e 1387</strong>, Verona foi governada pela família <strong>Della Scala</strong> — <em>scala</em> é escada em italiano, e a escada virou o brasão deles, espalhado pela cidade. Sob <strong>Cangrande I</strong>, o mais famoso, Verona virou uma pequena potência e um centro de cultura que atraiu artistas e poetas.</p>
+      <p>Os túmulos góticos da família, as <strong>Arche Scaligere</strong>, parecem pequenas igrejas de pedra rendilhada no meio da rua. E o <strong>Castelvecchio</strong>, fortaleza de tijolos vermelhos às margens do Ádige, com sua ponte fortificada, guarda hoje o museu da cidade. Reparem: quase tudo que é medieval e grandioso em Verona tem a mão dos Della Scala.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">Dante em Verona</span>
+      <h3>O poeta exilado</h3>
+      <p>Expulso de Florença em <strong>1302</strong>, <strong>Dante Alighieri</strong> encontrou refúgio em Verona, primeiro com Bartolomeo della Scala e, anos depois, com Cangrande I, a quem dedicou o <em>Paraíso</em>, a última parte da <em>Divina Comédia</em>.</p>
+      <p>A estátua dele fica na <strong>Piazza dei Signori</strong>, a praça elegante ao lado da Piazza delle Erbe, cercada pelos palácios do poder medieval. É um encontro bonito: o maior poeta da língua italiana, acolhido pela cidade de vocês justamente quando não tinha mais casa.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ouca">
+    <h2 id="ouca">Ouça a história da cidade</h2>
+    <div class="card chapter blue">
+      <h3>Verona, a cidade do amor e da Arena</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/08-verona.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="historia-especial">
+    <h2 id="historia-especial">Uma história especial</h2>
+    <div class="card dark">
+      <h3>O pão salgado do exílio</h3>
+      <p>Quando Dante foi exilado de Florença, perdeu tudo: a casa, os bens, a cidade, o direito de voltar. Condenado à morte se retornasse, ele passou o resto da vida — quase vinte anos — como hóspede de senhores de outras cidades, dependendo da generosidade alheia.</p>
+      <p>No <em>Paraíso</em>, ele descreve o exílio numa imagem que a Itália nunca esqueceu: <em>“tu provarás como sabe a sal o pão alheio, e como é duro caminho subir e descer as escadas dos outros”</em>. O pão dos outros é salgado de lágrimas; as escadas dos outros lembram que ali você é sempre visita.</p>
+      <p>Em Verona, porém, Dante encontrou mais que abrigo: encontrou respeito. Cangrande I o tratou como o grande poeta que ele era, e foi nessa cidade — a de vocês nos dias 14 e 15 — que parte da <em>Divina Comédia</em> ganhou forma. Quando passarem pela estátua dele na Piazza dei Signori, lembrem: ali está um homem que transformou a dor de não ter casa na maior obra da literatura italiana.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="destaque">
+    <h2 id="destaque">Para continuar a história</h2>
+    <div class="card green">
+      <span class="place-tag">Destaque · A Imperatriz Sissi</span>
+      <h3>Verona já foi austríaca — e a Sissi não era querida aqui</h3>
+      <p>Entre 1815 e 1866, Verona fez parte do reino da <strong>Lombardia-Vêneto</strong>, governado pela Áustria. A imperatriz <strong>Sissi</strong>, tão amada na Hungria, era aqui a soberana de uma potência estrangeira — e os italianos, que lutavam pela independência e pela unificação do país, a recebiam com frieza.</p>
+      <p>É um contraste que atravessa a viagem de vocês: a mesma mulher, coroada e adorada em Budapeste, impopular em Verona e Milão. Conheçam a história inteira dela na página escondida da imperatriz.</p>
+      <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz de Verona</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre Verona e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="#">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var questions = [
+    {
+        "q": "Em que época foi construída a Arena de Verona?",
+        "options": [
+            "Na Idade Média, para torneios",
+            "Por volta do ano 30 d.C., na época romana",
+            "No século XIX, para a ópera",
+            "Na época de Shakespeare"
+        ],
+        "answer": 1,
+        "note": "A Arena é romana, do século I — mais antiga que o Coliseu de Roma e ainda em uso."
+    },
+    {
+        "q": "O que derrubou quase todo o anel externo da Arena?",
+        "options": [
+            "Um incêndio",
+            "A Segunda Guerra Mundial",
+            "Um terremoto em 1117",
+            "Uma enchente do Ádige"
+        ],
+        "answer": 2,
+        "note": "O terremoto de 1117 derrubou o anel externo; sobrou só um pedaço, a famosa ala."
+    },
+    {
+        "q": "Desde quando a Arena recebe o festival de ópera de verão?",
+        "options": [
+            "Desde 1913, com Aida de Verdi",
+            "Desde a época romana",
+            "Desde 1800",
+            "Desde depois da Segunda Guerra"
+        ],
+        "answer": 0,
+        "note": "Em 1913, Aida abriu o festival — e a Arena virou templo da ópera ao ar livre."
+    },
+    {
+        "q": "Romeu e Julieta existiram de verdade?",
+        "options": [
+            "Sim, eram de famílias rivais de Verona",
+            "Sim, mas viveram em Veneza",
+            "Não se sabe, é um mistério",
+            "Não, são personagens de ficção de Shakespeare"
+        ],
+        "answer": 3,
+        "note": "São criação de Shakespeare, que nunca esteve em Verona — a cidade abraçou a história mesmo assim."
+    },
+    {
+        "q": "Por que aquela casa virou a Casa de Julieta?",
+        "options": [
+            "Porque Shakespeare morou nela",
+            "Porque pertencia à família Cappello, nome parecido com Capuleto",
+            "Porque Julieta nasceu ali",
+            "Porque era a casa mais antiga da cidade"
+        ],
+        "answer": 1,
+        "note": "Cappello lembra Capuleto — e foi essa semelhança que ligou a casa medieval à peça."
+    },
+    {
+        "q": "Quando foi acrescentado o famoso balcão da Casa de Julieta?",
+        "options": [
+            "Na Idade Média",
+            "Na época de Shakespeare",
+            "Nos anos 1930, no século XX",
+            "No século XVIII"
+        ],
+        "answer": 2,
+        "note": "O balcão de pedra é do século XX — criado para a lenda, e hoje é um dos mais fotografados da Itália."
+    },
+    {
+        "q": "O que acontece com as cartas endereçadas a Julieta?",
+        "options": [
+            "Voluntárias respondem às cartas",
+            "São queimadas na praça",
+            "Vão para um museu fechado",
+            "São devolvidas pelos correios"
+        ],
+        "answer": 0,
+        "note": "Um clube de voluntárias responde às cartas de amor enviadas a Julieta, de todo o mundo."
+    },
+    {
+        "q": "A Piazza delle Erbe ocupa o lugar de quê?",
+        "options": [
+            "De um castelo medieval",
+            "De um porto fluvial",
+            "De um cemitério romano",
+            "Do antigo fórum romano"
+        ],
+        "answer": 3,
+        "note": "Há dois mil anos as pessoas se encontram e comerciam exatamente ali, no fórum romano."
+    },
+    {
+        "q": "De onde vem o nome Piazza delle Erbe?",
+        "options": [
+            "De uma família nobre",
+            "Do mercado de ervas e verduras",
+            "De um jardim de ervas medicinais",
+            "Da cor verde das fachadas"
+        ],
+        "answer": 1,
+        "note": "Erbe são ervas: ali funcionava o mercado de ervas e verduras da cidade."
+    },
+    {
+        "q": "Qual torre domina a vista da Piazza delle Erbe?",
+        "options": [
+            "A Torre de Pisa",
+            "A Torre dos Asinelli",
+            "A Torre dei Lamberti, de 84 metros",
+            "O campanário do Duomo"
+        ],
+        "answer": 2,
+        "note": "A Torre dei Lamberti, com 84 metros, é o mirante clássico do centro de Verona."
+    },
+    {
+        "q": "Qual rio faz a grande curva que abraça Verona?",
+        "options": [
+            "O Ádige",
+            "O Pó",
+            "O Tibre",
+            "O Arno"
+        ],
+        "answer": 0,
+        "note": "O Ádige, segundo rio mais longo da Itália, desenha o centro histórico com sua curva."
+    },
+    {
+        "q": "O que aconteceu com a Ponte Pietra na Segunda Guerra Mundial?",
+        "options": [
+            "Ficou intacta",
+            "Foi destruída e reconstruída com as pedras originais",
+            "Foi substituída por uma ponte de ferro",
+            "Virou ponte só para trens"
+        ],
+        "answer": 1,
+        "note": "Destruída na guerra, ela renasceu com as pedras originais recuperadas do rio."
+    },
+    {
+        "q": "Atravessando a Ponte Pietra, o que vocês encontram na colina?",
+        "options": [
+            "A Casa de Romeu",
+            "Um castelo austríaco",
+            "O Teatro Romano e o Castel San Pietro",
+            "A estação de trem"
+        ],
+        "answer": 2,
+        "note": "O Teatro Romano, do século I a.C., e a vista do Castel San Pietro sobre os telhados de Verona."
+    },
+    {
+        "q": "Quem governou Verona entre 1262 e 1387?",
+        "options": [
+            "Os Médici",
+            "Os Gonzaga",
+            "Os Habsburgo",
+            "A família Della Scala"
+        ],
+        "answer": 3,
+        "note": "Os Della Scala — scala é escada — fizeram de Verona uma pequena potência medieval."
+    },
+    {
+        "q": "Qual é o brasão dos Della Scala, espalhado pela cidade?",
+        "options": [
+            "Uma escada",
+            "Um leão",
+            "Uma águia",
+            "Uma rosa"
+        ],
+        "answer": 0,
+        "note": "A escada: scala em italiano. Reparem nela nos palácios e túmulos da família."
+    },
+    {
+        "q": "Como são os túmulos dos Della Scala, as Arche Scaligere?",
+        "options": [
+            "Pirâmides de pedra",
+            "Pequenas igrejas góticas de pedra rendilhada",
+            "Criptas subterrâneas",
+            "Torres redondas"
+        ],
+        "answer": 1,
+        "note": "Parecem igrejinhas góticas no meio da rua — um dos conjuntos medievais mais bonitos da Itália."
+    },
+    {
+        "q": "Quem foi o senhor de Verona que acolheu Dante e recebeu a dedicatória do Paraíso?",
+        "options": [
+            "Bartolomeo della Scala, apenas",
+            "O imperador da Áustria",
+            "Cangrande I della Scala",
+            "O papa"
+        ],
+        "answer": 2,
+        "note": "Cangrande I tratou Dante com respeito de grande poeta — e recebeu a dedicatória do Paraíso."
+    },
+    {
+        "q": "De onde Dante foi exilado em 1302?",
+        "options": [
+            "De Roma",
+            "De Veneza",
+            "De Milão",
+            "De Florença"
+        ],
+        "answer": 3,
+        "note": "Expulso de Florença, ele nunca pôde voltar — e escreveu a Divina Comédia no exílio."
+    },
+    {
+        "q": "Na imagem famosa de Dante, como é o pão do exílio?",
+        "options": [
+            "Salgado, o pão alheio",
+            "Doce como mel",
+            "Duro como pedra",
+            "Amargo como fel"
+        ],
+        "answer": 0,
+        "note": "“Como sabe a sal o pão alheio” — a imagem do exílio que a Itália nunca esqueceu."
+    },
+    {
+        "q": "Onde fica a estátua de Dante em Verona?",
+        "options": [
+            "Na Arena",
+            "Na Piazza dei Signori",
+            "No pátio da Casa de Julieta",
+            "Na Ponte Pietra"
+        ],
+        "answer": 1,
+        "note": "Na Piazza dei Signori, a praça elegante ao lado da Piazza delle Erbe."
+    },
+    {
+        "q": "Entre 1815 e 1866, Verona fez parte de qual reino governado pela Áustria?",
+        "options": [
+            "Reino da Sardenha",
+            "Reino de Nápoles",
+            "Lombardia-Vêneto",
+            "Estados Papais"
+        ],
+        "answer": 2,
+        "note": "A Lombardia-Vêneto austríaca — por isso a Sissi, amada na Hungria, era impopular aqui."
+    }
+];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = "Perfeito! Vocês já podem guiar o passeio por Verona. 🏛️";
+    } else if (score >= 16) {
+      msg = "Muito bem! Verona vai fazer ainda mais sentido agora — da Arena ao balcão da Julieta.";
+    } else if (score >= 11) {
+      msg = "Bom começo! Ouçam a história da cidade no caminho e tentem outra vez.";
+    } else {
+      msg = "Verona guarda dois mil anos de histórias mesmo. Ouçam o áudio com calma e joguem de novo!";
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+
+</script>
+
+</body>
+</html>

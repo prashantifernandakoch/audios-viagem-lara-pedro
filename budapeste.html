@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budapeste (Budapest) — Lara e Pedro Henrique</title>
+<meta name="description" content="A história de Budapeste para a Lara e o Pedro Henrique: Parlamento, Ponte das Correntes, Sissi, termas, audioguia e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .link-btn{display:block;text-align:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 24px;min-height:56px;margin-top:16px}
+  .link-btn:active{background:var(--teal-dark)}
+  footer a{color:var(--teal);font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Budapeste (Budapest)</h1>
+  <p class="subtitle">Lara e Pedro Henrique, bem-vindos à cidade do coração da Sissi</p>
+</header>
+
+<div class="wrap">
+
+  <section aria-labelledby="pontos">
+    <h2 id="pontos">Pontos importantes para conhecer</h2>
+    <p style="margin:0 4px 16px">De 5 a 8 de janeiro, vocês chegam à cidade do coração da Sissi. Budapeste nasceu da união, em <strong>1873</strong>, de três cidades: <strong>Buda</strong> e <strong>Óbuda</strong>, na margem das colinas, e <strong>Peste</strong>, na margem plana — separadas e ligadas pelo rio <strong>Danúbio</strong>. É uma capital de império, de águas termais e de uma história do século XX que ainda dói. Vão com calma: ela recompensa quem escuta.</p>
+
+    <div class="card dark">
+      <span class="place-tag">Parlamento</span>
+      <figure class="photo"><img src="img/budapeste-parlamento.jpg" alt="O Parlamento de Budapeste iluminado à beira do Danúbio" loading="lazy"><figcaption>O Parlamento húngaro iluminado, refletido no Danúbio. Foto: Pierre Blaché, CC0 (Wikimedia Commons).</figcaption></figure>
+      <h3>O palácio da democracia à beira do rio</h3>
+      <p>O <strong>Parlamento</strong> é o cartão-postal de Budapeste: uma renda de pedra neogótica à beira do Danúbio, inaugurada em <strong>1896</strong> para os mil anos da chegada dos magiares e concluída em 1904, obra do arquiteto <strong>Imre Steindl</strong> — que, tragicamente, ficou cego antes de ver o prédio pronto. São <strong>691 salas</strong> e uma cúpula de <strong>96 metros</strong> (o número homenageia o ano de 896). Lá dentro, sob a cúpula, fica guardada a <strong>Coroa Sagrada</strong> da Hungria, o símbolo mais venerado do país. Vocês visitam o Parlamento no dia <strong>7 de janeiro, às 15h</strong> — o audioguia completo está mais abaixo nesta página.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Ponte das Correntes</span>
+      <figure class="photo"><img src="img/budapeste-ponte.jpg" alt="A Ponte das Correntes de Budapeste iluminada à noite sobre o Danúbio" loading="lazy"><figcaption>A Ponte das Correntes à noite, ligando Buda a Peste. Foto: Wilfredo Rodríguez, CC0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A ponte que uniu duas cidades</h3>
+      <p>Inaugurada em <strong>1849</strong>, a <strong>Ponte das Correntes</strong> foi a primeira ponte permanente entre Buda e Peste — antes, atravessava-se de barco ou, no inverno, andando sobre o Danúbio congelado. Ela foi o sonho do conde <strong>István Széchenyi</strong>, o grande reformador húngaro, e obra do engenheiro inglês <strong>William Tierney Clark</strong>. Nas cabeceiras, dois leões de pedra guardam a travessia — reparem bem neles quando passarem a pé, de preferência ao entardecer, com o Parlamento acendendo do outro lado.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">Colina do Castelo, Igreja Matias e Bastião dos Pescadores</span>
+      <figure class="photo"><img src="img/budapeste-bastiao.jpg" alt="As torres brancas do Bastião dos Pescadores em Budapeste" loading="lazy"><figcaption>As torres de conto de fadas do Bastião dos Pescadores, na colina de Buda. Foto: Perituss, CC0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Onde a Sissi foi coroada rainha</h3>
+      <p>Na colina de Buda fica o <strong>Castelo</strong>, antiga residência dos reis, e a <strong>Igreja Matias</strong>, de telhado colorido como um bordado — foi nela que, em <strong>1867</strong>, Francisco José e a <strong>Sissi</strong> foram coroados rei e rainha da Hungria, no momento mais feliz da vida dela. Ao lado, o <strong>Bastião dos Pescadores</strong> (1905), com suas sete torres brancas de conto de fadas — uma para cada uma das <strong>sete tribos magiares</strong> que fundaram a Hungria —, oferece a vista mais bonita do Parlamento, do outro lado do rio.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">Termas Széchenyi e Rudas</span>
+      <figure class="photo"><img src="img/budapeste-termas.jpg" alt="Piscinas externas das Termas Széchenyi, em Budapeste" loading="lazy"><figcaption>As piscinas externas das Termas Széchenyi, vapor subindo na água quente. Foto: Marc Ryckaert, CC BY 3.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Águas quentes sobre a cidade fria</h3>
+      <p>Budapeste flutua sobre fontes termais: são mais de cem nascentes de água quente. As <strong>Termas Széchenyi</strong> (1913), um palácio neobarroco amarelo com piscinas externas fumegantes, são o maior complexo de banhos medicinais da Europa — mergulhar na água a 38 °C enquanto neva lá fora é um programa inesquecível de janeiro. Já as <strong>Termas Rudas</strong> guardam uma piscina octogonal do século XVI, construída pelos <strong>otomanos</strong>, que ocuparam Buda por quase 150 anos: tomar banho sob aquela cúpula é nadar dentro da história.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Ruin bars e bairro judeu</span>
+      <h3>Bar em prédio em ruínas, com alma</h3>
+      <p>No antigo bairro judeu de Peste, prédios abandonados viraram os famosos <strong>ruin bars</strong>: bares montados em pátios em ruínas, decorados com móveis velhos, bicicletas penduradas e luzinhas. O pioneiro é o <strong>Szimpla Kert</strong>, aberto em 2004, que virou símbolo da Budapeste criativa e jovem. Mesmo que não bebam, vale entrar para ver: é um museu vivo da cidade que se reinventou depois de décadas difíceis.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">1956 e a memória</span>
+      <h3>O outono em que Budapeste disse não</h3>
+      <p>Em <strong>23 de outubro de 1956</strong>, estudantes e trabalhadores tomaram as ruas de Budapeste pedindo liberdade e a saída das tropas soviéticas. Por alguns dias, pareceu possível. Em 4 de novembro, os tanques soviéticos voltaram e esmagaram a revolta; milhares morreram e muitos fugiram do país. A Hungria só se libertou do comunismo em 1989 — e a memória de 1956 está por toda a cidade, em placas, museus e na bandeira húngara com um buraco no meio, símbolo da revolta.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">Sapatos no Danúbio</span>
+      <h3>Um memorial para pisar devagar</h3>
+      <p>Na margem de Peste, perto do Parlamento, <strong>60 pares de sapatos de ferro</strong> estão alinhados na beira do rio, como se os donos tivessem acabado de sair deles. É o memorial <strong>Sapatos no Danúbio</strong> (2005), em homenagem às vítimas — em sua maioria judeus — assassinadas ali em 1944–45 pela milícia fascista húngara, a Cruz Flechada, que as obrigava a tirar os sapatos antes de atirar, para que os corpos caíssem na água. É um lugar de silêncio. Passem por lá com respeito, leiam, fiquem um minuto quietos. Viajar também é isso: lembrar.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ouca">
+    <h2 id="ouca">Ouça a história de Budapeste</h2>
+    <div class="card chapter blue">
+      <h3>Budapeste, a cidade do Danúbio</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/04-budapeste.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="historia-especial">
+    <h2 id="historia-especial">Uma história especial</h2>
+    <div class="card">
+      <h3>A ponte que nasceu de um inverno</h3>
+      <p>Conta-se que o jovem conde <strong>István Széchenyi</strong>, voltando para casa num inverno rigoroso, ficou preso do lado de Peste: o Danúbio estava cheio de gelo partido, nem barco atravessava, nem dava para andar sobre o rio. Ele teria perdido o enterro do próprio pai, do outro lado, em Buda — e jurou que a Hungria teria uma ponte permanente sobre o Danúbio, custasse o que custasse.</p>
+      <p>Széchenyi passou anos convencendo nobres, arrecadando dinheiro e enfrentando quem achava a ideia impossível. A ponte ficou pronta em <strong>1849</strong> — e mudou tudo: Buda e Peste, ligadas para sempre, se uniriam oficialmente em 1873, formando Budapeste. Quando vocês atravessarem a Ponte das Correntes, lembrem: ela nasceu da teimosia de um homem que não aceitou ficar separado de quem amava por causa de um rio congelado.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sissi">
+    <h2 id="sissi">Budapeste, a cidade do coração da Sissi</h2>
+    <div class="card green">
+      <span class="place-tag">Destaque · A Sissi</span>
+      <h3>A imperatriz que os húngaros amavam</h3>
+      <p>Se Viena sufocava a Sissi, Budapeste a abraçava. Ela aprendeu <strong>húngaro</strong>, defendia a causa do país na corte e, em <strong>1867</strong>, foi coroada <strong>rainha da Hungria na Igreja Matias</strong> — a mesma que vocês vão visitar na colina de Buda. A ponte <strong>Erzsébet</strong> (Isabel, em húngaro) leva o nome dela, e sua estátua junto ao Danúbio vive lembrada pelos húngaros.</p>
+      <p>Antes de subir a colina, ouçam a história completa dela na página escondida da imperatriz:</p>
+      <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="parlamento">
+    <h2 id="parlamento">O Parlamento por dentro: áudios da visita</h2>
+    <p style="margin:0 4px 16px">A visita de vocês ao Parlamento é no dia <strong>7 de janeiro, às 15h</strong>. Para chegar já sabendo o que estão vendo, ouçam antes a história do prédio e, durante o passeio, o audioguia em português, parada por parada.</p>
+
+    <div class="card chapter blue">
+      <h3>A história do Parlamento</h3>
+      <p class="meta">Para ouvir antes da visita de 7 de janeiro, às 15h · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/parlamento-budapeste-voz-jovem.mp3"></audio>
+    </div>
+
+    <div class="card chapter green">
+      <h3>Audioguia · Parada 1 — Boas-vindas e centro de visitantes</h3>
+      <p class="meta">O começo da visita</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/01-boas-vindas-centro-de-visitantes.mp3"></audio>
+    </div>
+
+    <div class="card chapter blue">
+      <h3>Audioguia · Parada 2 — A escadaria principal</h3>
+      <p class="meta">A subida de honra do palácio</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/02-escadaria-principal.mp3"></audio>
+    </div>
+
+    <div class="card chapter green">
+      <h3>Audioguia · Parada 3 — Salão da Cúpula e a Coroa Sagrada</h3>
+      <p class="meta">O símbolo mais venerado da Hungria</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/03-salao-da-cupula-coroa-sagrada.mp3"></audio>
+    </div>
+
+    <div class="card chapter blue">
+      <h3>Audioguia · Parada 4 — Salão da antiga Câmara dos Pares</h3>
+      <p class="meta">Onde os nobres se reuniam</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/04-salao-da-antiga-camara-dos-pares.mp3"></audio>
+    </div>
+
+    <div class="card chapter green">
+      <h3>Audioguia · Parada 5 — A Câmara dos Pares</h3>
+      <p class="meta">A sala de sessões histórica</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/05-camara-dos-pares.mp3"></audio>
+    </div>
+
+    <div class="card chapter blue">
+      <h3>Audioguia · Parada 6 — Encerramento</h3>
+      <p class="meta">O adeus ao Parlamento</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/06-encerramento.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz de Budapeste</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre a cidade do Danúbio e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.<br>
+    <a href="#">← Voltar para o site da viagem</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var questions = [
+    {
+        "q": "Budapeste nasceu da união de quais cidades, em 1873?",
+        "options": [
+            "Buda e Viena",
+            "Buda, Peste e Óbuda",
+            "Peste e Bratislava",
+            "Óbuda e Esztergom"
+        ],
+        "answer": 1,
+        "note": "Buda e Óbuda, nas colinas, e Peste, na margem plana — unidas em 1873."
+    },
+    {
+        "q": "Qual rio separa Buda de Peste?",
+        "options": [
+            "Vístula",
+            "Tisza",
+            "Danúbio",
+            "Elba"
+        ],
+        "answer": 2,
+        "note": "O Danúbio — o rio que vocês vão atravessar a pé pela Ponte das Correntes."
+    },
+    {
+        "q": "Em que ano o Parlamento de Budapeste foi inaugurado?",
+        "options": [
+            "1945",
+            "1896",
+            "1913",
+            "1849"
+        ],
+        "answer": 1,
+        "note": "Em 1896, para os mil anos da chegada dos magiares; a obra terminou em 1904."
+    },
+    {
+        "q": "Quem foi o arquiteto do Parlamento?",
+        "options": [
+            "Alajos Hauszmann",
+            "Miklós Ybl",
+            "Ödön Lechner",
+            "Imre Steindl"
+        ],
+        "answer": 3,
+        "note": "Imre Steindl — que ficou cego antes de ver o prédio pronto."
+    },
+    {
+        "q": "Qual é a altura da cúpula do Parlamento?",
+        "options": [
+            "96 metros",
+            "76 metros",
+            "56 metros",
+            "116 metros"
+        ],
+        "answer": 0,
+        "note": "96 metros, em homenagem ao ano de 896, da chegada dos magiares."
+    },
+    {
+        "q": "O que fica guardado sob a cúpula do Parlamento?",
+        "options": [
+            "A Coroa Sagrada da Hungria",
+            "A espada de Átila",
+            "O tesouro real",
+            "Os arquivos do país"
+        ],
+        "answer": 0,
+        "note": "A Coroa Sagrada, o símbolo mais venerado da Hungria — parada 3 do audioguia de vocês."
+    },
+    {
+        "q": "Quantas salas tem o Parlamento, aproximadamente?",
+        "options": [
+            "Cerca de 300",
+            "Cerca de 691",
+            "Cerca de 100",
+            "Cerca de 2.000"
+        ],
+        "answer": 1,
+        "note": "São 691 salas — um palácio inteiro para a democracia húngara."
+    },
+    {
+        "q": "Em que ano foi inaugurada a Ponte das Correntes?",
+        "options": [
+            "1873",
+            "1905",
+            "1849",
+            "1800"
+        ],
+        "answer": 2,
+        "note": "Em 1849, a primeira ponte permanente entre Buda e Peste."
+    },
+    {
+        "q": "Quem foi o grande defensor da construção da Ponte das Correntes?",
+        "options": [
+            "O conde István Széchenyi",
+            "Santo Estêvão",
+            "Lajos Kossuth",
+            "Francisco José"
+        ],
+        "answer": 0,
+        "note": "Széchenyi, o reformador que — conta-se — perdeu o enterro do pai por causa do Danúbio congelado."
+    },
+    {
+        "q": "Quais animais de pedra guardam as cabeceiras da Ponte das Correntes?",
+        "options": [
+            "Leões",
+            "Cavalos",
+            "Lobos",
+            "Águias"
+        ],
+        "answer": 0,
+        "note": "Dois leões de pedra em cada cabeceira — reparem neles ao atravessar."
+    },
+    {
+        "q": "Em que igreja a Sissi foi coroada rainha da Hungria, em 1867?",
+        "options": [
+            "Catedral de Esztergom",
+            "Catedral de Santo Estêvão",
+            "Igreja Matias",
+            "Igreja de São Miguel"
+        ],
+        "answer": 2,
+        "note": "Na Igreja Matias, na colina de Buda — o momento mais feliz da vida dela."
+    },
+    {
+        "q": "Quantas torres tem o Bastião dos Pescadores, e o que elas representam?",
+        "options": [
+            "Sete, as sete tribos magiares",
+            "Cinco, os cinco rios",
+            "Nove, os nove condados",
+            "Doze, os apóstolos"
+        ],
+        "answer": 0,
+        "note": "Sete torres brancas, uma para cada tribo magiar que fundou a Hungria."
+    },
+    {
+        "q": "Como se chama 'Isabel' em húngaro, nome da ponte em homenagem à Sissi?",
+        "options": [
+            "Katalin",
+            "Anna",
+            "Mária",
+            "Erzsébet"
+        ],
+        "answer": 3,
+        "note": "Erzsébet — a ponte Erzsébet leva o nome da imperatriz."
+    },
+    {
+        "q": "Que língua a Sissi aprendeu para se aproximar dos húngaros?",
+        "options": [
+            "Húngaro",
+            "Italiano",
+            "Tcheco",
+            "Alemão"
+        ],
+        "answer": 0,
+        "note": "Ela aprendeu húngaro e escrevia cartas nessa língua — os húngaros nunca esqueceram."
+    },
+    {
+        "q": "De que ano são as Termas Széchenyi, o palácio amarelo das piscinas?",
+        "options": [
+            "1566",
+            "1989",
+            "1849",
+            "1913"
+        ],
+        "answer": 3,
+        "note": "De 1913 — o maior complexo de banhos medicinais da Europa."
+    },
+    {
+        "q": "As Termas Rudas guardam uma piscina octogonal construída por quem?",
+        "options": [
+            "Pelos romanos",
+            "Pelos soviéticos",
+            "Pelos Habsburgo",
+            "Pelos otomanos, no século XVI"
+        ],
+        "answer": 3,
+        "note": "Pelos otomanos, que ocuparam Buda por quase 150 anos."
+    },
+    {
+        "q": "Como se chama o ruin bar pioneiro de Budapeste, aberto em 2004?",
+        "options": [
+            "Instant",
+            "Fogasház",
+            "Mazel Tov",
+            "Szimpla Kert"
+        ],
+        "answer": 3,
+        "note": "O Szimpla Kert, no antigo bairro judeu — o pai de todos os ruin bars."
+    },
+    {
+        "q": "Em que data começou a revolta húngara de 1956?",
+        "options": [
+            "1º de maio",
+            "23 de outubro",
+            "4 de novembro",
+            "15 de março"
+        ],
+        "answer": 1,
+        "note": "23 de outubro de 1956, com estudantes e trabalhadores nas ruas pedindo liberdade."
+    },
+    {
+        "q": "O que aconteceu em 4 de novembro de 1956?",
+        "options": [
+            "A Hungria virou democracia",
+            "Budapeste foi fundada",
+            "Os tanques soviéticos esmagaram a revolta",
+            "A Ponte das Correntes caiu"
+        ],
+        "answer": 2,
+        "note": "Os tanques soviéticos voltaram e esmagaram a revolta; a liberdade só veio em 1989."
+    },
+    {
+        "q": "O memorial Sapatos no Danúbio homenageia quem?",
+        "options": [
+            "Soldados húngaros",
+            "Vítimas de uma enchente",
+            "Vítimas assassinadas na margem do rio em 1944–45, em sua maioria judeus",
+            "Pescadores do Danúbio"
+        ],
+        "answer": 2,
+        "note": "São 60 pares de sapatos de ferro em memória das vítimas da milícia Cruz Flechada. Um lugar de silêncio."
+    },
+    {
+        "q": "Em que dia e hora é a visita de vocês ao Parlamento?",
+        "options": [
+            "8 de janeiro, às 9h",
+            "7 de janeiro, às 15h",
+            "5 de janeiro, às 10h",
+            "6 de janeiro, às 18h"
+        ],
+        "answer": 1,
+        "note": "7 de janeiro, às 15h — cheguem com o audioguia desta página já no celular."
+    }
+];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita ao Parlamento. 👑';
+    } else if (score >= 16) {
+      msg = 'Muito bem! A Sissi aprovaria — Budapeste vai fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Ouçam a história de Budapeste no caminho e tentem outra vez.';
+    } else {
+      msg = 'Budapeste tem mil anos de história — ouçam os áudios com calma e joguem de novo!';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>

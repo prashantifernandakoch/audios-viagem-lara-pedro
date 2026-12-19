@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milão (Milano) — Lara e Pedro Henrique</title>
+<meta name="description" content="Milão para a Lara e o Pedro Henrique: Duomo, Última Ceia de Leonardo, Galleria, La Scala, Navigli, áudio da cidade e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Milão (Milano)</h1>
+  <p class="subtitle">Duomo, Leonardo e a capital da moda — para a Lara e o Pedro Henrique</p>
+</header>
+
+<div class="wrap">
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p>Vocês chegam a <strong>Milão (Milano) em 15 de janeiro</strong> e ficam até o dia 17 — a reta final italiana da viagem, numa cidade que mistura catedral gótica, Leonardo da Vinci, ópera, canais e a capital mundial da moda.</p>
+      <p>Milão não se entrega de uma vez: ela é feita de pátios escondidos, telhados de mármore, cafés elegantes e bairros de canais. Esta página é o mapa do tesouro para vocês aproveitarem cada dia — incluindo duas decisões ainda em aberto, a Última Ceia e o futebol, que tratamos aqui como o que são: possibilidades, não certezas.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pontos">
+    <h2 id="pontos">Pontos importantes para conhecer</h2>
+    <div class="card dark">
+      <span class="place-tag">Duomo de Milão</span>
+      <figure class="photo"><img src="img/milao-duomo.jpg" alt="Fachada do Duomo de Milão, catedral gótica de mármore branco com muitas torres" loading="lazy"><figcaption>O Duomo de Milão, floresta de mármore com suas torres góticas. Foto: Jiuguang Wang, CC BY-SA 3.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Uma floresta de mármore</h3>
+      <p>A construção começou em <strong>1386</strong>, sob Gian Galeazzo Visconti, e atravessou séculos: o Duomo é revestido de <strong>mármore rosado de Candoglia</strong>, trazido de barco pelos canais, e coroado por cerca de <strong>135 torres e pináculos</strong> com milhares de estátuas. No topo, a 108 metros, brilha a <strong>Madonnina</strong>, a estátua dourada da Virgem, símbolo da cidade.</p>
+      <p>Se der, subam aos <strong>terraços do telhado</strong>: caminhar entre as torres de mármore, com os Alpes ao fundo em dia claro, é uma das experiências mais bonitas de Milão. Foi aqui também que <strong>Napoleão</strong> se coroou rei da Itália em 1805 — e mandou terminar a fachada, concluída em 1813.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">A Última Ceia</span>
+      <figure class="photo"><img src="img/milao-ultima-ceia.jpg" alt="A Última Ceia, pintura de Leonardo da Vinci" loading="lazy"><figcaption>A Última Ceia (1495–1498), de Leonardo da Vinci, no refeitório de Santa Maria delle Grazie. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <h3>A obra-prima de Leonardo</h3>
+      <p>Entre <strong>1495 e 1498</strong>, Leonardo da Vinci pintou <em>A Última Ceia</em> na parede do refeitório do convento de <strong>Santa Maria delle Grazie</strong>. Em vez da técnica tradicional do afresco, ele experimentou pintar sobre a parede seca — o que permitiu o detalhe extraordinário dos rostos, mas fez a pintura se deteriorar cedo. Mesmo assim, a cena em que Jesus anuncia a traição, com cada apóstolo reagindo de um jeito, mudou a história da arte.</p>
+      <p>Vocês têm a possibilidade de vê-la na <strong>manhã de domingo, 17 de janeiro</strong>, antes da partida — mas a decisão ainda está em aberto na família, então tratem como um sonho possível, não como compromisso fechado. Se acontecer, reparem em Judas, do mesmo lado da mesa que os outros, apertando a bolsa das moedas.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">Galleria Vittorio Emanuele II</span>
+      <figure class="photo"><img src="img/milao-galeria.jpg" alt="Cúpula de vidro da Galleria Vittorio Emanuele II, em Milão" loading="lazy"><figcaption>A cúpula de vidro da Galleria Vittorio Emanuele II, vista de baixo. Foto: Terragio67, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>O salão de vidro da cidade</h3>
+      <p>Inaugurada em <strong>1877</strong> e batizada em homenagem a <strong>Vittorio Emanuele II</strong>, o primeiro rei da Itália unificada, a Galleria é uma galeria comercial monumental que liga a praça do Duomo ao teatro La Scala. Sob a cúpula de vidro e ferro, lojas elegantes e cafés históricos fazem dela o “salão” de Milão.</p>
+      <p>No mosaico do chão, procurem o <strong>touro de Turim</strong>: a tradição manda girar sobre o calcanhar num ponto bem específico do animal para ter sorte — vocês vão reconhecer o lugar pelo buraco gasto no mosaico. Ali perto começa o <strong>Quadrilatero da Moda</strong>, as ruas das grandes grifes, como a Via Montenapoleone.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">Teatro alla Scala</span>
+      <h3>O templo da ópera</h3>
+      <p>Por fora, o <strong>La Scala</strong> é discreto; por dentro, é um dos teatros de ópera mais famosos do mundo. Inaugurado em <strong>1778</strong>, ele viu estreias de Verdi — como <em>Otello</em> e <em>Falstaff</em> — e foi a casa de vozes como a de <strong>Maria Callas</strong> e de maestros como Toscanini.</p>
+      <p>Mesmo sem assistir a uma ópera, vale conhecer o museu do teatro e imaginar a sala em forma de ferradura, dourada e vermelha, na noite de estreia da temporada, em 7 de dezembro, dia do padroeiro Santo Ambrósio.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Castelo Sforzesco</span>
+      <h3>A fortaleza dos duques</h3>
+      <p>O <strong>Castelo Sforzesco</strong>, de tijolos vermelhos, foi construído no século XV por <strong>Francesco Sforza</strong>, que se tornou duque de Milão, e ampliado por seus descendentes — foi na corte deles que <strong>Leonardo da Vinci</strong> trabalhou por quase duas décadas.</p>
+      <p>Hoje o castelo abriga museus, entre eles a <strong>Pietà Rondanini</strong>, última escultura de Michelangelo, deixada inacabada quando ele morreu, aos 88 anos. Atrás do castelo começa o Parque Sempione, o jardim verde do centro — bom para respirar entre um museu e outro.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">Navigli</span>
+      <figure class="photo"><img src="img/milao-navigli.jpg" alt="Canal dos Navigli, em Milão" loading="lazy"><figcaption>Um canal dos Navigli, a Milão das águas de Leonardo. Foto: Chabe01, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A Milão das águas de Leonardo</h3>
+      <p>Milão já foi uma cidade de canais: os <strong>Navigli</strong> ligavam a cidade aos rios e lagos, e por eles chegavam mercadorias — inclusive o mármore de Candoglia para o Duomo. <strong>Leonardo da Vinci</strong>, engenheiro além de pintor, projetou comportas e melhorias para esse sistema de águas.</p>
+      <p>Hoje os canais que restaram, como o Naviglio Grande, são o bairro do aperitivo ao entardecer: bares, livrarias e gente passeando ao longo da água. Um fim de tarde ali mostra a Milão mais descontraída, bem diferente da praça do Duomo.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">San Siro</span>
+      <h3>Curiosidade de futebol</h3>
+      <p>O estádio <strong>San Siro</strong>, também chamado Giuseppe Meazza, é a casa compartilhada dos dois grandes clubes da cidade, o <strong>AC Milan</strong> e a <strong>Inter</strong> — rivais históricos que dividem o mesmo gramado desde 1947. Inaugurado em 1926, com suas torres em espiral, ele é uma catedral do futebol europeu.</p>
+      <p>Há um jogo do Milan marcado para o domingo, 17 de janeiro, no fim da tarde — mas ele cai depois do voo de vocês para Madrid, então assistir à partida <strong>não está decidido</strong> e dependeria de mudar os planos. Por enquanto, fica como curiosidade: em Milão, até o futebol tem arquitetura de monumento.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ouca">
+    <h2 id="ouca">Ouça a história da cidade</h2>
+    <div class="card chapter blue">
+      <h3>Milão, a cidade do Duomo e de Leonardo</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/09-milao.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="historia-especial">
+    <h2 id="historia-especial">Uma história especial</h2>
+    <div class="card dark">
+      <h3>A Madonnina e a regra de não passar dela</h3>
+      <p>Desde <strong>1774</strong>, a Madonnina dourada vigia Milão do topo do Duomo, a 108 metros de altura. Com o tempo, nasceu uma tradição não escrita: <strong>nenhum prédio de Milão deveria ser mais alto que ela</strong> — a cidade inteira devia olhar para cima e encontrar a sua protetora.</p>
+      <p>A regra foi respeitada por quase dois séculos. Quando, nos anos 1950, o arranha-céu Pirelli ultrapassou a altura do Duomo, os milaneses encontraram uma solução elegante: colocaram uma <strong>réplica da Madonnina no topo do prédio</strong>, para que ela continuasse sendo o ponto mais alto da cidade. Prédios mais recentes e ainda mais altos repetiram o gesto.</p>
+      <p>É uma história bem milanesa: modernidade e devoção negociando sem brigar. Quando estiverem na praça do Duomo, olhem para cima e procurem o brilho dourado — e depois reparem nos prédios altos ao longe, todos com a sua pequena Madonnina de guarda.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="destaque">
+    <h2 id="destaque">Para continuar a história</h2>
+    <div class="card green">
+      <span class="place-tag">Destaque · A Imperatriz Sissi</span>
+      <h3>Milão austríaca: a imperatriz que não era querida</h3>
+      <p>Milão foi a capital da <strong>Lombardia-Vêneto</strong>, o reino italiano governado pela Áustria entre 1815 e 1859. A imperatriz <strong>Sissi</strong> visitou a cidade com Francisco José em 1857, numa tentativa de reconciliação — mas os milaneses, que sonhavam com a independência, receberam o casal imperial com frieza, e a nobreza local chegou a boicotar os bailes da corte.</p>
+      <p>Que contraste com Budapeste, onde ela foi coroada rainha e adorada! A mesma mulher, amada num canto do império e rejeitada no outro. Conheçam a história inteira dela na página escondida da imperatriz.</p>
+      <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz de Milão</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre Milão e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="#">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var questions = [
+    {
+        "q": "Em que ano começou a construção do Duomo de Milão?",
+        "options": [
+            "1386",
+            "1066",
+            "1774",
+            "1877"
+        ],
+        "answer": 0,
+        "note": "Começou em 1386, sob Gian Galeazzo Visconti — e levou séculos para ficar pronto."
+    },
+    {
+        "q": "De onde vinha o mármore rosado do Duomo?",
+        "options": [
+            "De Carrara, de trem",
+            "De Candoglia, trazido de barco pelos canais",
+            "Da Grécia, de navio",
+            "De Verona, de carroça"
+        ],
+        "answer": 1,
+        "note": "O mármore de Candoglia chegava de barco pelos canais — a Milão das águas trabalhando para a catedral."
+    },
+    {
+        "q": "Quantas torres e pináculos coroam o Duomo, aproximadamente?",
+        "options": [
+            "Cerca de 20",
+            "Cerca de 50",
+            "Cerca de 135",
+            "Mais de 500"
+        ],
+        "answer": 2,
+        "note": "Cerca de 135 torres e pináculos, com milhares de estátuas — uma floresta de mármore."
+    },
+    {
+        "q": "Como se chama a estátua dourada no topo do Duomo?",
+        "options": [
+            "A Madonnina",
+            "A Vitória",
+            "Santa Ambrósia",
+            "A Duquesa"
+        ],
+        "answer": 0,
+        "note": "A Madonnina, a 108 metros, é o símbolo de Milão desde 1774."
+    },
+    {
+        "q": "Quem se coroou rei da Itália no Duomo em 1805?",
+        "options": [
+            "Vittorio Emanuele II",
+            "Garibaldi",
+            "O imperador da Áustria",
+            "Napoleão"
+        ],
+        "answer": 3,
+        "note": "Napoleão se coroou em 1805 e mandou terminar a fachada, concluída em 1813."
+    },
+    {
+        "q": "Onde Leonardo pintou A Última Ceia?",
+        "options": [
+            "No Duomo",
+            "No refeitório de Santa Maria delle Grazie",
+            "No Castelo Sforzesco",
+            "No La Scala"
+        ],
+        "answer": 1,
+        "note": "Na parede do refeitório do convento de Santa Maria delle Grazie, entre 1495 e 1498."
+    },
+    {
+        "q": "Por que A Última Ceia se deteriorou tão cedo?",
+        "options": [
+            "Por causa de um incêndio",
+            "Porque foi pintada em madeira",
+            "Leonardo pintou sobre a parede seca, não em afresco tradicional",
+            "Por causa das enchentes"
+        ],
+        "answer": 2,
+        "note": "A experiência de Leonardo deu detalhe aos rostos, mas a pintura começou a se perder cedo."
+    },
+    {
+        "q": "Na Última Ceia, como Judas aparece?",
+        "options": [
+            "Do mesmo lado da mesa, apertando a bolsa das moedas",
+            "De pé, atrás de Jesus",
+            "Saindo pela porta",
+            "Com uma auréola"
+        ],
+        "answer": 0,
+        "note": "Judas está entre os apóstolos, recuando na sombra e apertando a bolsa — reparem se forem vê-la."
+    },
+    {
+        "q": "A visita à Última Ceia no domingo 17 de janeiro está...",
+        "options": [
+            "Confirmada e paga",
+            "Cancelada",
+            "Impossível",
+            "É uma possibilidade, ainda em decisão na família"
+        ],
+        "answer": 3,
+        "note": "É um sonho possível da manhã de domingo — a decisão ainda está em aberto."
+    },
+    {
+        "q": "Em homenagem a quem a Galleria foi batizada?",
+        "options": [
+            "A Leonardo da Vinci",
+            "A Vittorio Emanuele II, primeiro rei da Itália unificada",
+            "Ao duque Sforza",
+            "A Santo Ambrósio"
+        ],
+        "answer": 1,
+        "note": "Vittorio Emanuele II, o primeiro rei da Itália unificada — a Galleria abriu em 1877."
+    },
+    {
+        "q": "O que a tradição manda fazer no mosaico do touro, na Galleria?",
+        "options": [
+            "Beijar o touro",
+            "Jogar uma moeda",
+            "Girar sobre o calcanhar para ter sorte",
+            "Tocar os chifres"
+        ],
+        "answer": 2,
+        "note": "Girar sobre o calcanhar no touro de Turim — o buraco gasto no mosaico mostra onde é."
+    },
+    {
+        "q": "Como se chama o bairro das grandes grifes de Milão?",
+        "options": [
+            "Quadrilatero da Moda",
+            "Navigli",
+            "Brera",
+            "Isola"
+        ],
+        "answer": 0,
+        "note": "O Quadrilatero da Moda, com ruas como a Via Montenapoleone, fica pertinho da Galleria."
+    },
+    {
+        "q": "Em que ano foi inaugurado o teatro La Scala?",
+        "options": [
+            "1386",
+            "1877",
+            "1926",
+            "1778"
+        ],
+        "answer": 3,
+        "note": "O La Scala abriu em 1778 e virou um dos templos mundiais da ópera."
+    },
+    {
+        "q": "Quais óperas de Verdi estrearam no La Scala, citadas nesta página?",
+        "options": [
+            "Aida e Nabucco",
+            "Otello e Falstaff",
+            "La Traviata e Rigoletto",
+            "Don Carlos e Macbeth"
+        ],
+        "answer": 1,
+        "note": "Otello e Falstaff, as últimas óperas de Verdi, nasceram no palco do La Scala."
+    },
+    {
+        "q": "Quem construiu o Castelo Sforzesco no século XV?",
+        "options": [
+            "Leonardo da Vinci",
+            "Napoleão",
+            "Francesco Sforza",
+            "Gian Galeazzo Visconti"
+        ],
+        "answer": 2,
+        "note": "Francesco Sforza, que se tornou duque de Milão — na corte dos Sforza trabalhou Leonardo."
+    },
+    {
+        "q": "Qual é a última escultura de Michelangelo, guardada no castelo?",
+        "options": [
+            "A Pietà Rondanini",
+            "O Davi",
+            "A Pietà de Roma",
+            "O Moisés"
+        ],
+        "answer": 0,
+        "note": "A Pietà Rondanini, deixada inacabada quando Michelangelo morreu, aos 88 anos."
+    },
+    {
+        "q": "Qual era o papel de Leonardo nos canais Navigli?",
+        "options": [
+            "Ele pescava neles",
+            "Projetou comportas e melhorias para as águas",
+            "Construiu as pontes de pedra",
+            "Nenhum, ele odiava água"
+        ],
+        "answer": 1,
+        "note": "Leonardo engenheiro: projetou comportas e melhorias para o sistema de canais de Milão."
+    },
+    {
+        "q": "O que chegava pelos canais para a construção do Duomo?",
+        "options": [
+            "Vinho",
+            "Seda",
+            "Trigo",
+            "O mármore de Candoglia"
+        ],
+        "answer": 3,
+        "note": "O mármore rosado do Duomo viajava de barco pelos Navigli até o centro de Milão."
+    },
+    {
+        "q": "Quais clubes dividem o estádio San Siro?",
+        "options": [
+            "Milan e Inter",
+            "Milan e Juventus",
+            "Inter e Roma",
+            "Milan e Napoli"
+        ],
+        "answer": 0,
+        "note": "AC Milan e Inter, rivais históricos, dividem o San Siro desde 1947."
+    },
+    {
+        "q": "Assistir ao jogo de 17 de janeiro está decidido?",
+        "options": [
+            "Sim, ingressos comprados",
+            "Não: o jogo é depois do voo e dependeria de mudar os planos",
+            "Sim, vão de trem",
+            "Não há jogo nenhum"
+        ],
+        "answer": 1,
+        "note": "O jogo cai depois do voo para Madrid — por enquanto é só curiosidade, não plano fechado."
+    },
+    {
+        "q": "Quando um prédio passou da altura da Madonnina, o que os milaneses fizeram?",
+        "options": [
+            "Proibiram prédios altos para sempre",
+            "Baixaram o prédio",
+            "Colocaram uma réplica da Madonnina no topo dele",
+            "Mudaram a estátua de lugar"
+        ],
+        "answer": 2,
+        "note": "Uma réplica no topo do arranha-céu Pirelli — assim a Madonnina continuou sendo o ponto mais alto."
+    }
+];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = "Perfeito! Vocês já podem guiar o passeio por Milão. ✨";
+    } else if (score >= 16) {
+      msg = "Muito bem! A Madonnina aprovaria — Milão vai fazer ainda mais sentido agora.";
+    } else if (score >= 11) {
+      msg = "Bom começo! Ouçam a história da cidade no caminho e tentem outra vez.";
+    } else {
+      msg = "Milão guarda muitas camadas mesmo. Ouçam o áudio com calma e joguem de novo!";
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+
+</script>
+
+</body>
+</html>

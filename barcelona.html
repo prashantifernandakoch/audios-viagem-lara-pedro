@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barcelona — Lara e Pedro Henrique</title>
+<meta name="description" content="A história de Barcelona para a Lara e o Pedro Henrique: Gaudí, Sagrada Família, Park Güell, Montjuïc, 1714, áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .link-btn{display:block;text-align:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 24px;min-height:56px;margin-top:16px}
+  .link-btn:active{background:var(--teal-dark)}
+  footer a{color:var(--teal);font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Barcelona</h1>
+  <p class="subtitle">Lara e Pedro Henrique, bem-vindos à cidade de Gaudí — onde vocês viram o ano</p>
+</header>
+
+<div class="wrap">
+
+  <section aria-labelledby="pontos">
+    <h2 id="pontos">Pontos importantes para conhecer</h2>
+    <p style="margin:0 4px 16px">De 31 de dezembro a 5 de janeiro, vocês viram o ano em Barcelona — com base em Calafell, a cidadezinha de praia da família. Barcelona é a capital da <strong>Catalunha</strong>, com língua, bandeira e orgulho próprios, e uma identidade que se defende há séculos. Preparem-se: aqui, quase tudo tem uma história de resistência por trás.</p>
+
+    <div class="card dark">
+      <span class="place-tag">Sagrada Família</span>
+      <figure class="photo portrait"><img src="img/barcelona-sagrada.jpg" alt="Torre da Sagrada Família, de Gaudí, em Barcelona" loading="lazy"><figcaption>Uma das torres da Sagrada Família, ainda em construção depois de mais de 140 anos. Foto: Txllxt TxllxT, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A catedral que cresce como uma floresta</h3>
+      <p>A <strong>Sagrada Família</strong> começou em 1882 e, no ano seguinte, um arquiteto de 31 anos chamado <strong>Antoni Gaudí</strong> assumiu a obra — e dedicou a ela os últimos 43 anos da vida. Por dentro, as colunas se ramificam como árvores e a luz dos vitrais muda de cor conforme a hora: Gaudí dizia que a natureza era o seu livro de arquitetura. Serão <strong>18 torres</strong> no total; a maior, a de Jesus, terá 172,5 metros — um pouquinho abaixo dos 177 metros da colina de Montjuïc, porque, para Gaudí, a obra do homem não devia superar a de Deus. Em 2010, o papa Bento XVI consagrou a basílica, que segue em construção até hoje.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Park Güell</span>
+      <figure class="photo"><img src="img/barcelona-guell.jpg" alt="A salamandra de mosaico colorido do Park Güell" loading="lazy"><figcaption>A salamandra de mosaico do Park Güell, o símbolo mais fotografado de Barcelona. Foto: Isiwal, CC BY-SA 3.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Um bairro que virou parque de conto de fadas</h3>
+      <p>O <strong>Park Güell</strong> (1900–1914) nasceu como um condomínio de luxo encomendado pelo industrial <strong>Eusebi Güell</strong> — e foi um fracasso de vendas: só duas casas foram construídas. Sorte nossa: virou parque público, com a escadaria guardada pela famosa <strong>salamandra de mosaico</strong> (o “drac”, dragão), a sala de colunas inclinadas e o banco ondulado de cerâmica quebrada, a técnica do <em>trencadís</em>. De lá de cima, a vista abraça a cidade inteira até o mar.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">Casa Batlló</span>
+      <figure class="photo portrait"><img src="img/barcelona-batllo.jpg" alt="Fachada ondulada e colorida da Casa Batlló, de Gaudí" loading="lazy"><figcaption>A fachada da Casa Batlló, no Passeig de Gràcia: ossos, escamas e um dragão no telhado. Foto: ChristianSchd, CC BY-SA 3.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A casa do dragão de São Jorge</h3>
+      <p>Entre 1904 e 1906, Gaudí reformou um prédio comum do Passeig de Gràcia e o transformou na <strong>Casa Batlló</strong>: a fachada ondula como o mar, as varandas parecem <strong>máscaras ou ossos</strong> (os barceloneses a chamam de “Casa dos Ossos”) e o telhado de escamas coloridas é o lombo de um <strong>dragão</strong>, atravessado pela cruz de uma torre que seria a espada de <strong>São Jorge — Sant Jordi</strong>, o padroeiro da Catalunha. É a lenda catalã mais querida, contada em pedra e cerâmica.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">Bairro Gótico e Ramblas</span>
+      <h3>Dois mil anos em ruelas de pedra</h3>
+      <p>O <strong>Bairro Gótico</strong> é o coração antigo da cidade: ruelas estreitas, a catedral gótica, praças escondidas e até restos das muralhas da <strong>Barcino</strong> romana, fundada há mais de dois mil anos. Logo ao lado, <strong>Las Ramblas</strong> descem em direção ao mar, cheias de bancas de flores, artistas de rua e o mercado da <strong>Boqueria</strong>. É o passeio clássico — mas reparem: para os catalães, o centro de verdade é o bairro antigo, onde a cidade guarda a memória.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Montjuïc, MNAC e Font Màgica</span>
+      <figure class="photo"><img src="img/barcelona-font-magica.jpg" alt="A Font Màgica de Montjuïc à noite, com jatos coloridos" loading="lazy"><figcaption>A Font Màgica de Montjuïc em espetáculo noturno de água, luz e música. Foto: Marco Almbauer, CC0 (Wikimedia Commons).</figcaption></figure>
+      <h3>A colina das exposições — e do Ano-Novo de vocês</h3>
+      <p>A colina de <strong>Montjuïc</strong> foi o palco da Exposição Universal de 1929, que deixou o <strong>Palau Nacional</strong> — hoje o <strong>MNAC</strong>, museu com uma das melhores coleções de arte românica do mundo, com afrescos de igrejas dos Pireneus — e a <strong>Font Màgica</strong>, a fonte dançante de Carles Buïgas. É na avenida de Montjuïc, diante dessa fonte, que Barcelona faz a festa oficial de <strong>Réveillon</strong>: é lá que vocês vão virar o ano, com fogos, música e as doze badaladas.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">Tibidabo</span>
+      <h3>O mirante de 512 metros</h3>
+      <p>Do outro lado da cidade, o <strong>Tibidabo</strong> é a montanha mais alta de Barcelona, com <strong>512 metros</strong>, coroada pela igreja do Sagrat Cor e por um parque de diversões centenário, ao qual se sobe pelo <strong>Tramvia Blau</strong>, o bondinho azul de 1901. O nome vem do latim <em>“tibi dabo”</em> — “eu te darei” —, as palavras com que, segundo a tradição, o diabo tentou Jesus mostrando-lhe todos os reinos do mundo. Daqui de cima, entende-se por quê: a cidade inteira se abre aos pés.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">1714 e a identidade catalã</span>
+      <h3>O ano que a Catalunha nunca esqueceu</h3>
+      <p>Em <strong>11 de setembro de 1714</strong>, depois de 14 meses de cerco, Barcelona caiu diante das tropas de <strong>Felipe V</strong>, o primeiro rei Bourbon, na Guerra da Sucessão Espanhola. Os catalães tinham apoiado o outro candidato — o arquiduque Carlos, dos <strong>Habsburgo</strong> — e pagaram caro: perderam suas instituições e leis próprias, e o catalão foi perseguido na administração e no ensino. É por isso que o <strong>11 de setembro</strong> é a Diada, o dia nacional da Catalunha: não comemora uma vitória, mas uma derrota e a vontade de continuar sendo catalão. Quando virem bandeiras <em>senyera</em> nas varandas, é essa história que está pendurada ali.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ouca">
+    <h2 id="ouca">Ouça a história de Barcelona</h2>
+    <div class="card chapter blue">
+      <h3>Barcelona, a cidade de Gaudí e da resistência</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/03-barcelona.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="historia-especial">
+    <h2 id="historia-especial">Uma história especial</h2>
+    <div class="card">
+      <h3>O arquiteto que ninguém reconheceu</h3>
+      <p>Nos últimos anos de vida, Gaudí vivia quase como um monge: dormia numa caminha dentro da oficina da Sagrada Família, vestia roupas gastas e só pensava na obra. Em <strong>7 de junho de 1926</strong>, atravessando a rua a caminho da igreja de Sant Felip Neri, foi atropelado por um bonde. Como parecia um mendigo, ninguém o reconheceu: os taxistas se recusavam a levá-lo, com medo de não receber, e ele foi parar num hospital de pobres.</p>
+      <p>Quando finalmente o identificaram, já era tarde: Gaudí morreu três dias depois, aos 73 anos. Barcelona parou. Uma multidão acompanhou o enterro do arquiteto — que foi sepultado na cripta da própria Sagrada Família, a obra da vida dele, que até hoje continua crescendo sem ele. Quando entrarem na basílica, lembrem: o homem que a sonhou descansa debaixo dela.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sissi">
+    <h2 id="sissi">E a Sissi, o que tem a ver com Barcelona?</h2>
+    <div class="card green">
+      <span class="place-tag">Conexão com a Sissi</span>
+      <h3>Os Habsburgo que a Catalunha defendeu</h3>
+      <p>Lembram de 1714? Na Guerra da Sucessão, os catalães lutaram pelo candidato <strong>Habsburgo</strong> — a mesma família da Sissi, os imperadores de Viena. Se tivessem vencido, a história da Catalunha (e da Espanha) seria outra. A ligação da imperatriz com a Espanha também é direta: em 1861, ela passou por <strong>Cádiz e Sevilha</strong> fugindo da corte; em 1894, em Elche, encantou-se com a palmeira de sete troncos batizada de <strong>Palmeira Imperial</strong> em sua homenagem.</p>
+      <p>A história completa dela — da Baviera a Budapeste e Viena, cidades que vocês ainda vão conhecer nesta viagem — está na página escondida da imperatriz:</p>
+      <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz de Barcelona</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre Gaudí e a Catalunha e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.<br>
+    <a href="#">← Voltar para o site da viagem</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var questions = [
+    {
+        "q": "Quem é o arquiteto da Sagrada Família?",
+        "options": [
+            "Lluís Domènech i Montaner",
+            "Josep Puig i Cadafalch",
+            "Antoni Gaudí",
+            "Santiago Calatrava"
+        ],
+        "answer": 2,
+        "note": "Gaudí assumiu a obra em 1883, aos 31 anos, e dedicou a ela o resto da vida."
+    },
+    {
+        "q": "Em que ano começou a construção da Sagrada Família?",
+        "options": [
+            "1929",
+            "2010",
+            "1700",
+            "1882"
+        ],
+        "answer": 3,
+        "note": "Começou em 1882 — e mais de 140 anos depois, continua em construção."
+    },
+    {
+        "q": "Quantas torres terá a Sagrada Família quando ficar pronta?",
+        "options": [
+            "Trinta",
+            "Quatro",
+            "Dezoito",
+            "Doze"
+        ],
+        "answer": 2,
+        "note": "Serão 18 torres: 12 dos apóstolos, 4 dos evangelistas, a da Virgem Maria e a de Jesus."
+    },
+    {
+        "q": "Por que a torre maior da Sagrada Família terá 172,5 metros, um pouco abaixo de Montjuïc?",
+        "options": [
+            "Por causa dos aviões",
+            "Porque a obra do homem não deve superar a de Deus",
+            "Por erro de cálculo",
+            "Por falta de dinheiro"
+        ],
+        "answer": 1,
+        "note": "Gaudí quis a torre abaixo dos 177 metros de Montjuïc: a obra humana não supera a divina."
+    },
+    {
+        "q": "Como Gaudí morreu, em 1926?",
+        "options": [
+            "De velhice, em casa",
+            "Num incêndio na oficina",
+            "Num acidente de trem",
+            "Atropelado por um bonde, sem ser reconhecido"
+        ],
+        "answer": 3,
+        "note": "Atropelado por um bonde e confundido com um mendigo, morreu três dias depois — e foi enterrado na cripta da Sagrada Família."
+    },
+    {
+        "q": "Quem encomendou o Park Güell?",
+        "options": [
+            "A prefeitura de Barcelona",
+            "A Igreja Católica",
+            "O industrial Eusebi Güell",
+            "O rei Alfonso XIII"
+        ],
+        "answer": 2,
+        "note": "Eusebi Güell, o grande mecenas de Gaudí, encomendou o parque-bairro em 1900."
+    },
+    {
+        "q": "O Park Güell nasceu para ser o quê?",
+        "options": [
+            "Um estádio",
+            "Um condomínio de luxo",
+            "Um convento",
+            "Um cemitério"
+        ],
+        "answer": 1,
+        "note": "Um condomínio de luxo que fracassou nas vendas — só duas casas foram construídas. Virou parque público."
+    },
+    {
+        "q": "Qual é o animal de mosaico que guarda a escadaria do Park Güell?",
+        "options": [
+            "Uma salamandra (o 'drac')",
+            "Um leão",
+            "Um cavalo",
+            "Uma águia"
+        ],
+        "answer": 0,
+        "note": "A salamandra de mosaico colorido, chamada de 'drac' pelos barceloneses."
+    },
+    {
+        "q": "Como se chama a técnica de mosaico de cerâmica quebrada usada por Gaudí?",
+        "options": [
+            "Trencadís",
+            "Fresco",
+            "Vitral",
+            "Azulejaria"
+        ],
+        "answer": 0,
+        "note": "Trencadís: pedaços de cerâmica quebrada que revestem o banco ondulado e a salamandra."
+    },
+    {
+        "q": "A Casa Batlló também é conhecida por qual apelido?",
+        "options": [
+            "Casa do Mar",
+            "Casa dos Espelhos",
+            "Casa das Flores",
+            "Casa dos Ossos"
+        ],
+        "answer": 3,
+        "note": "'Casa dos Ossos', por causa das varandas que parecem máscaras ou ossos."
+    },
+    {
+        "q": "O telhado da Casa Batlló representa o quê?",
+        "options": [
+            "Um chapéu",
+            "O lombo de um dragão",
+            "Uma onda do mar",
+            "Uma montanha"
+        ],
+        "answer": 1,
+        "note": "O lombo escamado do dragão, atravessado pela espada de Sant Jordi, padroeiro da Catalunha."
+    },
+    {
+        "q": "Quem é Sant Jordi para a Catalunha?",
+        "options": [
+            "O padroeiro, cuja lenda envolve um dragão",
+            "Um rei medieval",
+            "Um pintor",
+            "Um arquiteto"
+        ],
+        "answer": 0,
+        "note": "Sant Jordi (São Jorge) é o padroeiro da Catalunha — e a lenda dele está contada na Casa Batlló."
+    },
+    {
+        "q": "Como se chamava Barcelona na época romana?",
+        "options": [
+            "Gerunda",
+            "Empúries",
+            "Barcino",
+            "Tarraco"
+        ],
+        "answer": 2,
+        "note": "Barcino, fundada há mais de dois mil anos — suas muralhas ainda aparecem no Bairro Gótico."
+    },
+    {
+        "q": "Qual mercado famoso fica junto a Las Ramblas?",
+        "options": [
+            "La Boqueria",
+            "Sant Antoni",
+            "El Born",
+            "Santa Caterina"
+        ],
+        "answer": 0,
+        "note": "A Boqueria, com suas bancas coloridas de frutas, peixes e doces."
+    },
+    {
+        "q": "A Font Màgica e o Palau Nacional de Montjuïc foram construídos para qual evento?",
+        "options": [
+            "A Exposição Universal de 1929",
+            "O Fórum de 2004",
+            "A Copa do Mundo de 1982",
+            "As Olimpíadas de 1992"
+        ],
+        "answer": 0,
+        "note": "A Exposição Universal de 1929 — é diante da Font Màgica que vocês viram o ano."
+    },
+    {
+        "q": "O MNAC, no Palau Nacional, é famoso por qual coleção?",
+        "options": [
+            "Arte românica, com afrescos dos Pireneus",
+            "Fotografia",
+            "Arte egípcia",
+            "Arte romana"
+        ],
+        "answer": 0,
+        "note": "Uma das melhores coleções de arte românica do mundo, com afrescos resgatados de igrejas dos Pireneus."
+    },
+    {
+        "q": "Qual é a altura do Tibidabo, a montanha mais alta de Barcelona?",
+        "options": [
+            "1.012 metros",
+            "512 metros",
+            "212 metros",
+            "812 metros"
+        ],
+        "answer": 1,
+        "note": "512 metros, coroados pela igreja do Sagrat Cor e pelo parque de diversões centenário."
+    },
+    {
+        "q": "Como se chama o bondinho azul de 1901 que sobe o Tibidabo?",
+        "options": [
+            "Cremalheira",
+            "Teleférico do Porto",
+            "Funicular de Montjuïc",
+            "Tramvia Blau"
+        ],
+        "answer": 3,
+        "note": "O Tramvia Blau, o bondinho azul que sobe a avenida do Tibidabo desde 1901."
+    },
+    {
+        "q": "O que aconteceu em 11 de setembro de 1714?",
+        "options": [
+            "A inauguração da Sagrada Família",
+            "A queda de Barcelona para as tropas de Felipe V",
+            "A coroação de um rei catalão",
+            "A fundação de Barcelona"
+        ],
+        "answer": 1,
+        "note": "Depois de 14 meses de cerco, Barcelona caiu — e a data virou a Diada, o dia nacional da Catalunha."
+    },
+    {
+        "q": "Na Guerra da Sucessão, os catalães apoiaram o candidato de qual família?",
+        "options": [
+            "Bourbon",
+            "Bonaparte",
+            "Habsburgo",
+            "Savoia"
+        ],
+        "answer": 2,
+        "note": "O arquiduque Carlos, dos Habsburgo — a família da Sissi, os imperadores de Viena."
+    },
+    {
+        "q": "Qual palmeira espanhola foi batizada em homenagem à Sissi, em 1894?",
+        "options": [
+            "A Palmeira Real",
+            "A Palmeira de Cádiz",
+            "A Palmeira de Sevilha",
+            "A Palmeira Imperial de Elche, de sete troncos"
+        ],
+        "answer": 3,
+        "note": "A Palmeira Imperial de Elche, com sete troncos em forma de candelabro."
+    }
+];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita à Sagrada Família. 👑';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Gaudí aprovaria — Barcelona vai fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Ouçam a história de Barcelona no caminho e tentem outra vez.';
+    } else {
+      msg = 'Barcelona mistura dragões, torres e resistência — ouçam o áudio com calma e joguem de novo!';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>
