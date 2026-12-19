@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Reino de Aragão — Lara e Pedro Henrique</title>
+<meta name="description" content="A história do Reino de Aragão para a Lara e o Pedro Henrique: de Zaragoza ao Mediterrâneo, Fernando o Católico, o que ver na capital e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>O Reino de Aragão</h1>
+  <p class="subtitle">A história que a Lara quer conhecer — e que corre no sangue do Pedro Henrique</p>
+</header>
+
+<div class="wrap">
+
+  <section aria-labelledby="historia">
+    <h2 id="historia">Um reino que virou império do Mediterrâneo</h2>
+    <div class="card">
+      <figure class="photo"><img src="img/aragao-mapa.jpg" alt="Mapa da Coroa de Aragão e de seus territórios no Mediterrâneo" loading="lazy"><figcaption>A Coroa de Aragão em seu auge, por volta de 1450: da Espanha às ilhas e à Itália, um império feito de mar. Mapa: Nagihuin, CC0 (Wikimedia Commons).</figcaption></figure>
+      <p>Tudo começou pequeno, entre as montanhas dos <strong>Pireneus</strong>: um condado de fronteira que, em <strong>1035</strong>, virou reino com <strong>Ramiro I</strong>. Durante um século, Aragão foi um reino de montanheses e guerreiros, descendo pouco a pouco em direção ao vale do rio Ebro.</p>
+      <p>O grande salto veio em <strong>1118</strong>, quando <strong>Afonso I, o Batalhador</strong>, conquistou <strong>Zaragoza</strong> aos muçulmanos e fez dela a capital. A cidade que vocês vão conhecer em 30 e 31 de dezembro é, desde então, o coração de Aragão.</p>
+      <p>Em <strong>1137</strong>, o casamento da princesa <strong>Petronila de Aragão</strong> com <strong>Ramon Berenguer IV, conde de Barcelona</strong>, uniu o reino aragonês ao condado catalão e nasceu a <strong>Coroa de Aragão</strong> — uma federação de territórios, cada um com suas leis, sob um mesmo rei. É por isso que a bandeira de Aragão e a da Catalunha têm as mesmas listras vermelhas e amarelas, a <em>Senyera</em>.</p>
+      <p>No século XIII, <strong>Jaime I, o Conquistador</strong>, tomou <strong>Maiorca</strong> e <strong>Valência</strong>. Depois vieram a <strong>Sicília</strong> (com Pedro III), a <strong>Sardenha</strong>, <strong>Nápoles</strong> (com Afonso V) e até um ducado em <strong>Atenas</strong>, na Grécia. Por dois séculos, os reis de Aragão foram senhores do Mediterrâneo ocidental — um império feito de portos, ilhas e rotas comerciais.</p>
+      <p>Aragão também era um reino de leis próprias: os <strong><em>fueros</em></strong> (os foros, direitos e liberdades de cada terra), as <strong>Cortes</strong> que negociavam com o rei e o <strong>Justicia de Aragón</strong>, um magistrado encarregado de defender os foros até contra o próprio rei — uma ideia bem moderna para a Idade Média.</p>
+      <p>Em <strong>1469</strong>, <strong>Fernando II de Aragão</strong> casou-se com <strong>Isabel de Castela</strong> e as duas coroas se uniram: nascia a Espanha. Aragão manteve suas instituições por mais de dois séculos, até os <strong>Decretos de Nueva Planta</strong> (1707–1716), depois da Guerra da Sucessão Espanhola, abolirem os foros e uniformizarem o país. Mas a identidade aragonesa — a bandeira, as festas do Pilar, o orgulho de Zaragoza — continua viva até hoje.</p>
+    </div>
+    <div class="card dark">
+      <h3>Aragão em seis datas</h3>
+      <ul class="timeline">
+        <li><span class="year">1035</span><span class="what">Ramiro I torna-se o primeiro rei de Aragão, nos Pireneus.</span></li>
+        <li><span class="year">1118</span><span class="what">Afonso I, o Batalhador, conquista Zaragoza, que vira a capital.</span></li>
+        <li><span class="year">1137</span><span class="what">Petronila casa-se com o conde de Barcelona: nasce a Coroa de Aragão.</span></li>
+        <li><span class="year">1238</span><span class="what">Jaime I, o Conquistador, toma Valência (Maiorca caíra em 1229).</span></li>
+        <li><span class="year">1469</span><span class="what">Fernando de Aragão casa-se com Isabel de Castela: as coroas se unem.</span></li>
+        <li><span class="year">1707</span><span class="what">Os Decretos de Nueva Planta começam a abolir os foros aragoneses.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="fernando">
+    <h2 id="fernando">Fernando de Aragão, o ancestral</h2>
+    <div class="card green">
+      <figure class="photo portrait"><img src="img/fernando.jpg" alt="Retrato de Fernando II de Aragão, o Católico" loading="lazy"><figcaption>Fernando II de Aragão, o Católico (1452–1516), em retrato do Museu do Prado. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p><strong>Fernando II</strong> nasceu em <strong>1452</strong> em <strong>Sos del Rey Católico</strong>, uma vila de Aragão que até hoje carrega o nome dele. Em 1469, casou-se com <strong>Isabel de Castela</strong> e, juntos, os dois ficaram conhecidos como os <strong>Reis Católicos</strong> — título que o papa lhes concedeu.</p>
+      <p>O reinado dos dois mudou o mundo: em <strong>1492</strong>, conquistaram <strong>Granada</strong>, o último reino muçulmano da península, e patrocinaram a viagem de <strong>Cristóvão Colombo</strong>, que chegou à América naquele mesmo ano. Também criaram a <strong>Inquisição espanhola</strong>, tribunal religioso que marcou profundamente a história da Espanha e de suas colônias.</p>
+      <p>Já viúvo, Fernando anexou <strong>Navarra</strong> em 1512, completando quase toda a Espanha atual. Morreu em <strong>1516</strong>, em Madrigalejo, e está enterrado ao lado de Isabel na Capela Real de Granada.</p>
+      <p>E aqui vem a parte mais bonita desta página: segundo a história da família, <strong>o sangue de Aragão corre na família do Pedro Henrique</strong>, descendente do rei Fernando. Quando vocês estiverem em Zaragoza, Pedro Henrique, repare bem: aquela foi a capital do reino do seu ancestral — e a Lara, que tanto quer conhecer essa história, vai estar ao seu lado descobrindo tudo com você. 👑</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ouca">
+    <h2 id="ouca">Ouça a história de Zaragoza</h2>
+    <div class="card chapter blue">
+      <h3>Zaragoza, a capital de Aragão</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/02-zaragoza.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">O que ver em Zaragoza</h2>
+    <p style="margin:0 4px 16px">A parada é curtinha — 30 e 31 de dezembro — então estes são os pontos que contam a história de Aragão em poucas horas de passeio.</p>
+
+    <div class="card dark">
+      <span class="place-tag">Basílica del Pilar</span>
+      <figure class="photo"><img src="img/pilar.jpg" alt="Basílica del Pilar de Zaragoza às margens do rio Ebro" loading="lazy"><figcaption>A Basílica del Pilar às margens do rio Ebro, o cartão-postal de Zaragoza. Foto: Ymblanter, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>O coração de Zaragoza</h3>
+      <p>Segundo a tradição, a Virgem Maria apareceu ao apóstolo <strong>Tiago</strong> sobre um <strong>pilar</strong> de jaspe às margens do Ebro — e pediu que ali se construísse uma igreja. A basílica atual, enorme, com suas torres e cúpulas coloridas, guarda esse pilar e afrescos pintados por <strong>Goya</strong>, que nasceu pertinho dali, em Fuendetodos. É o símbolo máximo da cidade e de Aragão.</p>
+    </div>
+
+    <div class="card green">
+      <span class="place-tag">Palacio de la Aljafería</span>
+      <figure class="photo"><img src="img/aljaferia.jpg" alt="Palacio de la Aljafería em Zaragoza, com suas torres de pedra" loading="lazy"><figcaption>A Aljafería: palácio islâmico que virou residência dos reis de Aragão. Foto: Fernando, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <h3>Do palácio islâmico à sede das Cortes</h3>
+      <p>A Aljafería nasceu como palácio dos reis muçulmanos de Zaragoza, no século XI, com pátios de arcos entrelaçados que parecem renda de pedra. Depois da conquista de 1118, virou residência dos <strong>reis de Aragão</strong> — Fernando e Isabel também passaram por ali. Hoje, é a sede das <strong>Cortes de Aragón</strong>, o parlamento da região: mil anos de história no mesmo edifício.</p>
+    </div>
+
+    <div class="card blue">
+      <span class="place-tag">La Seo e o mudéjar</span>
+      <h3>A outra catedral</h3>
+      <p>Zaragoza tem duas catedrais: além do Pilar, a <strong>La Seo</strong>, a poucos passos dali, mistura estilos de séculos — e sua parede externa de tijolo com cerâmica colorida é obra-prima da arte <strong>mudéjar</strong>, a arte dos muçulmanos que permaneceram sob domínio cristão, típica de Aragão e Patrimônio Mundial.</p>
+    </div>
+
+    <div class="card dark">
+      <span class="place-tag">Ebro, ponte e muralhas</span>
+      <h3>Dois mil anos em uma caminhada</h3>
+      <ul>
+        <li><strong>Puente de Piedra</strong> — a ponte de pedra sobre o rio <strong>Ebro</strong>, com a vista clássica para o Pilar.</li>
+        <li><strong>Muralhas romanas</strong> — restos da antiga <strong>Caesaraugusta</strong>, a cidade fundada pelos romanos em homenagem ao imperador Augusto.</li>
+        <li><strong>Torres mudéjares</strong> — os campanários de tijolo decorado espalhados pelo centro histórico.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz do Reino de Aragão</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre o reino da Lara — e do ancestral do Pedro Henrique — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.
+  </footer>
+
+</div>
+
+<script>
+(function(){
+var questions = [
+    { q:"Qual cidade é a capital histórica do Reino de Aragão?", options:["Huesca","Valência","Barcelona","Zaragoza"], answer:3, note:"Zaragoza virou capital em 1118 e continua sendo a capital de Aragão — é a parada de vocês em 30 e 31 de dezembro." },
+    { q:"Quem conquistou Zaragoza aos muçulmanos, em 1118?", options:["Afonso I, o Batalhador","Fernando II, o Católico","Jaime I, o Conquistador","Ramiro I"], answer:0, note:"Afonso I ganhou o apelido de 'o Batalhador' por suas campanhas — a conquista de Zaragoza foi a maior delas." },
+    { q:"O Reino de Aragão nasceu em 1035, com Ramiro I, em que região?", options:["No vale do rio Tejo","Na costa do Mediterrâneo","Nos Pireneus","Na Andaluzia"], answer:2, note:"Aragão começou como um pequeno reino de montanha nos Pireneus e foi descendo até o vale do Ebro." },
+    { q:"Em 1137, o casamento de Petronila de Aragão com Ramon Berenguer IV uniu Aragão a qual território?", options:["Ao Reino de Navarra","Ao Condado de Barcelona","Ao Reino de Castela","Ao Reino de Portugal"], answer:1, note:"Dessa união nasceu a Coroa de Aragão — e é por isso que Aragão e Catalunha compartilham as listras da Senyera." },
+    { q:"Qual rei conquistou Maiorca e Valência no século XIII?", options:["Afonso V","Fernando II","Pedro III","Jaime I, o Conquistador"], answer:3, note:"Jaime I tomou Maiorca em 1229 e Valência em 1238 — o apelido 'o Conquistador' foi bem merecido." },
+    { q:"Quais ilhas do Mediterrâneo fizeram parte da Coroa de Aragão?", options:["Canárias e Açores","Sicília e Sardenha","Córsega e Malta","Creta e Chipre"], answer:1, note:"Sicília, Sardenha e também as Baleares: Aragão foi um império de ilhas e portos pelo Mediterrâneo." },
+    { q:"A expansão aragonesa chegou até a Grécia. Qual cidade foi um ducado aragonês?", options:["Atenas","Tessalônica","Corinto","Esparta"], answer:0, note:"No século XIV, Atenas foi um ducado da Coroa de Aragão — o ponto mais distante do império mediterrâneo." },
+    { q:"Como se chamavam as leis e liberdades próprias de cada terra aragonesa?", options:["Ordenações","Fueros (foros)","Cartas de povoamento","Pragmáticas"], answer:1, note:"Os fueros protegiam direitos locais — e os aragoneses os defenderam por séculos, até contra os reis." },
+    { q:"Quem era o magistrado encarregado de defender os foros de Aragão, até contra o rei?", options:["O arcebispo de Zaragoza","O vice-rei","O conde de Barcelona","O Justicia de Aragón"], answer:3, note:"O Justicia de Aragón era uma instituição única na Europa medieval: um juiz acima dos abusos do próprio rei." },
+    { q:"Com quem Fernando II de Aragão se casou, em 1469, unindo as coroas?", options:["Isabel de Castela","Joana, a Louca","Maria de Portugal","Catarina de Aragão"], answer:0, note:"Fernando e Isabel, os Reis Católicos: o casamento que deu origem à Espanha unida." },
+    { q:"Que título o papa concedeu a Fernando e Isabel?", options:["Imperadores do Ocidente","Defensores da Fé","Reis Católicos","Reis Apostólicos"], answer:2, note:"'Reis Católicos' virou o nome pelo qual os dois são conhecidos até hoje — e a vila onde Fernando nasceu se chama Sos del Rey Católico." },
+    { q:"O que aconteceu em 1492, no reinado de Fernando e Isabel?", options:["A conquista de Granada e a viagem de Colombo","A perda da Sicília","A fundação de Zaragoza","A união com Barcelona"], answer:0, note:"1492 foi o ano decisivo: caiu Granada, o último reino muçulmano da península, e Colombo chegou à América." },
+    { q:"Em que vila de Aragão nasceu Fernando II, em 1452?", options:["Jaca","Sos del Rey Católico","Teruel","Calatayud"], answer:1, note:"Sos del Rey Católico guarda até hoje o nome do rei que nasceu ali — o ancestral do Pedro Henrique." },
+    { q:"Que reino Fernando anexou em 1512, já viúvo?", options:["Granada","Valência","Navarra","Portugal"], answer:2, note:"Com Navarra, Fernando completou quase todo o território da Espanha atual." },
+    { q:"Onde Fernando e Isabel estão enterrados?", options:["Na Capela Real de Granada","No Escorial, perto de Madrid","Na catedral de Toledo","Na Basílica del Pilar, em Zaragoza"], answer:0, note:"Os dois repousam na Capela Real de Granada, a cidade que conquistaram em 1492." },
+    { q:"Segundo a tradição, a quem a Virgem Maria apareceu sobre um pilar em Zaragoza?", options:["A Santo Antônio","A São Pedro","Ao rei Afonso I","Ao apóstolo Tiago"], answer:3, note:"A tradição conta que a Virgem apareceu ao apóstolo Tiago às margens do Ebro — daí a Basílica del Pilar." },
+    { q:"Qual pintor famoso fez afrescos na Basílica del Pilar?", options:["Velázquez","El Greco","Goya","Picasso"], answer:2, note:"Francisco de Goya, nascido em Fuendetodos, pertinho de Zaragoza, pintou afrescos nas cúpulas do Pilar." },
+    { q:"A Aljafería, em Zaragoza, foi palácio de quem, originalmente?", options:["Dos romanos","Dos reis de Castela","Dos reis muçulmanos de Zaragoza","Dos visigodos"], answer:2, note:"Construída no século XI pelos reis muçulmanos, depois virou residência dos reis de Aragão — hoje abriga as Cortes de Aragón." },
+    { q:"Qual rio passa por Zaragoza, em frente à Basílica del Pilar?", options:["Guadalquivir","Ebro","Tejo","Douro"], answer:1, note:"O Ebro é o rio de Zaragoza — atravessem a Puente de Piedra para a vista clássica do Pilar." },
+    { q:"Como se chamava Zaragoza na época romana?", options:["Caesaraugusta","Emerita Augusta","Tarraco","Hispalis"], answer:0, note:"Caesaraugusta, em homenagem ao imperador Augusto — as muralhas romanas ainda estão lá para vocês verem." },
+    { q:"O que aboliu os foros de Aragão no início do século XVIII?", options:["A Guerra Civil Espanhola","A invasão de Napoleão","A proclamação da República","Os Decretos de Nueva Planta"], answer:3, note:"Depois da Guerra da Sucessão, os Decretos de Nueva Planta (1707–1716) uniformizaram a Espanha e acabaram com as instituições aragonesas." }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! A Lara já pode guiar a visita a Zaragoza — e o Pedro Henrique, honrar o ancestral. 👑';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Fernando de Aragão aprovaria — Zaragoza vai fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Ouçam a história de Zaragoza no caminho e tentem outra vez.';
+    } else {
+      msg = 'A história de Aragão é longa mesmo — seis séculos! Ouçam o áudio com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>
