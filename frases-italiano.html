@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palavras em italiano — Lara e Pedro Henrique</title>
+<meta name="description" content="Frases úteis em italiano para a Lara e o Pedro Henrique usarem em Verona e Milão, com pronúncia escrita e áudio para ouvir e repetir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a; --teal:#14655e; --green:#2e7d6b; --blue:#2f6f8f;
+    --blue-soft:#dcebf2; --green-soft:#dcefe6; --beige:#f6f1e6;
+    --beige-card:#fffdf7; --ink:#20302e; --muted:#5a6b68;
+    --radius:20px; --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Lexend',system-ui,-apple-system,sans-serif;background:var(--beige);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));color:#fff;padding:44px 20px 36px;text-align:center;border-radius:0 0 28px 28px;margin-bottom:var(--gap)}
+  header .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#bfe3d8;margin-bottom:10px}
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{background:var(--beige-card);border-radius:var(--radius);padding:24px 22px;margin-bottom:var(--gap);box-shadow:0 2px 10px rgba(14,79,74,.08)}
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{font-size:1.45rem;font-weight:700;color:var(--teal-dark);margin:8px 4px 16px;line-height:1.3}
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .intro{margin:0 4px 16px}
+  .phrase{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.14)}
+  .phrase .meaning{font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+  .phrase .say{font-size:1.45rem;font-weight:700;color:var(--teal-dark);line-height:1.35;margin-bottom:6px;overflow-wrap:anywhere}
+  .phrase .pron{color:var(--muted);font-size:1rem;margin-bottom:14px}
+  .phrase .note{font-size:.95rem;margin-bottom:14px}
+  .hear-btn{display:block;width:100%;min-height:56px;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:15px 24px}
+  .hear-btn:active{background:var(--teal-dark);transform:scale(.99)}
+  .numbers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .number-btn{font-family:inherit;cursor:pointer;background:#fff;color:var(--ink);border:2px solid var(--blue-soft);border-radius:16px;padding:16px 12px;min-height:76px;text-align:center}
+  .number-btn:active{transform:scale(.98);border-color:var(--green)}
+  .number-btn .n{display:block;font-size:1.5rem;font-weight:700;color:var(--teal-dark);line-height:1.2}
+  .number-btn .word{display:block;font-size:1.08rem;font-weight:600}
+  .number-btn .pron{display:block;font-size:.88rem;color:var(--muted)}
+  .all-numbers{margin-top:16px}
+  .speech-status{display:none;margin:0 4px 16px;padding:14px 18px;border-radius:16px;background:#fbe3e0;color:#7a2f26;font-size:.98rem}
+  .speech-status.show{display:block}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer{text-align:center;color:var(--muted);font-size:.92rem;padding:8px 16px 0;line-height:1.6}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+  @media (min-width:640px){header h1{font-size:2.6rem}.card{padding:28px 30px}.numbers{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>🗣️ Palavras em italiano</h1>
+  <p class="subtitle">Para usar em Verona e Milão — ouçam, repitam e arrisquem sem medo</p>
+</header>
+
+<div class="wrap">
+
+  <section aria-labelledby="como-usar">
+    <h2 id="como-usar">Como usar</h2>
+    <p class="intro">O italiano é o primo mais próximo do português nesta viagem — muita coisa vocês vão entender de ouvido. Um <strong>grazie</strong> (obrigado) com um sorriso já faz metade do caminho. Toquem em <strong>🔊 Ouvir</strong>, repitam em voz alta e usem na rua, no café e no hotel. A pronúncia escrita é uma aproximação pensada para quem fala português.</p>
+    <div class="speech-status" id="speech-status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="na-cidade">
+    <h2 id="na-cidade">Na cidade</h2>
+    <div class="card phrase blue">
+      <p class="meaning">Bom dia</p>
+      <p class="say" lang="it-IT">Buongiorno</p>
+      <p class="pron">Pronúncia aproximada: <strong>buon-DJÓR-no</strong></p>
+      <p class="note">Serve até o começo da tarde; depois, <em>buonasera</em> (boa tarde/noite).</p>
+      <button class="hear-btn" type="button" data-say="Buongiorno" aria-label="Ouvir: Bom dia em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase green">
+      <p class="meaning">Por favor</p>
+      <p class="say" lang="it-IT">Per favore</p>
+      <p class="pron">Pronúncia aproximada: <strong>per fa-VÔ-re</strong></p>
+      <button class="hear-btn" type="button" data-say="Per favore" aria-label="Ouvir: Por favor em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase blue">
+      <p class="meaning">Obrigado / obrigada</p>
+      <p class="say" lang="it-IT">Grazie</p>
+      <p class="pron">Pronúncia aproximada: <strong>GRÁ-tsie</strong></p>
+      <p class="note">Para caprichar: <em>Grazie mille</em> (muito obrigado — literalmente “mil obrigados”).</p>
+      <button class="hear-btn" type="button" data-say="Grazie" aria-label="Ouvir: Obrigado / obrigada em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase green">
+      <p class="meaning">Com licença / desculpe</p>
+      <p class="say" lang="it-IT">Mi scusi</p>
+      <p class="pron">Pronúncia aproximada: <strong>mi SKÚ-zi</strong></p>
+      <p class="note">Para passar no meio da multidão: <em>Permesso!</em> (per-MÉ-sso).</p>
+      <button class="hear-btn" type="button" data-say="Mi scusi" aria-label="Ouvir: Com licença / desculpe em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase blue">
+      <p class="meaning">Pode me ajudar?</p>
+      <p class="say" lang="it-IT">Può aiutarmi?</p>
+      <p class="pron">Pronúncia aproximada: <strong>puó a-iu-TÁR-mi</strong></p>
+      <button class="hear-btn" type="button" data-say="Può aiutarmi?" aria-label="Ouvir: Pode me ajudar? em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase green">
+      <p class="meaning">Onde fica...?</p>
+      <p class="say" lang="it-IT">Dov&#x27;è ...?</p>
+      <p class="pron">Pronúncia aproximada: <strong>do-VÉ ...</strong></p>
+      <p class="note">Completem com o lugar: <em>Dov'è l'Arena?</em> (onde fica a Arena de Verona?).</p>
+      <button class="hear-btn" type="button" data-say="Dov&#x27;è ...?" aria-label="Ouvir: Onde fica...? em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase blue">
+      <p class="meaning">Onde fica o banheiro?</p>
+      <p class="say" lang="it-IT">Dov&#x27;è il bagno?</p>
+      <p class="pron">Pronúncia aproximada: <strong>do-VÉ il BÁ-nho</strong></p>
+      <button class="hear-btn" type="button" data-say="Dov&#x27;è il bagno?" aria-label="Ouvir: Onde fica o banheiro? em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase green">
+      <p class="meaning">Tchau / adeus</p>
+      <p class="say" lang="it-IT">Arrivederci</p>
+      <p class="pron">Pronúncia aproximada: <strong>a-ri-ve-DÉR-tchi</strong></p>
+      <p class="note"><em>Ciao</em> é informal, para gente da mesma idade ou conhecidos.</p>
+      <button class="hear-btn" type="button" data-say="Arrivederci" aria-label="Ouvir: Tchau / adeus em italiano">🔊 Ouvir</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="restaurante-e-caf">
+    <h2 id="restaurante-e-caf">Restaurante e café</h2>
+    <div class="card phrase blue">
+      <p class="meaning">Quanto custa?</p>
+      <p class="say" lang="it-IT">Quanto costa?</p>
+      <p class="pron">Pronúncia aproximada: <strong>KUÁN-to KÓS-ta</strong></p>
+      <button class="hear-btn" type="button" data-say="Quanto costa?" aria-label="Ouvir: Quanto custa? em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase green">
+      <p class="meaning">Quero um café</p>
+      <p class="say" lang="it-IT">Vorrei un caffè</p>
+      <p class="pron">Pronúncia aproximada: <strong>vo-RÉI un ka-FÉ</strong></p>
+      <p class="note">Na Itália, <em>un caffè</em> é o espresso curtinho. Para um maior: <em>cappuccino</em>.</p>
+      <button class="hear-btn" type="button" data-say="Vorrei un caffè" aria-label="Ouvir: Quero um café em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase blue">
+      <p class="meaning">Gostaria daquele croissant</p>
+      <p class="say" lang="it-IT">Vorrei quel cornetto</p>
+      <p class="pron">Pronúncia aproximada: <strong>vo-RÉI kuél kor-NÊ-to</strong></p>
+      <p class="note">Na Itália o croissant se chama <em>cornetto</em> (ou <em>brioche</em> em Milão). Apontem na vitrine enquanto dizem.</p>
+      <button class="hear-btn" type="button" data-say="Vorrei quel cornetto" aria-label="Ouvir: Gostaria daquele croissant em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase green">
+      <p class="meaning">Você tem água?</p>
+      <p class="say" lang="it-IT">Ha dell&#x27;acqua?</p>
+      <p class="pron">Pronúncia aproximada: <strong>a de-LÁ-kua</strong></p>
+      <p class="note">Sem gás: <em>naturale</em>; com gás: <em>frizzante</em>.</p>
+      <button class="hear-btn" type="button" data-say="Ha dell&#x27;acqua?" aria-label="Ouvir: Você tem água? em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase blue">
+      <p class="meaning">A conta, por favor</p>
+      <p class="say" lang="it-IT">Il conto, per favore</p>
+      <p class="pron">Pronúncia aproximada: <strong>il KÔN-to per fa-VÔ-re</strong></p>
+      <button class="hear-btn" type="button" data-say="Il conto, per favore" aria-label="Ouvir: A conta, por favor em italiano">🔊 Ouvir</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="no-hotel">
+    <h2 id="no-hotel">No hotel</h2>
+    <div class="card phrase green">
+      <p class="meaning">Tenho uma reserva</p>
+      <p class="say" lang="it-IT">Ho una prenotazione</p>
+      <p class="pron">Pronúncia aproximada: <strong>ó Ú-na pre-no-ta-TSIÔ-ne</strong></p>
+      <button class="hear-btn" type="button" data-say="Ho una prenotazione" aria-label="Ouvir: Tenho uma reserva em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase blue">
+      <p class="meaning">O café da manhã está incluído?</p>
+      <p class="say" lang="it-IT">La colazione è inclusa?</p>
+      <p class="pron">Pronúncia aproximada: <strong>la ko-la-TSIÔ-ne é in-KLÚ-za</strong></p>
+      <button class="hear-btn" type="button" data-say="La colazione è inclusa?" aria-label="Ouvir: O café da manhã está incluído? em italiano">🔊 Ouvir</button>
+    </div>
+    <div class="card phrase green">
+      <p class="meaning">Que horas é o check-out?</p>
+      <p class="say" lang="it-IT">A che ora è il check-out?</p>
+      <p class="pron">Pronúncia aproximada: <strong>a ke Ô-ra é il check-out</strong></p>
+      <button class="hear-btn" type="button" data-say="A che ora è il check-out?" aria-label="Ouvir: Que horas é o check-out? em italiano">🔊 Ouvir</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="numeros">
+    <h2 id="numeros">Os números de 1 a 10</h2>
+    <p class="intro">Toquem em cada número para ouvir, ou ouçam todos de uma vez, devagar, e repitam junto.</p>
+    <div class="card">
+      <div class="numbers">
+        <button class="number-btn" type="button" data-say="uno" aria-label="Ouvir o número 1 em italiano: uno"><span class="n">1</span><span class="word" lang="it-IT">uno</span><span class="pron">Ú-no</span></button>
+        <button class="number-btn" type="button" data-say="due" aria-label="Ouvir o número 2 em italiano: due"><span class="n">2</span><span class="word" lang="it-IT">due</span><span class="pron">DÚ-e</span></button>
+        <button class="number-btn" type="button" data-say="tre" aria-label="Ouvir o número 3 em italiano: tre"><span class="n">3</span><span class="word" lang="it-IT">tre</span><span class="pron">TRÊ</span></button>
+        <button class="number-btn" type="button" data-say="quattro" aria-label="Ouvir o número 4 em italiano: quattro"><span class="n">4</span><span class="word" lang="it-IT">quattro</span><span class="pron">KUÁ-tro</span></button>
+        <button class="number-btn" type="button" data-say="cinque" aria-label="Ouvir o número 5 em italiano: cinque"><span class="n">5</span><span class="word" lang="it-IT">cinque</span><span class="pron">TCHIN-kue</span></button>
+        <button class="number-btn" type="button" data-say="sei" aria-label="Ouvir o número 6 em italiano: sei"><span class="n">6</span><span class="word" lang="it-IT">sei</span><span class="pron">SÊI</span></button>
+        <button class="number-btn" type="button" data-say="sette" aria-label="Ouvir o número 7 em italiano: sette"><span class="n">7</span><span class="word" lang="it-IT">sette</span><span class="pron">SÉ-te</span></button>
+        <button class="number-btn" type="button" data-say="otto" aria-label="Ouvir o número 8 em italiano: otto"><span class="n">8</span><span class="word" lang="it-IT">otto</span><span class="pron">Ó-to</span></button>
+        <button class="number-btn" type="button" data-say="nove" aria-label="Ouvir o número 9 em italiano: nove"><span class="n">9</span><span class="word" lang="it-IT">nove</span><span class="pron">NÓ-ve</span></button>
+        <button class="number-btn" type="button" data-say="dieci" aria-label="Ouvir o número 10 em italiano: dieci"><span class="n">10</span><span class="word" lang="it-IT">dieci</span><span class="pron">DIÉ-tchi</span></button>
+      </div>
+      <button class="hear-btn all-numbers" type="button" data-say="uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci" data-rate="0.7" aria-label="Ouvir os números de 1 a 10 em italiano">🔊 Ouvir todos os números</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="voltar">
+    <div class="card dark">
+      <h3>Boa conversa!</h3>
+      <p>Não precisa sair falando italiano — basta tentar. Quem mora em Verona e Milão adora quando um visitante arrisca duas palavrinhas na língua da casa.</p>
+      <a class="link-btn" href="verona.html">← Voltar para a página de Verona</a>
+      <a class="link-btn" href="milao.html">← Voltar para a página de Milão</a>
+    </div>
+  </section>
+
+  <footer>
+    Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.<br>
+    <a href="#">← Voltar para o site da viagem</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var LANG = 'it-IT';
+  var status = document.getElementById('speech-status');
+  function showStatus(msg){ if(status){ status.textContent = msg; status.classList.add('show'); } }
+  function pickVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    var exact = null, prefix = null;
+    for(var i=0;i<voices.length;i++){
+      var l = (voices[i].lang || '').replace('_','-').toLowerCase();
+      if(l === LANG.toLowerCase()) exact = voices[i];
+      else if(l.indexOf(LANG.slice(0,2).toLowerCase()) === 0 && !prefix) prefix = voices[i];
+    }
+    return exact || prefix;
+  }
+  function speak(text, rate){
+    if(!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){
+      showStatus('Este aparelho ou navegador não tem leitura em voz alta disponível. Sem problema: usem a pronúncia escrita em cada cartão e mostrem a frase na tela, se precisarem.');
+      return;
+    }
+    var voice = pickVoice();
+    if(!voice){
+      showStatus('Não encontramos uma voz em italiano neste aparelho. Vamos tentar mesmo assim com a voz padrão — se soar estranho, usem a pronúncia escrita e mostrem a frase na tela.');
+    } else if(status){
+      status.classList.remove('show');
+    }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = LANG;
+    if(voice) u.voice = voice;
+    u.rate = rate || 0.85;
+    window.speechSynthesis.speak(u);
+  }
+  var buttons = document.querySelectorAll('[data-say]');
+  for(var i=0;i<buttons.length;i++){
+    buttons[i].addEventListener('click', function(){
+      speak(this.getAttribute('data-say'), parseFloat(this.getAttribute('data-rate') || '0.85'));
+    });
+  }
+  if('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined){
+    window.speechSynthesis.onvoiceschanged = function(){ pickVoice(); };
+  }
+})();
+</script>
+</body>
+</html>
