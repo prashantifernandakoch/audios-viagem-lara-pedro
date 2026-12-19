@@ -145,6 +145,12 @@
   .link-btn{display:block;text-align:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 24px;min-height:56px;margin-top:16px}
   .link-btn:active{background:var(--teal-dark)}
   footer a{color:var(--teal);font-weight:600}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
 </style>
 </head>
 <body>
@@ -156,6 +162,15 @@
 </header>
 
 <div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história de Madrid</h2>
+    <div class="card chapter blue">
+      <h3>Madrid, a capital dos reis</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/01-madrid.mp3"></audio>
+    </div>
+  </section>
 
   <section aria-labelledby="pontos">
     <h2 id="pontos">Pontos importantes para conhecer</h2>
@@ -199,15 +214,6 @@
       <span class="place-tag">Gran Vía</span>
       <h3>A avenida que rasgou a cidade</h3>
       <p>No começo do século XX, Madrid quis ser moderna: rasgou o centro histórico e abriu a <strong>Gran Vía</strong>, uma avenida larga de teatros, cinemas, hotéis e prédios grandiosos, coroada pelo edifício <strong>Metrópolis</strong> e pela torre da Telefónica, que já foi o prédio mais alto da Europa. À noite, com os letreiros acesos, ela é a “Broadway madrilenha” — e o melhor termômetro da cidade que nunca dorme cedo.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="ouca">
-    <h2 id="ouca">Ouça a história de Madrid</h2>
-    <div class="card chapter blue">
-      <h3>Madrid, a capital dos reis</h3>
-      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/01-madrid.mp3"></audio>
     </div>
   </section>
 

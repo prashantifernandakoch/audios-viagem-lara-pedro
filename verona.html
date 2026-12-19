@@ -144,6 +144,12 @@
   .card a{color:inherit;font-weight:600}
   .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
   footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
 </style>
 </head>
 <body>
@@ -155,6 +161,15 @@
 </header>
 
 <div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história da cidade</h2>
+    <div class="card chapter blue">
+      <h3>Verona, a cidade do amor e da Arena</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/08-verona.mp3"></audio>
+    </div>
+  </section>
 
   <section aria-labelledby="intro">
     <h2 id="intro">Para começar</h2>
@@ -210,15 +225,6 @@
       <h3>O poeta exilado</h3>
       <p>Expulso de Florença em <strong>1302</strong>, <strong>Dante Alighieri</strong> encontrou refúgio em Verona, primeiro com Bartolomeo della Scala e, anos depois, com Cangrande I, a quem dedicou o <em>Paraíso</em>, a última parte da <em>Divina Comédia</em>.</p>
       <p>A estátua dele fica na <strong>Piazza dei Signori</strong>, a praça elegante ao lado da Piazza delle Erbe, cercada pelos palácios do poder medieval. É um encontro bonito: o maior poeta da língua italiana, acolhido pela cidade de vocês justamente quando não tinha mais casa.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="ouca">
-    <h2 id="ouca">Ouça a história da cidade</h2>
-    <div class="card chapter blue">
-      <h3>Verona, a cidade do amor e da Arena</h3>
-      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/08-verona.mp3"></audio>
     </div>
   </section>
 

@@ -141,6 +141,12 @@
     header h1{font-size:2.6rem}
     .card{padding:28px 30px}
   }
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
 </style>
 </head>
 <body>
@@ -153,28 +159,8 @@
 
 <div class="wrap">
 
-  <section aria-labelledby="quem-foi">
-    <h2 id="quem-foi">Quem foi ela</h2>
-    <div class="card">
-      <figure class="photo portrait"><img src="img/sissi-retrato.jpg" alt="Retrato da imperatriz Sissi de vestido branco, com estrelas de diamante no cabelo" loading="lazy"><figcaption>A Sissi em 1865, com as famosas estrelas de diamante no cabelo. Retrato de Franz Xaver Winterhalter, domínio público (Wikimedia Commons).</figcaption></figure>
-      <p>Isabel da Baviera — a Sissi — era uma princesa livre, que cresceu cavalgando e escrevendo poesia, até se casar aos <strong>16 anos</strong>, em 1854, com o imperador Francisco José e virar imperatriz da Áustria.</p>
-      <p>Na corte de Viena, ela sufocou: o cerimonial rígido, herdado da Espanha, e a sogra Sofia, que controlava cada passo dela, transformaram o palácio numa prisão dourada. A Sissi fugia sempre que podia — e encontrou na <strong>Hungria</strong> o lugar onde era amada de verdade. Em 1867, foi coroada <strong>rainha da Hungria em Budapeste</strong>, a cidade do coração dela.</p>
-      <p>Em 1889, o filho Rodolfo morreu em Mayerling, e ela nunca mais se recuperou: passou a viajar sem parar, de luto, quase sempre incógnita. Em 1898, em Genebra, foi assassinada pelo anarquista italiano Luigi Lucheni. Tinha 60 anos.</p>
-    </div>
-    <div class="card dark">
-      <h3>A vida dela em cinco datas</h3>
-      <ul class="timeline">
-        <li><span class="year">1837</span><span class="what">Nasce na Baviera, na véspera de Natal.</span></li>
-        <li><span class="year">1854</span><span class="what">Casa-se com Francisco José, aos 16 anos, e vira imperatriz da Áustria.</span></li>
-        <li><span class="year">1867</span><span class="what">É coroada rainha da Hungria, em Budapeste.</span></li>
-        <li><span class="year">1889</span><span class="what">Perde o filho Rodolfo, em Mayerling.</span></li>
-        <li><span class="year">1898</span><span class="what">É assassinada em Genebra.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="ouca">
-    <h2 id="ouca">Ouça a história dela</h2>
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história dela</h2>
 
     <div class="card chapter blue">
       <h3>Capítulo 1 — Quem foi a Sissi</h3>
@@ -204,6 +190,26 @@
       <h3>Capítulo 5 — Salzburgo e o fim da história</h3>
       <p class="meta">As montanhas que ela amava e o adeus em Genebra · ~2 min</p>
       <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/capitulo-5-salzburgo-e-o-fim-da-historia.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="quem-foi">
+    <h2 id="quem-foi">Quem foi ela</h2>
+    <div class="card">
+      <figure class="photo portrait"><img src="img/sissi-retrato.jpg" alt="Retrato da imperatriz Sissi de vestido branco, com estrelas de diamante no cabelo" loading="lazy"><figcaption>A Sissi em 1865, com as famosas estrelas de diamante no cabelo. Retrato de Franz Xaver Winterhalter, domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Isabel da Baviera — a Sissi — era uma princesa livre, que cresceu cavalgando e escrevendo poesia, até se casar aos <strong>16 anos</strong>, em 1854, com o imperador Francisco José e virar imperatriz da Áustria.</p>
+      <p>Na corte de Viena, ela sufocou: o cerimonial rígido, herdado da Espanha, e a sogra Sofia, que controlava cada passo dela, transformaram o palácio numa prisão dourada. A Sissi fugia sempre que podia — e encontrou na <strong>Hungria</strong> o lugar onde era amada de verdade. Em 1867, foi coroada <strong>rainha da Hungria em Budapeste</strong>, a cidade do coração dela.</p>
+      <p>Em 1889, o filho Rodolfo morreu em Mayerling, e ela nunca mais se recuperou: passou a viajar sem parar, de luto, quase sempre incógnita. Em 1898, em Genebra, foi assassinada pelo anarquista italiano Luigi Lucheni. Tinha 60 anos.</p>
+    </div>
+    <div class="card dark">
+      <h3>A vida dela em cinco datas</h3>
+      <ul class="timeline">
+        <li><span class="year">1837</span><span class="what">Nasce na Baviera, na véspera de Natal.</span></li>
+        <li><span class="year">1854</span><span class="what">Casa-se com Francisco José, aos 16 anos, e vira imperatriz da Áustria.</span></li>
+        <li><span class="year">1867</span><span class="what">É coroada rainha da Hungria, em Budapeste.</span></li>
+        <li><span class="year">1889</span><span class="what">Perde o filho Rodolfo, em Mayerling.</span></li>
+        <li><span class="year">1898</span><span class="what">É assassinada em Genebra.</span></li>
+      </ul>
     </div>
   </section>
 

@@ -145,6 +145,12 @@
   .cross-btn{display:block;text-align:center;background:var(--teal-dark);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 24px;min-height:56px;margin-top:16px}
   .cross-btn:active{background:var(--teal)}
   footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
 </style>
 </head>
 <body>
@@ -154,6 +160,15 @@
   <p class="subtitle">A cidade do sal, de Mozart e das montanhas — para a Lara e o Pedro Henrique</p>
 </header>
 <div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história da cidade</h2>
+    <div class="card chapter blue">
+      <h3>Salzburgo, a cidade do sal e de Mozart</h3>
+      <p class="meta">Para ouvir no trem, vindo de Viena · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/07-salzburgo.mp3"></audio>
+    </div>
+  </section>
 
   <section aria-labelledby="pontos">
     <h2 id="pontos">Pontos importantes para conhecer</h2>
@@ -191,14 +206,6 @@
       <span class="place-tag">A Noviça Rebelde</span>
       <h3>Salzburgo no cinema</h3>
       <p>O filme <strong><em>A Noviça Rebelde</em></strong> (1965), com Julie Andrews, conta a história real da família von Trapp e foi filmado em Salzburgo: os jardins de Mirabell, a abadia de Nonnberg (onde Maria era noviça), o gazebo do palácio de Hellbrunn e o lago do <strong>palácio de Leopoldskron</strong>, cuja fachada para a água é a “casa” da família no filme. Curiosidade: durante muito tempo, o filme fez mais sucesso no resto do mundo do que na própria Áustria.</p>
-    </div>
-  </section>
-  <section aria-labelledby="ouca">
-    <h2 id="ouca">Ouça a história da cidade</h2>
-    <div class="card chapter blue">
-      <h3>Salzburgo, a cidade do sal e de Mozart</h3>
-      <p class="meta">Para ouvir no trem, vindo de Viena · ~2 min</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/07-salzburgo.mp3"></audio>
     </div>
   </section>
   <section aria-labelledby="historia">

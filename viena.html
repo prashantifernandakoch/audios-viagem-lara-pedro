@@ -145,6 +145,12 @@
   .cross-btn{display:block;text-align:center;background:var(--teal-dark);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 24px;min-height:56px;margin-top:16px}
   .cross-btn:active{background:var(--teal)}
   footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
 </style>
 </head>
 <body>
@@ -154,6 +160,15 @@
   <p class="subtitle">A capital do império, da valsa e dos cafés — para a Lara e o Pedro Henrique</p>
 </header>
 <div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história da cidade</h2>
+    <div class="card chapter green">
+      <h3>Viena, a capital do império e da valsa</h3>
+      <p class="meta">Para ouvir no trem, chegando de Bratislava · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/06-viena.mp3"></audio>
+    </div>
+  </section>
 
   <section aria-labelledby="pontos">
     <h2 id="pontos">Pontos importantes para conhecer</h2>
@@ -201,14 +216,6 @@
         <li><strong>Johann Strauss II</strong>, o “rei da valsa”, fez Viena dançar com <em>O Danúbio Azul</em> (1867), hoje quase um hino informal da Áustria.</li>
       </ul>
       <p>Não é exagero: em Viena, a música clássica não é passado — é o barulho de fundo da cidade, das salas de concerto aos músicos de rua vestidos a caráter.</p>
-    </div>
-  </section>
-  <section aria-labelledby="ouca">
-    <h2 id="ouca">Ouça a história da cidade</h2>
-    <div class="card chapter green">
-      <h3>Viena, a capital do império e da valsa</h3>
-      <p class="meta">Para ouvir no trem, chegando de Bratislava · ~2 min</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/06-viena.mp3"></audio>
     </div>
   </section>
   <section aria-labelledby="historia">

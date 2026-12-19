@@ -145,6 +145,12 @@
   .link-btn{display:block;text-align:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 24px;min-height:56px;margin-top:16px}
   .link-btn:active{background:var(--teal-dark)}
   footer a{color:var(--teal);font-weight:600}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
 </style>
 </head>
 <body>
@@ -156,6 +162,62 @@
 </header>
 
 <div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história de Budapeste</h2>
+    <div class="card chapter blue">
+      <h3>Budapeste, a cidade do Danúbio</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/04-budapeste.mp3"></audio>
+    </div>
+  </section>
+
+  <section class="audio-top" aria-labelledby="parlamento">
+    <h2 id="parlamento">🎧 O Parlamento por dentro: áudios da visita</h2>
+    <p style="margin:0 4px 16px">A visita de vocês ao Parlamento é no dia <strong>7 de janeiro, às 15h</strong>. Para chegar já sabendo o que estão vendo, ouçam antes a história do prédio e, durante o passeio, o audioguia em português, parada por parada.</p>
+
+    <div class="card chapter blue">
+      <h3>A história do Parlamento</h3>
+      <p class="meta">Para ouvir antes da visita de 7 de janeiro, às 15h · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/parlamento-budapeste-voz-jovem.mp3"></audio>
+    </div>
+
+    <div class="card chapter green">
+      <h3>Audioguia · Parada 1 — Boas-vindas e centro de visitantes</h3>
+      <p class="meta">O começo da visita</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/01-boas-vindas-centro-de-visitantes.mp3"></audio>
+    </div>
+
+    <div class="card chapter blue">
+      <h3>Audioguia · Parada 2 — A escadaria principal</h3>
+      <p class="meta">A subida de honra do palácio</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/02-escadaria-principal.mp3"></audio>
+    </div>
+
+    <div class="card chapter green">
+      <h3>Audioguia · Parada 3 — Salão da Cúpula e a Coroa Sagrada</h3>
+      <p class="meta">O símbolo mais venerado da Hungria</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/03-salao-da-cupula-coroa-sagrada.mp3"></audio>
+    </div>
+
+    <div class="card chapter blue">
+      <h3>Audioguia · Parada 4 — Salão da antiga Câmara dos Pares</h3>
+      <p class="meta">Onde os nobres se reuniam</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/04-salao-da-antiga-camara-dos-pares.mp3"></audio>
+    </div>
+
+    <div class="card chapter green">
+      <h3>Audioguia · Parada 5 — A Câmara dos Pares</h3>
+      <p class="meta">A sala de sessões histórica</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/05-camara-dos-pares.mp3"></audio>
+    </div>
+
+    <div class="card chapter blue">
+      <h3>Audioguia · Parada 6 — Encerramento</h3>
+      <p class="meta">O adeus ao Parlamento</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/06-encerramento.mp3"></audio>
+    </div>
+  </section>
 
   <section aria-labelledby="pontos">
     <h2 id="pontos">Pontos importantes para conhecer</h2>
@@ -208,15 +270,6 @@
     </div>
   </section>
 
-  <section aria-labelledby="ouca">
-    <h2 id="ouca">Ouça a história de Budapeste</h2>
-    <div class="card chapter blue">
-      <h3>Budapeste, a cidade do Danúbio</h3>
-      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/04-budapeste.mp3"></audio>
-    </div>
-  </section>
-
   <section aria-labelledby="historia-especial">
     <h2 id="historia-especial">Uma história especial</h2>
     <div class="card">
@@ -234,53 +287,6 @@
       <p>Se Viena sufocava a Sissi, Budapeste a abraçava. Ela aprendeu <strong>húngaro</strong>, defendia a causa do país na corte e, em <strong>1867</strong>, foi coroada <strong>rainha da Hungria na Igreja Matias</strong> — a mesma que vocês vão visitar na colina de Buda. A ponte <strong>Erzsébet</strong> (Isabel, em húngaro) leva o nome dela, e sua estátua junto ao Danúbio vive lembrada pelos húngaros.</p>
       <p>Antes de subir a colina, ouçam a história completa dela na página escondida da imperatriz:</p>
       <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
-    </div>
-  </section>
-
-  <section aria-labelledby="parlamento">
-    <h2 id="parlamento">O Parlamento por dentro: áudios da visita</h2>
-    <p style="margin:0 4px 16px">A visita de vocês ao Parlamento é no dia <strong>7 de janeiro, às 15h</strong>. Para chegar já sabendo o que estão vendo, ouçam antes a história do prédio e, durante o passeio, o audioguia em português, parada por parada.</p>
-
-    <div class="card chapter blue">
-      <h3>A história do Parlamento</h3>
-      <p class="meta">Para ouvir antes da visita de 7 de janeiro, às 15h · ~2 min</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/parlamento-budapeste-voz-jovem.mp3"></audio>
-    </div>
-
-    <div class="card chapter green">
-      <h3>Audioguia · Parada 1 — Boas-vindas e centro de visitantes</h3>
-      <p class="meta">O começo da visita</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/01-boas-vindas-centro-de-visitantes.mp3"></audio>
-    </div>
-
-    <div class="card chapter blue">
-      <h3>Audioguia · Parada 2 — A escadaria principal</h3>
-      <p class="meta">A subida de honra do palácio</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/02-escadaria-principal.mp3"></audio>
-    </div>
-
-    <div class="card chapter green">
-      <h3>Audioguia · Parada 3 — Salão da Cúpula e a Coroa Sagrada</h3>
-      <p class="meta">O símbolo mais venerado da Hungria</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/03-salao-da-cupula-coroa-sagrada.mp3"></audio>
-    </div>
-
-    <div class="card chapter blue">
-      <h3>Audioguia · Parada 4 — Salão da antiga Câmara dos Pares</h3>
-      <p class="meta">Onde os nobres se reuniam</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/04-salao-da-antiga-camara-dos-pares.mp3"></audio>
-    </div>
-
-    <div class="card chapter green">
-      <h3>Audioguia · Parada 5 — A Câmara dos Pares</h3>
-      <p class="meta">A sala de sessões histórica</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/05-camara-dos-pares.mp3"></audio>
-    </div>
-
-    <div class="card chapter blue">
-      <h3>Audioguia · Parada 6 — Encerramento</h3>
-      <p class="meta">O adeus ao Parlamento</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/06-encerramento.mp3"></audio>
     </div>
   </section>
 

@@ -145,6 +145,12 @@
   .cross-btn{display:block;text-align:center;background:var(--teal-dark);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 24px;min-height:56px;margin-top:16px}
   .cross-btn:active{background:var(--teal)}
   footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
 </style>
 </head>
 <body>
@@ -154,6 +160,15 @@
   <p class="subtitle">A cidade das coroações, à beira do Danúbio — para a Lara e o Pedro Henrique</p>
 </header>
 <div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história da cidade</h2>
+    <div class="card chapter blue">
+      <h3>Bratislava, a cidade das coroações</h3>
+      <p class="meta">Para ouvir no caminho, entre Budapeste e Viena · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/05-bratislava.mp3"></audio>
+    </div>
+  </section>
 
   <section aria-labelledby="pontos">
     <h2 id="pontos">Pontos importantes para conhecer</h2>
@@ -191,14 +206,6 @@
       <span class="place-tag">Da Tchecoslováquia à Eslováquia</span>
       <h3>Uma independência sem um tiro</h3>
       <p>Em 1989, a <strong>Revolução de Veludo</strong> derrubou pacificamente o regime comunista na Tchecoslováquia. Poucos anos depois, tchecos e eslovacos decidiram se separar também em paz: em <strong>1º de janeiro de 1993</strong>, nasceu a <strong>Eslováquia</strong> independente, com Bratislava como capital — o chamado “divórcio de veludo”. A cidade que vocês visitam é, portanto, uma capital jovem de um país jovem, com uma história bem mais antiga que ele.</p>
-    </div>
-  </section>
-  <section aria-labelledby="ouca">
-    <h2 id="ouca">Ouça a história da cidade</h2>
-    <div class="card chapter blue">
-      <h3>Bratislava, a cidade das coroações</h3>
-      <p class="meta">Para ouvir no caminho, entre Budapeste e Viena · ~2 min</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/05-bratislava.mp3"></audio>
     </div>
   </section>
   <section aria-labelledby="historia">

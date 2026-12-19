@@ -145,6 +145,12 @@
   .link-btn{display:block;text-align:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 24px;min-height:56px;margin-top:16px}
   .link-btn:active{background:var(--teal-dark)}
   footer a{color:var(--teal);font-weight:600}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
 </style>
 </head>
 <body>
@@ -156,6 +162,15 @@
 </header>
 
 <div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história de Barcelona</h2>
+    <div class="card chapter blue">
+      <h3>Barcelona, a cidade de Gaudí e da resistência</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/03-barcelona.mp3"></audio>
+    </div>
+  </section>
 
   <section aria-labelledby="pontos">
     <h2 id="pontos">Pontos importantes para conhecer</h2>
@@ -205,15 +220,6 @@
       <span class="place-tag">1714 e a identidade catalã</span>
       <h3>O ano que a Catalunha nunca esqueceu</h3>
       <p>Em <strong>11 de setembro de 1714</strong>, depois de 14 meses de cerco, Barcelona caiu diante das tropas de <strong>Felipe V</strong>, o primeiro rei Bourbon, na Guerra da Sucessão Espanhola. Os catalães tinham apoiado o outro candidato — o arquiduque Carlos, dos <strong>Habsburgo</strong> — e pagaram caro: perderam suas instituições e leis próprias, e o catalão foi perseguido na administração e no ensino. É por isso que o <strong>11 de setembro</strong> é a Diada, o dia nacional da Catalunha: não comemora uma vitória, mas uma derrota e a vontade de continuar sendo catalão. Quando virem bandeiras <em>senyera</em> nas varandas, é essa história que está pendurada ali.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="ouca">
-    <h2 id="ouca">Ouça a história de Barcelona</h2>
-    <div class="card chapter blue">
-      <h3>Barcelona, a cidade de Gaudí e da resistência</h3>
-      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/03-barcelona.mp3"></audio>
     </div>
   </section>
 

@@ -141,6 +141,12 @@
     header h1{font-size:2.6rem}
     .card{padding:28px 30px}
   }
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
 </style>
 </head>
 
@@ -153,6 +159,15 @@
 </header>
 
 <div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história de Zaragoza</h2>
+    <div class="card chapter blue">
+      <h3>Zaragoza, a capital de Aragão</h3>
+      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/02-zaragoza.mp3"></audio>
+    </div>
+  </section>
 
   <section aria-labelledby="historia">
     <h2 id="historia">Um reino que virou império do Mediterrâneo</h2>
@@ -186,15 +201,6 @@
       <p>O reinado dos dois mudou o mundo: em <strong>1492</strong>, conquistaram <strong>Granada</strong>, o último reino muçulmano da península, e patrocinaram a viagem de <strong>Cristóvão Colombo</strong>, que chegou à América naquele mesmo ano. Também criaram a <strong>Inquisição espanhola</strong>, tribunal religioso que marcou profundamente a história da Espanha e de suas colônias.</p>
       <p>Já viúvo, Fernando anexou <strong>Navarra</strong> em 1512, completando quase toda a Espanha atual. Morreu em <strong>1516</strong>, em Madrigalejo, e está enterrado ao lado de Isabel na Capela Real de Granada.</p>
       <p>E aqui vem a parte mais bonita desta página: segundo a história da família, <strong>o sangue de Aragão corre na família do Pedro Henrique</strong>, descendente do rei Fernando. Quando vocês estiverem em Zaragoza, Pedro Henrique, repare bem: aquela foi a capital do reino do seu ancestral — e a Lara, que tanto quer conhecer essa história, vai estar ao seu lado descobrindo tudo com você. 👑</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="ouca">
-    <h2 id="ouca">Ouça a história de Zaragoza</h2>
-    <div class="card chapter blue">
-      <h3>Zaragoza, a capital de Aragão</h3>
-      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/02-zaragoza.mp3"></audio>
     </div>
   </section>
 
