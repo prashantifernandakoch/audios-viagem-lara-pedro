@@ -258,7 +258,7 @@
   <section aria-labelledby="quiz">
     <h2 id="quiz">Quiz da Sissi</h2>
     <div class="card" id="quiz-card">
-      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 8 perguntas sobre o que ouviram e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre o que ouviram e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
       <div id="quiz-play">
         <div class="quiz-progress" id="quiz-progress"></div>
         <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
@@ -331,6 +331,84 @@
       options: ["No Ano-Novo de 1840", "Na véspera de Natal de 1837", "No dia de Natal de 1850", "Na Páscoa de 1837"],
       answer: 1,
       note: "Ela nasceu em 24 de dezembro de 1837, na Baviera — um presente de Natal para a família."
+    },
+    {
+      q: "Quem era a noiva escolhida para Francisco José, antes de ele se apaixonar pela Sissi?",
+      options: ["Uma princesa espanhola", "A prima dela, Sofia", "Ninguém, foi amor à primeira vista", "A irmã mais velha dela, Helena"],
+      answer: 3,
+      note: "O encontro em Bad Ischl, em 1853, era para apresentar Helena ao imperador — mas ele só teve olhos para a Sissi, de 15 anos."
+    },
+    {
+      q: "Quem era a sogra que controlava cada passo da Sissi na corte de Viena?",
+      options: ["A rainha Vitória", "A arquiduquesa Sofia", "A imperatriz Maria Teresa", "A princesa Gisela"],
+      answer: 1,
+      note: "Sofia era também tia da Sissi — e as duas nunca se entenderam sobre como uma imperatriz devia viver."
+    },
+    {
+      q: "Quantos filhos a Sissi teve?",
+      options: ["Dois", "Três", "Quatro", "Seis"],
+      answer: 2,
+      note: "Foram quatro: Sofia, Gisela, Rodolfo e Maria Valéria. A primeira, Sofia, morreu com apenas 2 anos, numa viagem à Hungria."
+    },
+    {
+      q: "A filha caçula, Maria Valéria, nasceu em Buda em 1868. Como ela era chamada?",
+      options: ["A princesa do Danúbio", "A pequena imperatriz", "A filha do Natal", "A filha húngara"],
+      answer: 3,
+      note: "Maria Valéria era a 'filha húngara' — a única que a Sissi pôde criar do seu jeito, longe do controle da sogra."
+    },
+    {
+      q: "Qual era a medida famosa da cintura da Sissi, mantida com dietas e exercícios rigorosos?",
+      options: ["Cerca de 40 cm", "Cerca de 50 cm", "Cerca de 65 cm", "Cerca de 80 cm"],
+      answer: 1,
+      note: "Cerca de 50 centímetros — ela se pesava todos os dias e fazia ginástica nos próprios aposentos do Hofburg."
+    },
+    {
+      q: "O cabelo da Sissi, que levava horas para pentear, chegava até onde?",
+      options: ["À cintura", "Aos joelhos", "Aos tornozelos", "Aos ombros"],
+      answer: 2,
+      note: "O cabelo chegava aos tornozelos e era lavado com uma mistura de ovos e conhaque — um ritual de beleza famoso."
+    },
+    {
+      q: "Em que esporte a Sissi era considerada uma das melhores da Europa?",
+      options: ["Natação", "Equitação", "Esgrima", "Patinação no gelo"],
+      answer: 1,
+      note: "Ela era uma cavaleira excepcional e caçava a cavalo na Inglaterra e na Irlanda, acompanhando os melhores cavaleiros."
+    },
+    {
+      q: "Que língua a Sissi aprendeu para se aproximar do povo que mais a amava?",
+      options: ["Italiano", "Tcheco", "Húngaro", "Polonês"],
+      answer: 2,
+      note: "Ela aprendeu húngaro e escrevia cartas nessa língua — um gesto que os húngaros nunca esqueceram."
+    },
+    {
+      q: "Em 1890, a Sissi mandou construir um palácio numa ilha grega. Como ele se chama?",
+      options: ["Miramare, em Trieste", "Hermesvilla, em Viena", "Possenhofen, na Baviera", "Achilleion, em Corfu"],
+      answer: 3,
+      note: "O Achilleion, em Corfu, foi batizado em homenagem a Aquiles, o herói grego que ela admirava."
+    },
+    {
+      q: "Que tatuagem a Sissi tinha no ombro, algo chocante para uma imperatriz da época?",
+      options: ["Uma rosa", "Uma âncora", "Uma estrela", "Um cavalo"],
+      answer: 1,
+      note: "Uma âncora — símbolo do amor dela pelo mar e pelas viagens sem fim pelo Mediterrâneo."
+    },
+    {
+      q: "Com que nome falso a Sissi viajava incógnita pela Europa?",
+      options: ["Baronesa de Viena", "Duquesa da Baviera", "Condessa de Budapeste", "Condessa de Hohenembs"],
+      answer: 3,
+      note: "Como 'condessa de Hohenembs', ela tentava passar despercebida — inclusive na viagem a Genebra, em 1898."
+    },
+    {
+      q: "Depois da morte do filho Rodolfo, em 1889, como a Sissi passou a se vestir?",
+      options: ["Só de branco", "Só de preto, de luto", "Com uniformes de caça", "Com vestidos húngaros"],
+      answer: 1,
+      note: "Ela vestiu preto pelo resto da vida — nove anos de luto, viajando sem parar."
+    },
+    {
+      q: "No retrato mais famoso dela, de Winterhalter, o que a Sissi usa no cabelo?",
+      options: ["Flores de laranjeira", "Estrelas de diamante", "Uma coroa de ouro", "Pérolas do Danúbio"],
+      answer: 1,
+      note: "As estrelas de diamante viraram a marca dela — é o retrato que vocês viram no topo desta página."
     }
   ];
 
@@ -402,9 +480,9 @@
     var msg;
     if (score === questions.length) {
       msg = 'Perfeito! Vocês já podem guiar a visita ao Museu Sisi. 👑';
-    } else if (score >= 6) {
+    } else if (score >= 16) {
       msg = 'Muito bem! A Sissi aprovaria — Budapeste e Viena vão fazer ainda mais sentido agora.';
-    } else if (score >= 4) {
+    } else if (score >= 11) {
       msg = 'Bom começo! Ouçam os capítulos de novo no trem e tentem outra vez.';
     } else {
       msg = 'A história dela é cheia de reviravoltas mesmo. Ouçam os áudios com calma e joguem de novo!';
