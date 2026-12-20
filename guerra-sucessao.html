@@ -198,6 +198,14 @@
   .connection{background:var(--gold-pale);border-color:#e8d5a8}
   .grid .cell,.cal{background:var(--blue-soft)}
   .card.blue .step .num{background:var(--blue-deep);color:#fff}
+
+  .scheme{display:grid;gap:10px;margin:16px 0}
+  .scheme .box{border:2px solid var(--gold-bright,#c9a227);border-radius:16px;padding:14px 16px;background:#fff}
+  .scheme .box.blue{background:#e3edf7}.scheme .box.green{background:#e6f2ec}.scheme .box.dark{background:#14655e;color:#fff}
+  .scheme .arrow{text-align:center;font-size:1.4rem;line-height:1;color:#14655e;font-weight:700}
+  .scheme .cols{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:640px){.scheme .cols{grid-template-columns:1fr 1fr}}
+  .scheme h4{margin:0 0 6px;font-size:1.05rem}.scheme p{margin:0}
 </style>
 </head>
 <body>
@@ -214,7 +222,7 @@
     <h2 id="ouca-guerra">🎧 Ouça a história de 1714</h2>
     <div class="card chapter blue">
       <h3>Do rei sem filhos à Diada de 11 de setembro</h3>
-      <p class="meta">A história completa, para ouvir com calma no caminho · ~6 min 27 s</p>
+      <p class="meta">A história completa, para ouvir com calma no caminho · ~7 min 48 s</p>
       <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/guerra-sucessao-historia.mp3"></audio>
       <p class="meta" style="margin-top:12px">🎵 A música de fundo é a <em>Sarabande</em> da <em>Suíte para teclado em ré menor</em> HWV 437, de <strong>Georg Friedrich Handel</strong> — barroco, contemporâneo da guerra. Gravação de Edward Cree (órgão sintetizado), CC BY-SA 3.0, via Wikimedia Commons.</p>
     </div>
@@ -223,16 +231,41 @@
   <section aria-labelledby="intro">
     <h2 id="intro">Para começar</h2>
     <div class="card">
-      <p>Quando vocês andarem por <strong>Barcelona</strong>, vão reparar nas bandeiras amarelas com <strong>quatro listras vermelhas</strong> penduradas nas sacadas: é a <strong>senyera</strong>, a bandeira da Catalunha. E o feriado mais importante dos catalães, a <strong>Diada, em 11 de setembro</strong>, não comemora uma vitória — lembra uma <strong>derrota</strong>: a queda de Barcelona em <strong>1714</strong>, no fim da <strong>Guerra da Sucessão Espanhola</strong>.</p>
+      <p>Quando vocês andarem por <strong>Barcelona</strong>, vão reparar nas bandeiras amarelas com <strong>quatro listras vermelhas</strong> penduradas nas sacadas: é a <strong>senyera</strong>, a bandeira da Catalunha. E o feriado mais importante dos catalães é a <strong>Diada, em 11 de setembro</strong>. <strong>O que significa “Diada”?</strong> Em catalão, <em>diada</em> significa simplesmente <strong>“dia”</strong>, no sentido de dia de celebração, a data comemorativa. A <strong>Diada Nacional de Catalunya</strong> é o dia nacional deles — mas não comemora uma vitória: lembra uma <strong>derrota</strong>, a queda de Barcelona em <strong>1714</strong>, no fim da <strong>Guerra da Sucessão Espanhola</strong>.</p>
       <p>Esta página conta essa história de um jeito simples: quem eram os <strong>Habsburgo</strong> e os <strong>Bourbon</strong>, por que os catalães escolheram o lado que perdeu, o que aconteceu depois da derrota — e onde ver tudo isso de perto na viagem.</p>
       <a class="link-btn" href="barcelona.html">Ver a página de Barcelona →</a>
     </div>
   </section>
 
+
+  <section aria-labelledby="esquema-sucessao">
+    <h2 id="esquema-sucessao">🧭 Esquema da guerra</h2>
+    <div class="card">
+      <div class="scheme">
+        <div class="box dark"><h4>1700 — Um trono sem herdeiro</h4><p>Carlos II, último Habsburgo da Espanha, morre sem filhos.</p></div>
+        <div class="arrow">↓ dois candidatos</div>
+        <div class="cols">
+          <div class="box blue"><h4>Felipe V — Bourbon</h4><p>Príncipe francês, neto de Luís XIV. Modelo: rei centralizado, manda em tudo da capital.</p></div>
+          <div class="box green"><h4>Arquiduque Carlos — Habsburgo</h4><p>De Viena, família da Sissi. Promete respeitar leis e instituições catalãs.</p></div>
+        </div>
+        <div class="arrow">↓ os catalães escolhem Carlos</div>
+        <div class="box"><h4>1705 — Barcelona proclama Carlos III</h4><p>A cidade vira capital do candidato Habsburgo.</p></div>
+        <div class="arrow">↓ 1713 — Utrecht: os aliados abandonam</div>
+        <div class="box"><h4>1713–1714 — Cerco de 14 meses</h4><p>Rafael Casanova comanda a defesa civil; fome, bombardeios e doenças.</p></div>
+        <div class="arrow">↓ 11 de setembro de 1714</div>
+        <div class="box dark"><h4>A queda — e a Diada</h4><p>Diada = “dia” de celebração em catalão; a data lembra a derrota e a perda das liberdades.</p></div>
+        <div class="arrow">↓ o castigo</div>
+        <div class="cols">
+          <div class="box blue"><h4>Nova Planta</h4><p>Instituições e leis abolidas; catalão proibido nos documentos oficiais.</p></div>
+          <div class="box green"><h4>Ciutadella</h4><p>Fortaleza para vigiar Barcelona — hoje, um parque.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section aria-labelledby="rei-sem-filhos">
     <h2 id="rei-sem-filhos">Um rei sem filhos e dois candidatos</h2>
     <div class="card green">
-      <p>Em <strong>1700</strong>, morreu <strong>Carlos II</strong>, rei da Espanha, <strong>sem deixar filhos</strong>. Ele era o último rei espanhol da família dos <strong>Habsburgo</strong> — a mesma família poderosíssima que governava a <strong>Áustria</strong> e que vocês vão reencontrar em Viena, na história da <a href="sissi.html">Sissi</a>. No testamento, Carlos II deixou o trono para <strong>Felipe</strong>, neto do rei da França, da família dos <strong>Bourbon</strong>: assim, <strong>Felipe V</strong> se tornou rei da Espanha.</p>
+      <p>Em <strong>1700</strong>, morreu <strong>Carlos II</strong>, rei da Espanha, <strong>sem deixar filhos</strong>. Ele era o último rei espanhol da família dos <strong>Habsburgo</strong> — a mesma família poderosíssima que governava a <strong>Áustria</strong> e que vocês vão reencontrar em Viena, na história da <a href="sissi.html">Sissi</a>. No testamento, Carlos II deixou o trono para <strong>Felipe</strong>, da família dos <strong>Bourbon</strong>, a casa real da França. Quem era Felipe V? Ele nasceu príncipe francês, neto de <strong>Luís XIV, o Rei Sol</strong>, e tinha sangue espanhol pela avó Maria Teresa, filha de Felipe IV — era por esse parentesco que podia herdar a Espanha. Ao aceitar o trono, tornou-se <strong>Felipe V, o primeiro rei Bourbon da Espanha</strong>, trazendo o modelo francês de governo centralizado, em que o rei manda em tudo a partir da capital. A família real espanhola de hoje continua sendo Bourbon, descendente dele.</p>
       <p>A Áustria não aceitou e apresentou o seu próprio candidato, o <strong>arquiduque Carlos</strong>, um Habsburgo. Inglaterra e Holanda entraram na disputa, com medo de que Espanha e França juntas ficassem fortes demais. Começou a <strong>Guerra da Sucessão Espanhola</strong>: uma guerra enorme, travada em vários países da Europa ao mesmo tempo, por mais de dez anos.</p>
     </div>
   </section>
@@ -281,7 +314,7 @@
   <section aria-labelledby="diada-identidade">
     <h2 id="diada-identidade">A Diada, a senyera e a identidade</h2>
     <div class="card blue">
-      <p>Por isso a <strong>Diada, em 11 de setembro</strong>, lembra uma derrota e a perda das liberdades. Nesse dia, levam-se flores ao monumento de <strong>Rafael Casanova</strong> e ao <strong>Fossar de les Moreres</strong>, onde foram enterrados muitos defensores da cidade. E a <strong>senyera nas sacadas</strong> é um jeito de dizer: <em>nós continuamos aqui</em>.</p>
+      <p>Por isso a <strong>Diada, em 11 de setembro</strong>, é uma data de memória, não uma festa de vitória. A “ferida” da Diada é a lembrança da derrota de <strong>1714</strong>: Barcelona caiu depois de um cerco de mais de um ano; os catalães tinham apoiado o arquiduque Carlos, dos Habsburgo, contra Felipe V, dos Bourbon; e, com a vitória de Felipe, vieram os decretos de Nova Planta, a abolição das instituições catalãs, o fechamento da universidade, a proibição do catalão nos documentos oficiais e a fortaleza da Ciutadella para vigiar a cidade — hoje um parque. Todo 11 de setembro, os catalães lembram essa perda das liberdades. Nesse dia, levam-se flores ao monumento de <strong>Rafael Casanova</strong> e ao <strong>Fossar de les Moreres</strong>, onde foram enterrados muitos defensores da cidade. E a <strong>senyera nas sacadas</strong> — e também as <strong>esteladas</strong>, as bandeiras independentistas — é um jeito de dizer: <em>nós continuamos aqui</em>. É essa ferida histórica que explica o Born com as ruínas de 1714 e o orgulho da língua catalã.</p>
       <figure class="photo"><img src="img/guerra-sucessao-fossar-diada.jpg" alt="Fossar de les Moreres durante a Diada, com senyeras e homenagens" loading="lazy"><figcaption>O Fossar de les Moreres durante a Diada de 2017, ao lado de Santa Maria del Mar. Foto: Jordiferrer, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
       <p>Essa memória atravessou os séculos. No século XIX, um movimento chamado <strong>Renaixença</strong> (o «renascimento») recuperou a língua e a cultura catalãs — e foi nesse clima que <a href="gaudi.html">Gaudí</a> construiu obras cheias de símbolos da Catalunha. Por trás da Sagrada Família e da Casa Batlló existe também essa história de identidade.</p>
       <p>E há uma ligação bonita com o resto da viagem: o arquiduque Carlos, o rei proclamado em Barcelona, depois se tornou <strong>imperador da Áustria</strong>, em Viena. A filha dele foi <strong>Maria Teresa</strong>, a imperatriz poderosa de Viena e Bratislava, antepassada do imperador Francisco José, marido da Sissi. Uma guerra começada por um trono vazio em Madrid acabou ligando Barcelona, Viena e Bratislava — três cidades do roteiro de vocês. Vejam também <a href="ligacoes.html">como as histórias se ligam</a>.</p>

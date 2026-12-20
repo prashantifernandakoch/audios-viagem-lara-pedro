@@ -198,6 +198,14 @@
   .connection{background:var(--gold-pale);border-color:#e8d5a8}
   .grid .cell,.cal{background:var(--blue-soft)}
   .card.blue .step .num{background:var(--blue-deep);color:#fff}
+
+  .scheme{display:grid;gap:10px;margin:16px 0}
+  .scheme .box{border:2px solid var(--gold-bright,#c9a227);border-radius:16px;padding:14px 16px;background:#fff}
+  .scheme .box.blue{background:#e3edf7}.scheme .box.green{background:#e6f2ec}.scheme .box.dark{background:#14655e;color:#fff}
+  .scheme .arrow{text-align:center;font-size:1.4rem;line-height:1;color:#14655e;font-weight:700}
+  .scheme .cols{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:640px){.scheme .cols{grid-template-columns:1fr 1fr}}
+  .scheme h4{margin:0 0 6px;font-size:1.05rem}.scheme p{margin:0}
 </style>
 </head>
 
@@ -215,7 +223,7 @@
     <h2 id="ouca-guerra">🎧 Ouça a história da Guerra Civil</h2>
     <div class="card chapter blue">
       <h3>Da República de 1931 ao exílio de 1939, a partir da Catalunha</h3>
-      <p class="meta">A história completa, para ouvir com calma no caminho · 6:26</p>
+      <p class="meta">A história completa, para ouvir com calma no caminho · 8:42</p>
       <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/guerra-civil-espanha-historia.mp3"></audio>
       <p class="meta" style="margin-top:12px">🎵 A música de fundo é <em>Cataluña</em> (Curranda), a segunda peça da <em>Suíte Espanhola</em> Op. 47 (1886), de <strong>Isaac Albéniz</strong> — uma dança catalã sonhada ao piano, da terra que é o coração desta história. Gravação de Chris Breemer (piano), CC0, via IMSLP.</p>
     </div>
@@ -248,11 +256,33 @@
         <li><strong>A República</strong> — o governo legal, defendido por republicanos, socialistas, comunistas e anarquistas, e também por catalães e bascos, que defendiam as suas autonomias.</li>
         <li><strong>Os nacionalistas</strong> — os militares levantados e seus apoiadores (parte da Igreja, grandes proprietários, monárquicos e a Falange fascista), chefiados com o tempo pelo general <strong>Francisco Franco</strong>.</li>
       </ul>
+      <p><strong>Quem era quem, sem confusão:</strong> do lado da República não havia um grupo só, e sim uma aliança de gente muito diferente. Os <strong>republicanos</strong> defendiam a República democrática e as reformas dentro da lei. Os <strong>socialistas</strong> do PSOE e do sindicato UGT queriam mais direitos para os trabalhadores e reformas profundas, em geral pela política e pelo Estado. Os <strong>comunistas</strong> do PCE — e, na Catalunha, do PSUC — seguiam a linha da União Soviética de Stalin: primeiro vencer a guerra com um exército centralizado e um governo forte, deixando a revolução social para depois. Os <strong>anarquistas</strong> da CNT-FAI queriam o contrário: acabar com o Estado e com os patrões e organizar fábricas, terras e bairros por coletivos de trabalhadores, fazendo a revolução ao mesmo tempo que a guerra. O <strong>POUM</strong> era um partido marxista pequeno, anti-Stalin: também queria revolução durante a guerra, mas foi acusado pelos comunistas de ser agente do inimigo e acabou perseguido dentro do próprio campo republicano. E havia ainda catalães e bascos defendendo as suas autonomias. Do outro lado, os <strong>nacionalistas</strong> também eram uma mistura — generais levantados, Falange fascista, monárquicos, grandes proprietários e parte da Igreja —, mas Franco conseguiu uni-los sob um comando só. É essa diferença que explica muita coisa: um lado dividido por dentro, o outro centralizado.</p>
+      <figure class="photo portrait"><img src="img/guerra-civil-cartaz-cnt.jpg" alt="Cartaz anarquista A las barricadas, de 1936, com milicianos em vermelho e preto" loading="lazy"><figcaption>Cartaz do hino anarquista <em>A las barricadas</em> (1936), ilustração de Toni Vidal: o vermelho e o preto eram as cores da CNT. Domínio público (Wikimedia Commons).</figcaption></figure>
       <figure class="photo"><img src="img/guerra-civil-barcelona-1936.jpg" alt="Tropas republicanas nas ruas de Barcelona durante o levante de julho de 1936" loading="lazy"><figcaption>Tropas leais à República em Barcelona, durante o levante de julho de 1936 — na cidade, o golpe foi derrotado nas ruas. Fotografia de época, domínio público (Wikimedia Commons).</figcaption></figure>
       <p>Nos dois lados houve violência e repressão contra civis, sobretudo nos primeiros meses — um dos motivos pelos quais a memória da guerra continua tão dolorosa para tantas famílias.</p>
     </div>
   </section>
 
+
+  <section aria-labelledby="esquema-civil">
+    <h2 id="esquema-civil">🧭 Esquema da guerra: quem era quem</h2>
+    <div class="card">
+      <div class="scheme">
+        <div class="box dark"><h4>Julho de 1936 — Generais se levantam</h4><p>Contra o governo eleito da República. O golpe falha em Madrid e Barcelona e vira guerra.</p></div>
+        <div class="arrow">↓ o país se parte em dois</div>
+        <div class="cols">
+          <div class="box green"><h4>República — aliança diversa</h4><p><strong>Republicanos:</strong> democracia e reformas na lei.<br><strong>Socialistas:</strong> direitos dos trabalhadores, pelo Estado.<br><strong>Comunistas:</strong> primeiro vencer a guerra, Estado forte (linha de Stalin).<br><strong>Anarquistas (CNT):</strong> revolução já, sem Estado nem patrões.<br><strong>POUM:</strong> marxista anti-Stalin, perseguido pelos comunistas.<br><strong>Catalães e bascos:</strong> defender as autonomias.</p></div>
+          <div class="box blue"><h4>Nacionalistas — comando único</h4><p>Generais levantados + Falange fascista + monárquicos + grandes proprietários + parte da Igreja.<br><strong>Franco</strong> une todos sob um comando só.<br>Ajuda externa: Alemanha nazista e Itália fascista, com aviões e soldados.</p></div>
+        </div>
+        <div class="arrow">↓ dentro da República, a briga</div>
+        <div class="box"><h4>Maio de 1937 — Jornadas de Maio, em Barcelona</h4><p>Revolução primeiro (anarquistas e POUM) × vencer a guerra primeiro (comunistas e governo). Barricadas entre aliados.</p></div>
+        <div class="arrow">↓ o terror vindo do céu</div>
+        <div class="box"><h4>16–18 de março de 1938 — Bombardeio de Barcelona</h4><p>Aviões italianos de Maiorca, 17 ataques a cada 3 horas, ~44 toneladas de bombas: bombardeio de saturação sobre civis.</p></div>
+        <div class="arrow">↓ 1939</div>
+        <div class="box dark"><h4>Queda de Barcelona e Retirada</h4><p>Exílio em massa para a França; Franco vence em 1º de abril e governa como ditador por quase 40 anos.</p></div>
+      </div>
+    </div>
+  </section>
   <section aria-labelledby="mundo">
     <h2 id="mundo">Uma guerra espanhola com o mundo dentro</h2>
     <div class="card">
@@ -266,8 +296,10 @@
     <h2 id="barcelona-guerra">Barcelona: revolução e Jornadas de Maio</h2>
     <div class="card green">
       <p>Em Barcelona, o verão de 1936 foi também uma <strong>revolução</strong>. Os <strong>anarquistas</strong> da CNT, muito fortes na cidade, organizaram coletivos de trabalhadores, assumiram fábricas e serviços e mudaram a vida cotidiana de um dia para o outro — até os nomes das ruas.</p>
-      <p>Mas dentro do próprio campo republicano havia brigas profundas: fazer primeiro a revolução ou primeiro vencer a guerra? Elas explodiram nas <strong>Jornadas de Maio de 1937</strong>, com combates nas ruas de Barcelona entre grupos que, em tese, estavam do mesmo lado. Foi um sinal de como a República estava dividida por dentro, enquanto Franco mantinha o seu campo unido sob um comando só.</p>
-      <p>Barcelona também foi bombardeada repetidas vezes pela aviação italiana e alemã. Para se proteger, os moradores escavaram <strong>refúgios antiaéreos</strong> por toda a cidade — mais de mil. Um deles, o <strong>Refugi 307</strong>, pode ser visitado hoje.</p>
+      <p>Mas dentro do próprio campo republicano havia brigas profundas: fazer primeiro a revolução, como queriam anarquistas e POUM, ou primeiro vencer a guerra com governo e exército centralizados, como queriam comunistas, socialistas moderados e republicanos? Elas explodiram nas <strong>Jornadas de Maio de 1937</strong> (3–8 de maio), com combates e barricadas nas ruas de Barcelona entre grupos que, em tese, estavam do mesmo lado. O governo republicano e a Generalitat recuperaram o controle da cidade, o POUM foi perseguido e a revolução anarquista perdeu força. Foi um sinal de como a República estava dividida por dentro, enquanto Franco mantinha o seu campo unido sob um comando só.</p>
+      <p>Barcelona também foi bombardeada repetidas vezes pela aviação italiana e alemã. O pior ataque foi de <strong>16 a 18 de março de 1938</strong>: aviões italianos da <strong>Aviazione Legionaria</strong>, voando de Maiorca com marcas espanholas, fizeram <strong>17 ataques a cada três horas</strong>, dia e noite, lançando cerca de <strong>44 toneladas de bombas</strong> sobre a cidade. Não era mirar um alvo militar: era espalhar bombas por bairros inteiros para aterrorizar e desmoralizar a população — por isso muitos historiadores descrevem esse ataque como um dos primeiros <strong>bombardeios de saturação</strong> (o “carpet bombing”, bombardeio em tapete) da história. Morreram cerca de <strong>mil a 1.300 civis</strong> e pelo menos <strong>2.000 ficaram feridos</strong>; casas, cinemas, teatros e bairros operários foram destruídos. Para se proteger, os moradores escavaram <strong>refúgios antiaéreos</strong> por toda a cidade — mais de mil. Um deles, o <strong>Refugi 307</strong>, pode ser visitado hoje. E na fachada da igreja de <strong>Sant Felip Neri</strong>, no Bairro Gótico, as marcas das bombas e dos estilhaços continuam visíveis até hoje, mantidas como memória.</p>
+      <figure class="photo"><img src="img/guerra-civil-bombardeio-barcelona-1938.jpg" alt="Foto aérea das explosões do bombardeio italiano sobre Barcelona em 17 de março de 1938" loading="lazy"><figcaption>Bombas explodindo sobre Barcelona em 17 de março de 1938, fotografadas de um bombardeiro italiano da Aviazione Legionaria. Força Aérea Italiana, domínio público (Wikimedia Commons).</figcaption></figure>
+      <figure class="photo"><img src="img/guerra-civil-sant-felip-neri.jpg" alt="Fachada da igreja de Sant Felip Neri, em Barcelona, marcada por estilhaços da Guerra Civil" loading="lazy"><figcaption>A fachada de Sant Felip Neri, no Bairro Gótico, ainda marcada pelos estilhaços dos bombardeios — marcas mantidas como memória da guerra. Foto: Punxsutawneyphil, CC BY (Wikimedia Commons).</figcaption></figure>
       <figure class="photo"><img src="img/guerra-civil-refugi-307.jpg" alt="Túnel escavado na rocha do Refugi 307, abrigo antiaéreo no Poble-sec, em Barcelona" loading="lazy"><figcaption>O interior do Refugi 307, no Poble-sec: túneis escavados na rocha onde os moradores se protegiam dos bombardeios. Foto: Patian, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
     </div>
   </section>
