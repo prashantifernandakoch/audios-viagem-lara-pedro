@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wolfgang Amadeus Mozart — Página escondida da viagem</title>
+<meta name="description" content="A história de Wolfgang Amadeus Mozart: do menino prodígio de Salzburgo à década de ouro em Viena, Fígaro, Don Giovanni, A Flauta Mágica, o Réquiem e o mistério da morte aos 35 anos, com áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Wolfgang Amadeus Mozart</h1>
+  <p class="subtitle">O menino prodígio de Salzburgo que conquistou Viena — e compôs para a eternidade em só 35 anos</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca-mozart">
+    <h2 id="ouca-mozart">🎧 Ouça a história de Mozart</h2>
+    <div class="card chapter blue">
+      <h3>De Salzburgo a Viena: a vida breve e luminosa de Mozart</h3>
+      <p class="meta">A história completa, para ouvir com calma no caminho · ~6 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/mozart-historia.mp3"></audio>
+      <p class="meta" style="margin-top:12px">🎵 A música desta história: <em>Uma Pequena Serenata Noturna</em> (<em>Eine kleine Nachtmusik</em>, 1787), serenata do período clássico, escrita em Viena.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p><strong>Wolfgang Amadeus Mozart</strong> é o fio musical que liga duas paradas da viagem: ele <strong>nasceu em Salzburgo</strong> e <strong>brilhou e morreu em Viena</strong>. Em apenas <strong>35 anos de vida</strong>, compôs <strong>mais de 600 obras</strong> — óperas, sinfonias, concertos, missas — e virou o nome mais famoso da música clássica.</p>
+      <p>Nesta página está a história dele inteira: a criança-prodígio que encantava imperadores, o jovem que se libertou do patrão, o gênio das grandes óperas vienenses e o mistério da morte precoce.</p>
+      <a class="link-btn" href="salzburgo.html">Ver a página de Salzburgo →</a>
+      <a class="link-btn" href="viena.html">Ver a página de Viena →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="prodigio">
+    <h2 id="prodigio">O menino prodígio de Salzburgo</h2>
+    <div class="card">
+      <figure class="photo portrait"><img src="img/mozart-retrato.jpg" alt="Retrato de Wolfgang Amadeus Mozart, de casaco vermelho e peruca empoada" loading="lazy"><figcaption>Mozart em retrato póstumo de Barbara Krafft (1819), o mais famoso dele. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Wolfgang nasceu em <strong>27 de janeiro de 1756</strong>, na <strong>Getreidegasse</strong>, a rua das placas de ferro forjado no coração de Salzburgo. O pai, <strong>Leopold</strong>, era músico da corte do príncipe-arcebispo — e percebeu cedo que tinha um prodígio em casa: aos <strong>3 anos</strong>, Wolfgang já procurava acordes no cravo; aos <strong>5</strong>, compunha.</p>
+      <p>Aos 6 anos, Leopold levou Wolfgang e a irmã mais velha, <strong>Nannerl</strong> — também musicista talentosíssima — numa turnê pelas cortes da Europa. As crianças tocaram para reis e imperadores. Em Viena, o pequeno Mozart tocou para a imperatriz <strong>Maria Teresa</strong>, em Schönbrunn, e reza a lenda que <strong>pulou no colo dela e lhe deu um beijo</strong>. 🎹</p>
+      <figure class="photo"><img src="img/salzburgo-casa-mozart.jpg" alt="Fachada amarela da casa natal de Mozart, na Getreidegasse, em Salzburgo" loading="lazy"><figcaption>A casa amarela da Getreidegasse nº 9, onde Mozart nasceu. Foto: Hiroki Ogawa, CC BY 3.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="liberdade">
+    <h2 id="liberdade">A demissão que o libertou</h2>
+    <div class="card green">
+      <p>De volta a Salzburgo, a vida ficou menos encantadora. Mozart virou músico da corte do arcebispo <strong>Colloredo</strong>, um patrão severo que o tratava como um criado qualquer. O jovem que já tinha conhecido as grandes capitais sufocava na cidadezinha.</p>
+      <p>A ruptura veio em <strong>1781</strong>, em Viena: depois de uma discussão, Mozart foi demitido de um jeito humilhante — dizem que até com um chute. Foi a melhor coisa que poderia ter acontecido: livre, ele decidiu ficar em Viena e viver como <strong>artista independente</strong>, algo raríssimo na época, quando músico bom era músico de corte.</p>
+      <figure class="photo"><img src="img/mozart-wohnhaus-salzburgo.jpg" alt="Mozart-Wohnhaus, na Makartplatz, em Salzburgo" loading="lazy"><figcaption>O Mozart-Wohnhaus, na Makartplatz: a casa maior para onde a família se mudou quando Wolfgang era adolescente. Foto: Peter g at szg, CC BY-SA 3.0 at (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="viena-anos">
+    <h2 id="viena-anos">A década de ouro em Viena</h2>
+    <div class="card blue">
+      <p>Viena era então a <strong>capital musical do mundo</strong>, e Mozart floresceu. Casou-se com <strong>Constanze Weber</strong> em <strong>1782</strong>, na catedral de Santo Estêvão. Deu aulas, tocou em concertos e compôs sem parar. Foi nessa década que nasceram as obras que o mundo inteiro conhece:</p>
+      <ul>
+        <li><strong><em>As Bodas de Fígaro</em> (1786)</strong> — a comédia dos criados mais espertos que os patrões, composta no apartamento da Domgasse.</li>
+        <li><strong><em>Don Giovanni</em> (1787)</strong> — o sedutor arrastado para o inferno; estreou em Praga e é considerada por muitos a maior ópera já escrita.</li>
+        <li><strong><em>A Flauta Mágica</em> (1791)</strong> — conto de fadas com a Rainha da Noite cantando notas agudíssimas que arrepiam até hoje.</li>
+        <li><strong><em>Uma Pequena Serenata Noturna</em> (1787)</strong> — a melodia que todo mundo reconhece nos primeiros segundos.</li>
+      </ul>
+      <figure class="photo"><img src="img/viena-catedral-santo-estevao.jpg" alt="Catedral de Santo Estêvão, em Viena, com torre alta e telhado colorido" loading="lazy"><figcaption>A catedral de Santo Estêvão: Mozart se casou aqui em 1782 e teve aqui a missa de corpo presente, em 1791. Foto: C.Stadler/Bwag, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="requiem">
+    <h2 id="requiem">O Réquiem e o mistério da morte</h2>
+    <div class="card dark">
+      <p>Mas a vida em Viena também foi de altos e baixos: Mozart ganhava bem e gastava ainda melhor. Nos últimos anos, as encomendas diminuíram, as dívidas cresceram e a saúde começou a falhar.</p>
+      <p>Em <strong>1791</strong>, um mensageiro misterioso encomendou uma <strong>missa de réquiem</strong> — uma missa pelos mortos — sem revelar quem pagava. Mozart, já doente, passou a acreditar que estava compondo <strong>o próprio réquiem</strong>. Morreu em <strong>5 de dezembro de 1791</strong>, com apenas <strong>35 anos</strong>, deixando a obra inacabada.</p>
+      <p>A causa exata nunca foi esclarecida — febre, infecção, doença renal. O filme <em>Amadeus</em> transformou o rival <strong>Salieri</strong> em suspeito, mas isso é ficção, não história. Mozart foi enterrado numa <strong>vala comum</strong>, como era costume para quem não era nobre, e até hoje ninguém sabe o local exato.</p>
+      <figure class="photo"><img src="img/mozart-memorial-viena.jpg" alt="Memorial de Mozart no Cemitério Central de Viena" loading="lazy"><figcaption>O memorial de Mozart no Cemitério Central de Viena — o túmulo verdadeiro nunca foi encontrado. Foto: Afifa Afrin, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+    <div class="card dark">
+      <h3>Mozart em sete datas</h3>
+      <ul class="timeline">
+        <li><span class="year">1756</span><span class="what">Nasce em 27 de janeiro, na Getreidegasse, em Salzburgo.</span></li>
+        <li><span class="year">1762</span><span class="what">Aos 6 anos, toca para a imperatriz Maria Teresa em Schönbrunn.</span></li>
+        <li><span class="year">1781</span><span class="what">Demitido pelo arcebispo Colloredo, decide ficar em Viena como artista livre.</span></li>
+        <li><span class="year">1782</span><span class="what">Casa-se com Constanze Weber na catedral de Santo Estêvão.</span></li>
+        <li><span class="year">1786</span><span class="what">As Bodas de Fígaro; no ano seguinte, Don Giovanni e a Pequena Serenata Noturna.</span></li>
+        <li><span class="year">1791</span><span class="what">A Flauta Mágica e o Réquiem inacabado; morre em 5 de dezembro, aos 35 anos.</span></li>
+        <li><span class="year">1869</span><span class="what">A Ópera Estatal de Viena é inaugurada com Don Giovanni.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">O que ver de Mozart na viagem</h2>
+    <div class="card green">
+      <span class="place-tag">Salzburgo · 12 a 14 de janeiro</span>
+      <h3>A cidade onde ele nasceu</h3>
+      <ul>
+        <li><strong>Casa natal, Getreidegasse nº 9</strong> — a casa amarela onde a família morou por mais de 20 anos: violino de criança, cartas e retratos.</li>
+        <li><strong>Mozart-Wohnhaus, Makartplatz</strong> — a casa da adolescência, do outro lado do rio Salzach.</li>
+        <li><strong>Catedral de Salzburgo</strong> — a pia onde ele foi batizado, um dia depois de nascer.</li>
+      </ul>
+      <a class="link-btn" href="salzburgo.html">Pontos importantes de Salzburgo →</a>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Viena · 9 a 12 de janeiro</span>
+      <h3>A cidade onde ele brilhou</h3>
+      <ul>
+        <li><strong>Mozarthaus, Domgasse</strong> — pertinho da catedral, o único apartamento vienense dele que sobreviveu; foi lá que compôs <em>As Bodas de Fígaro</em>.</li>
+        <li><strong>Catedral de Santo Estêvão</strong> — casamento em 1782 e missa de corpo presente em 1791.</li>
+        <li><strong>Ópera Estatal (Staatsoper)</strong> — inaugurada em 1869 com <em>Don Giovanni</em>; é onde acontece a noite de ópera da viagem, em 11 de janeiro.</li>
+        <li><strong>Cemitério Central</strong> — o memorial de Mozart, cercado pelos túmulos de Beethoven, Schubert e Strauss.</li>
+      </ul>
+      <figure class="photo"><img src="img/mozart-opera-viena.jpg" alt="Ópera Estatal de Viena iluminada à noite" loading="lazy"><figcaption>A Ópera Estatal de Viena à noite: inaugurada com <em>Don Giovanni</em>, de Mozart. Foto: Granada, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="viena.html">Pontos importantes de Viena →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="destaque">
+    <h2 id="destaque">Para continuar a história</h2>
+    <div class="card green">
+      <span class="place-tag">Destaque · Página escondida</span>
+      <h3>A Sissi, a imperatriz da mesma Viena</h3>
+      <p>Setenta anos depois da morte de Mozart, Viena ganharia outra figura lendária: a imperatriz <strong>Sissi</strong>, que viveu no Hofburg e em Schönbrunn — o mesmo palácio onde o pequeno Mozart tocou para Maria Teresa. A história dela também tem página escondida, com audiobook.</p>
+      <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz do Mozart</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre o menino prodígio de Salzburgo — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="salzburgo.html">← Voltar para Salzburgo</a> · <a href="viena.html">Viena →</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+
+var questions = [
+    { q:"Em que cidade nasceu Wolfgang Amadeus Mozart, em 1756?", options:["Viena","Salzburgo","Praga","Munique"], answer:1, note:"Salzburgo, na Getreidegasse — a casa amarela continua lá, e é parada da viagem." },
+    { q:"Qual era o ofício do pai de Mozart, Leopold?", options:["Comerciante de sal","Músico da corte do príncipe-arcebispo","Pintor da corte","Dourador de altares"], answer:1, note:"Leopold era músico da corte de Salzburgo — e o primeiro professor do filho prodígio." },
+    { q:"Como se chamava a irmã mais velha de Mozart, também musicista talentosíssima?", options:["Constanze","Nannerl","Maria Teresa","Sissi"], answer:1, note:"Nannerl tocava em turnê com o irmão quando os dois eram crianças-prodígio." },
+    { q:"Com quantos anos Mozart já compunha?", options:["5 anos","9 anos","12 anos","15 anos"], answer:0, note:"Aos 3 procurava acordes no cravo; aos 5 já compunha. Um prodígio de verdade." },
+    { q:"Para qual imperatriz o pequeno Mozart tocou em Schönbrunn, aos 6 anos?", options:["Sissi","Maria Teresa","Catarina, a Grande","Maria Antonieta"], answer:1, note:"Maria Teresa — e reza a lenda que ele pulou no colo dela e lhe deu um beijo." },
+    { q:"Quem era o patrão severo de Mozart em Salzburgo?", options:["O imperador José II","O arcebispo Colloredo","O rei Carlos IV","O príncipe Esterházy"], answer:1, note:"O arcebispo Colloredo tratava Mozart como um criado qualquer — até a ruptura de 1781." },
+    { q:"O que Mozart decidiu fazer depois de ser demitido, em 1781?", options:["Voltar para Salzburgo","Ficar em Viena como artista independente","Mudar-se para Paris","Abandonar a música"], answer:1, note:"Viver como artista livre era raríssimo na época — e foi em Viena que ele compôs suas maiores obras." },
+    { q:"Com quem Mozart se casou em Viena, em 1782?", options:["Nannerl","Constanze Weber","Aloysia Lange","Maria Anna"], answer:1, note:"Constanze Weber, na catedral de Santo Estêvão — a mesma onde, nove anos depois, seria sua missa de corpo presente." },
+    { q:"Qual ópera de Mozart conta a comédia dos criados mais espertos que os patrões?", options:["Don Giovanni","A Flauta Mágica","As Bodas de Fígaro","Così fan tutte"], answer:2, note:"As Bodas de Fígaro (1786), composta no apartamento da Domgasse, hoje o Mozarthaus de Viena." },
+    { q:"Em Don Giovanni, qual é o destino final do sedutor?", options:["Ele se casa e sossega","Ele é arrastado para o inferno","Ele foge para a América","Ele vira monge"], answer:1, note:"A estátua do Comendador o arrasta para o inferno — uma das cenas mais arrepiantes da ópera." },
+    { q:"Em que cidade Don Giovanni estreou, em 1787?", options:["Viena","Salzburgo","Praga","Milão"], answer:2, note:"Praga, que adorava Mozart. A Ópera Estatal de Viena seria inaugurada com essa ópera, em 1869." },
+    { q:"Qual personagem de A Flauta Mágica canta notas agudíssimas famosas?", options:["Pamina","A Rainha da Noite","Papagena","A Primeira Dama"], answer:1, note:"A ária da Rainha da Noite é um dos testes mais temidos para sopranos até hoje." },
+    { q:"Como se chama a serenata de 1787 cuja melodia todo mundo reconhece nos primeiros segundos?", options:["Uma Pequena Serenata Noturna","Sinfonia Júpiter","Concerto para Clarinete","Ave Verum Corpus"], answer:0, note:"Eine kleine Nachtmusik, escrita em Viena — é a música que acompanha esta página." },
+    { q:"Que obra misteriosa foi encomendada a Mozart em 1791, por um mensageiro que não revelou quem pagava?", options:["Uma sinfonia","Uma missa de réquiem","Uma ópera cômica","Um concerto para piano"], answer:1, note:"O Réquiem — e Mozart, já doente, acreditou estar compondo o próprio réquiem." },
+    { q:"Com quantos anos Mozart morreu?", options:["35 anos","45 anos","56 anos","67 anos"], answer:0, note:"35 anos, em 5 de dezembro de 1791, deixando o Réquiem inacabado e mais de 600 obras." },
+    { q:"O filme Amadeus transformou qual compositor em suspeito da morte de Mozart — sem base histórica?", options:["Haydn","Beethoven","Salieri","Gluck"], answer:2, note:"Salieri era um colega respeitado; a rivalidade mortal é ficção do filme, não história." },
+    { q:"Por que ninguém sabe onde fica o túmulo exato de Mozart?", options:["Ele foi cremado","Ele foi enterrado numa vala comum","O cemitério foi destruído por um incêndio","Ele pediu segredo no testamento"], answer:1, note:"Vala comum era o costume para quem não era nobre. No Cemitério Central de Viena há um memorial em homenagem a ele." },
+    { q:"Como se chama a casa da adolescência de Mozart em Salzburgo, do outro lado do rio?", options:["Mozarthaus Domgasse","Mozart-Wohnhaus, na Makartplatz","Palácio Mirabell","Casa de Leopoldskron"], answer:1, note:"O Mozart-Wohnhaus, na Makartplatz. A casa natal fica na Getreidegasse nº 9." },
+    { q:"Onde fica o único apartamento vienense de Mozart que sobreviveu?", options:["Na Domgasse, pertinho da catedral","No Hofburg","Em Schönbrunn","Na Ringstrasse"], answer:0, note:"O Mozarthaus da Domgasse — foi lá que ele compôs As Bodas de Fígaro." },
+    { q:"Com qual ópera a Ópera Estatal de Viena foi inaugurada, em 1869?", options:["A Flauta Mágica","As Bodas de Fígaro","Don Giovanni","A Noiva Vendida"], answer:2, note:"Don Giovanni, de Mozart. É nessa ópera que acontece a noite de ópera da viagem, em 11 de janeiro." },
+    { q:"Quantas obras Mozart compôs em seus 35 anos de vida?", options:["Cerca de 100","Cerca de 300","Mais de 600","Mais de 2.000"], answer:2, note:"Mais de 600 obras catalogadas — óperas, sinfonias, concertos, missas e música de câmara." }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita a Salzburgo e Viena. 🎹';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Mozart aprovaria — Salzburgo e Viena vão soar ainda melhor agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam a história do Mozart e tentem outra vez.';
+    } else {
+      msg = 'A vida do Mozart foi curta, mas intensa — 35 anos! Releiam com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
