@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Os três Carlos — Página escondida da viagem</title>
+<meta name="description" content="Carlos V, Carlos II e Carlos VI: três pessoas, três séculos, duas guerras de sucessão — árvores genealógicas, esquema visual, áudio e quiz para não confundir os Habsburgo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:var(--teal);
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+
+  /* Modelo aprovado 20 dez 2026: verde + azul + dourado, cores lisas, sem degradê */
+  :root{
+    --navy:#123a5f; --blue-deep:#1b4f7a; --blue:#2f6f9f; --blue-soft:#dcebf6;
+    --gold:#b98a2e; --gold-bright:#d9b45c; --gold-soft:#f7ecd2; --gold-pale:#fff8e8;
+    --teal-dark:#0e4f4a; --teal:#14655e; --green:#2e7d6b; --green-soft:#dcefe6;
+    --beige:#edf3f1; --beige-card:#ffffff; --card:#ffffff; --ink:#20302e; --muted:#52665f;
+  }
+  body{background:#e9f1ee}
+  header{background:#14655e;border-bottom:6px solid var(--gold-bright);box-shadow:0 10px 28px rgba(14,79,74,.25)}
+  header .eyebrow,.eyebrow{color:#f3d98b}
+  header .subtitle,.subtitle{color:#e3eef7}
+  h2{color:var(--teal-dark)}
+  h2::after{content:"";display:block;width:64px;height:4px;border-radius:999px;background:var(--gold-bright);margin-top:8px}
+  .card{border:1px solid #d5e4dc;box-shadow:0 3px 14px rgba(14,79,74,.09)}
+  .card.dark{background:#14655e;color:#f4f8fc;border-color:#0e4f4a}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft);border-color:#bcdccf}
+  .card.dark h3{color:#f3d98b}
+  .dark .place-tag{background:rgba(217,180,92,.22);color:#ffe9b8}
+  .blue .place-tag{background:var(--blue-deep);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .tag,.plan .tag{background:var(--green);color:#fff}
+  .btn,.link-btn,.cross-btn,.hear-btn,.links a,.duo a{background:var(--blue-deep);color:#fff!important;border:2px solid var(--gold-bright)}
+  .btn:active,.link-btn:active,.cross-btn:active,.hear-btn:active{background:var(--navy)}
+  .duo a span{color:#dcebf6}.duo a.current{background:#14655e}
+  section.audio-top .card{border:3px solid var(--gold-bright);box-shadow:0 8px 24px rgba(185,138,46,.22)}
+  .quiz-bar{background:var(--blue-soft)} .quiz-bar>div{background:var(--gold-bright)}
+  .quiz-option,.number-btn{background:var(--blue-soft);border-color:var(--blue);color:var(--ink)}
+  input,select,textarea{background:var(--blue-soft);border:2px solid var(--blue);color:var(--ink)}
+  .quiz-option.correct{background:#e2f0e4;border-color:#2e7d5b}
+  .quiz-feedback{background:var(--gold-pale);border:1px solid #e8d5a8}
+  .quiz-result .score{color:var(--teal-dark)}
+  .path{border-left-color:var(--gold-bright)} .dot{background:var(--gold-bright);border-color:#fff} .arrow{color:var(--gold)}
+  ul.audios li{border-bottom-color:#d7e4ef}
+  details summary,h3 a{color:var(--teal-dark)}
+  .back,.back a,footer a{color:var(--teal)}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffe9b8}
+  figure.photo img{border:3px solid #fff;outline:1px solid #d7e4ef}
+  .ev:before{background:var(--gold-bright)} .ev.blue:before{background:var(--blue)} .ev .yr{color:var(--gold)}
+  .connection{background:var(--gold-pale);border-color:#e8d5a8}
+  .grid .cell,.cal{background:var(--blue-soft)}
+  .card.blue .step .num{background:var(--blue-deep);color:#fff}
+
+  /* Esquemas dos três Carlos — cores lisas, sem degradê */
+  .tres{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0}
+  @media (min-width:640px){.tres{grid-template-columns:1fr 1fr 1fr}}
+  .carlos{border-radius:16px;padding:18px;border:2px solid}
+  .carlos .seculo{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .carlos .nome{font-size:1.7rem;font-weight:700;line-height:1.2;margin:4px 0 2px}
+  .carlos .datas{font-weight:600;margin-bottom:10px}
+  .carlos p{font-size:.98rem}
+  .carlos.c1{background:#dcefe6;border-color:#2e7d6b;color:#173f35}
+  .carlos.c2{background:#fbe9e5;border-color:#c65b4e;color:#5a241c}
+  .carlos.c3{background:#dcebf6;border-color:#1b4f7a;color:#123a5f}
+  .ligacao{background:#f7ecd2;border:2px solid #d9b45c;border-radius:16px;padding:16px 18px;margin:6px 0 4px}
+  .linha-tempo{margin:14px 0 18px}
+  .lt-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .lt-label{flex:0 0 76px;font-weight:700;font-size:.95rem}
+  .lt-track{position:relative;flex:1;height:18px;background:#eef3f1;border-radius:999px}
+  .lt-bar{position:absolute;top:0;height:18px;border-radius:999px}
+  .lt-bar.b1{background:#2e7d6b}.lt-bar.b2{background:#c65b4e}.lt-bar.b3{background:#1b4f7a}
+  .lt-datas{flex:0 0 86px;font-size:.88rem;color:var(--muted);font-weight:600}
+  .lt-axis{display:flex;justify-content:space-between;margin-left:86px;margin-right:96px;font-size:.8rem;color:var(--muted)}
+  .tree{margin:14px 0 18px;text-align:center}
+  .tree .node{background:#fff;border:2px solid #bcdccf;border-radius:14px;padding:12px 16px;max-width:480px;margin:0 auto}
+  .tree .node span{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
+  .tree .node.casal{background:#f7ecd2;border-color:#d9b45c}
+  .tree .node.destaque{color:#fff}
+  .tree .node.destaque span{color:#f2f8f5}
+  .tree .node.destaque.verde{background:#14655e;border-color:#0e4f4a}
+  .tree .node.destaque.vermelho{background:#b04a3e;border-color:#8c372d}
+  .tree .node.destaque.azul{background:#1b4f7a;border-color:#123a5f}
+  .tree .arrow{color:#b98a2e;font-weight:700;font-size:.92rem;padding:6px 0}
+  .ramos{display:grid;grid-template-columns:1fr;gap:12px;max-width:640px;margin:0 auto}
+  @media (min-width:640px){.ramos{grid-template-columns:1fr 1fr}}
+  .ramo{border-radius:14px;padding:14px 16px;text-align:left;border:2px solid}
+  .ramo span{display:block;font-size:.88rem;font-weight:600;margin:2px 0 8px}
+  .ramo p{font-size:.95rem;margin:0}
+  .ramo.espanhol{background:#fbe9e5;border-color:#c65b4e;color:#5a241c}
+  .ramo.austriaco{background:#dcebf6;border-color:#1b4f7a;color:#123a5f}
+  .card.dark .timeline .year{flex:0 0 92px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Os três Carlos</h1>
+  <p class="subtitle">Carlos V, Carlos II e Carlos VI: três pessoas, três séculos, duas guerras de sucessão — e uma família só, os Habsburgo</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história dos três Carlos</h2>
+    <div class="card chapter blue">
+      <h3>Três Carlos, três séculos, uma família só</h3>
+      <p class="meta">A explicação completa, para ouvir com calma no caminho · ~5 min 31</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/carlos-historia.mp3"></audio>
+      <p class="meta" style="margin-top:12px">🎵 A música desta história: <em>Sarabande</em> da <em>Suíte para teclado em ré menor</em> HWV 437, de <strong>Georg Friedrich Handel</strong> — barroco, contemporâneo das guerras de sucessão. Gravação de Edward Cree (órgão sintetizado), CC BY-SA 3.0, via Wikimedia Commons.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="esquema">
+    <h2 id="esquema">🗺️ O esquema: quem é quem, de relance</h2>
+    <div class="card">
+      <p>São <strong>três pessoas diferentes</strong>. Reparem nos séculos — e reparem que o número não segue a ordem do nascimento na mesma coroa: cada reino contava os seus reis separadamente.</p>
+      <div class="tres">
+        <div class="carlos c1">
+          <div class="seculo">Século XVI</div>
+          <div class="nome">Carlos V</div>
+          <div class="datas">1500–1558</div>
+          <p><strong>Neto de Fernando e Isabel.</strong> Rei da Espanha (como Carlos I) e imperador. Juntou Espanha e Áustria — e depois dividiu a família em dois ramos.</p>
+        </div>
+        <div class="carlos c2">
+          <div class="seculo">Século XVII</div>
+          <div class="nome">Carlos II</div>
+          <div class="datas">1661–1700</div>
+          <p><strong>Último Habsburgo da Espanha.</strong> Morreu sem filhos em 1700 → <strong>Guerra de Sucessão Espanhola</strong> (1701–1714).</p>
+        </div>
+        <div class="carlos c3">
+          <div class="seculo">Século XVIII</div>
+          <div class="nome">Carlos VI</div>
+          <div class="datas">1685–1740</div>
+          <p><strong>Pai da Maria Teresa.</strong> Imperador em Viena. Morreu sem filho homem em 1740 → <strong>Guerra de Sucessão Austríaca</strong> (1740–1748).</p>
+        </div>
+      </div>
+      <div class="ligacao">
+        <strong>⚡ A ligação surpreendente:</strong> o arquiduque Carlos que disputou a Espanha contra Felipe de Bourbon em 1700 <strong>é o próprio Carlos VI</strong> — perdeu a Espanha, virou imperador em Viena e foi o pai da Maria Teresa.
+      </div>
+      <h3 style="margin-top:20px">A linha do tempo dos três</h3>
+      <div class="linha-tempo" aria-label="Linha do tempo: Carlos V 1500 a 1558, Carlos II 1661 a 1700, Carlos VI 1685 a 1740">
+        <div class="lt-row"><span class="lt-label">Carlos V</span><span class="lt-track"><span class="lt-bar b1" style="left:0%;width:24%"></span></span><span class="lt-datas">1500–1558</span></div>
+        <div class="lt-row"><span class="lt-label">Carlos II</span><span class="lt-track"><span class="lt-bar b2" style="left:67%;width:16%"></span></span><span class="lt-datas">1661–1700</span></div>
+        <div class="lt-row"><span class="lt-label">Carlos VI</span><span class="lt-track"><span class="lt-bar b3" style="left:77%;width:23%"></span></span><span class="lt-datas">1685–1740</span></div>
+        <div class="lt-axis"><span>1500</span><span>1600</span><span>1700</span><span>1740</span></div>
+      </div>
+      <p>Reparem: <strong>Carlos II e Carlos VI foram contemporâneos</strong> — quando Carlos II morreu, em 1700, o arquiduque Carlos tinha 15 anos e foi justamente um dos candidatos a sucedê-lo.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="carlos-v">
+    <h2 id="carlos-v">1 · Carlos V — o que juntou tudo (1500–1558)</h2>
+    <div class="card">
+      <span class="place-tag" style="background:var(--green);color:#fff">Século XVI · Espanha + Império</span>
+      <p><strong>Carlos V</strong> é o neto de <strong>Fernando e Isabel</strong>. Da mãe, <strong>Joana</strong>, herdou Castela e Aragão (com Nápoles, Sicília e a América); do pai, <strong>Filipe, o Belo</strong>, herdou a Áustria e os Países Baixos. Na Espanha ele era <strong>Carlos I</strong>; como imperador do Sacro Império, <strong>Carlos V</strong> — a mesma pessoa, dois números.</p>
+      <h3>🌳 Árvore 1 — de onde veio Carlos V, e os dois ramos que ele criou</h3>
+      <div class="tree">
+        <div class="node casal"><strong>Fernando de Aragão + Isabel de Castela</strong><span>os Reis Católicos</span></div>
+        <div class="arrow">↓ filha</div>
+        <div class="node casal"><strong>Joana + Filipe, o Belo</strong><span>ela, herdeira da Espanha · ele, arquiduque Habsburgo</span></div>
+        <div class="arrow">↓ filho</div>
+        <div class="node destaque verde"><strong>👑 Carlos V</strong><span>1500–1558 · rei da Espanha (Carlos I) e imperador</span></div>
+        <div class="arrow">↓ ao abdicar (1555–1556), dividiu o império em dois</div>
+        <div class="ramos">
+          <div class="ramo espanhol">
+            <strong>🇪🇸 Ramo espanhol</strong>
+            <span>Madrid</span>
+            <p><strong>Felipe II</strong>, filho de Carlos V, ficou com a Espanha, os Países Baixos, a Itália e a América.</p>
+          </div>
+          <div class="ramo austriaco">
+            <strong>🇦🇹 Ramo austríaco</strong>
+            <span>Viena</span>
+            <p><strong>Fernando I</strong>, irmão de Carlos V, ficou com a Áustria e a coroa de imperador.</p>
+          </div>
+        </div>
+      </div>
+      <p>Guardem essa divisão: <strong>Carlos II vem do ramo espanhol; Carlos VI vem do ramo austríaco.</strong> São primos distantes, da mesma família.</p>
+      <figure class="photo"><img src="img/carlos-v-herancas.png" alt="Mapa das heranças de Carlos V por volta de 1550: Castela em azul, Aragão em laranja, Borgonha em roxo e terras austríacas em verde" loading="lazy"><figcaption>As quatro heranças de <strong>Carlos V</strong>: Castela (da avó Isabel), Aragão (do avô Fernando), Borgonha/Países Baixos (da avó Maria) e as terras austríacas (do avô Maximiliano). Mapa: Mikel González, CC BY-SA 3.0 (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="fernando-e-isabel.html">Ver a página de Fernando e Isabel →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="carlos-ii">
+    <h2 id="carlos-ii">2 · Carlos II — o último Habsburgo da Espanha (1661–1700)</h2>
+    <div class="card">
+      <span class="place-tag" style="background:#b04a3e;color:#fff">Século XVII · Ramo espanhol</span>
+      <p><strong>Carlos II</strong> é descendente direto de Carlos V, pelo ramo de Madrid. Foi um rei muito doente, casou duas vezes e <strong>não teve filhos</strong>. Quando morreu, em <strong>1700</strong>, o ramo espanhol dos Habsburgo acabou — e começou a disputa pela Espanha.</p>
+      <h3>🌳 Árvore 2 — do Carlos V ao Carlos II, pelo ramo espanhol</h3>
+      <div class="tree">
+        <div class="node"><strong>Carlos V</strong><span>1500–1558</span></div>
+        <div class="arrow">↓ filho</div>
+        <div class="node"><strong>Felipe II</strong><span>o que escolheu Madrid como capital (1561)</span></div>
+        <div class="arrow">↓ filho</div>
+        <div class="node"><strong>Felipe III</strong></div>
+        <div class="arrow">↓ filho</div>
+        <div class="node"><strong>Felipe IV</strong><span>o rei dos retratos de Velázquez, no Prado</span></div>
+        <div class="arrow">↓ filho</div>
+        <div class="node destaque vermelho"><strong>👑 Carlos II</strong><span>1661–1700 · morreu sem filhos: fim dos Habsburgo na Espanha</span></div>
+      </div>
+      <h3>Os dois candidatos ao trono em 1700</h3>
+      <div class="ramos">
+        <div class="ramo espanhol">
+          <strong>Felipe de Bourbon</strong>
+          <span>neto de Luís XIV da França</span>
+          <p>Também parente de Carlos II: a avó dele era irmã do rei morto. <strong>Venceu</strong> e virou <strong>Felipe V</strong>, primeiro Bourbon da Espanha — antepassado do rei atual, Felipe VI.</p>
+        </div>
+        <div class="ramo austriaco">
+          <strong>Arquiduque Carlos</strong>
+          <span>ramo austríaco dos Habsburgo</span>
+          <p>Filho do imperador Leopoldo I. Apoiado pela Catalunha e por Aragão, chegou a ser proclamado rei em Barcelona. <strong>Perdeu</strong> — e virou o Carlos VI da árvore seguinte.</p>
+        </div>
+      </div>
+      <p>A disputa virou a <strong>Guerra de Sucessão Espanhola (1701–1714)</strong>. Barcelona, que apoiou o arquiduque, resistiu até <strong>11 de setembro de 1714</strong> — a data da <strong>Diada</strong>, o dia nacional da Catalunha.</p>
+      <a class="link-btn" href="guerra-sucessao.html">Ver a página da Guerra de Sucessão →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="carlos-vi">
+    <h2 id="carlos-vi">3 · Carlos VI — o pai da Maria Teresa (1685–1740)</h2>
+    <div class="card">
+      <span class="place-tag" style="background:var(--blue-deep);color:#fff">Século XVIII · Ramo austríaco</span>
+      <p><strong>Carlos VI</strong> é o mesmo arquiduque Carlos da árvore anterior. Perdida a Espanha, tornou-se <strong>imperador em Viena em 1711</strong>, quando o irmão mais velho, José I, morreu sem filho homem. Também ele <strong>não teve filho homem que sobrevivesse</strong> — só filhas, entre elas <strong>Maria Teresa</strong>. Para ela poder herdar, fez a <strong>Pragmática Sanção (1713)</strong>, que mudava a regra e permitia a uma mulher herdar as terras da família.</p>
+      <h3>🌳 Árvore 3 — do arquiduque ao pai da Maria Teresa</h3>
+      <div class="tree">
+        <div class="node"><strong>Fernando I</strong><span>irmão de Carlos V · ramo austríaco, Viena</span></div>
+        <div class="arrow">↓ gerações de imperadores em Viena</div>
+        <div class="node"><strong>Leopoldo I</strong><span>imperador · pai de dois filhos</span></div>
+        <div class="arrow">↓ filhos</div>
+        <div class="ramos">
+          <div class="ramo austriaco">
+            <strong>José I</strong>
+            <span>o mais velho</span>
+            <p>Imperador primeiro; morreu em 1711, sem filho homem.</p>
+          </div>
+          <div class="ramo austriaco">
+            <strong>Arquiduque Carlos</strong>
+            <span>o mais novo</span>
+            <p>Disputou a Espanha em 1700, perdeu — e herdou o Império do irmão.</p>
+          </div>
+        </div>
+        <div class="arrow">↓ o mesmo homem, já imperador</div>
+        <div class="node destaque azul"><strong>👑 Carlos VI</strong><span>1685–1740 · imperador 1711–1740 · Pragmática Sanção (1713)</span></div>
+        <div class="arrow">↓ filha</div>
+        <div class="node casal"><strong>Maria Teresa</strong><span>herdou Áustria, Hungria e Boêmia em 1740 · coroada em Bratislava (1741)</span></div>
+      </div>
+      <p>Quando Carlos VI morreu, em <strong>1740</strong>, vários vizinhos não aceitaram Maria Teresa e começou a <strong>Guerra de Sucessão Austríaca (1740–1748)</strong>. Ela perdeu a <strong>Silésia</strong> para a Prússia, mas manteve o resto do império — e foi coroada rainha da Hungria em <strong>Bratislava</strong>, parada da viagem de vocês.</p>
+      <figure class="photo"><img src="img/habsburgos-1714.jpg" alt="Mapa dos domínios Habsburgo por volta de 1714, no tempo de Carlos VI" loading="lazy"><figcaption>Os domínios Habsburgo por volta de <strong>1714</strong>, já no reinado de Carlos VI: Áustria, Boêmia, Hungria e, ganhos na guerra contra a Espanha, Nápoles, Milão e os Países Baixos do sul. Mapa: Alphathon, CC BY-SA 4.0 (Wikimedia Commons), recortado.</figcaption></figure>
+      <a class="link-btn" href="maria-teresa.html">Ver a página da Maria Teresa →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparacao">
+    <h2 id="comparacao">Para não confundir mais</h2>
+    <div class="card dark">
+      <h3>Os três Carlos em três frases</h3>
+      <ul class="timeline">
+        <li><span class="year">Carlos V</span><span class="what"><strong>Século XVI.</strong> Neto de Fernando e Isabel. Juntou Espanha e Áustria e dividiu a família em dois ramos: espanhol e austríaco.</span></li>
+        <li><span class="year">Carlos II</span><span class="what"><strong>Século XVII.</strong> Ramo espanhol. Último Habsburgo da Espanha; morreu sem filhos em 1700 → Guerra de Sucessão <strong>Espanhola</strong>.</span></li>
+        <li><span class="year">Carlos VI</span><span class="what"><strong>Século XVIII.</strong> Ramo austríaco. O arquiduque que perdeu a Espanha; pai da Maria Teresa; morreu sem filho homem em 1740 → Guerra de Sucessão <strong>Austríaca</strong>.</span></li>
+      </ul>
+      <p style="margin-top:14px">E o truque dos números: <strong>Carlos V</strong> era o quinto imperador chamado Carlos, mas o primeiro rei Carlos da Espanha. <strong>Carlos II</strong> foi rei da Espanha, nunca imperador. <strong>Carlos VI</strong> foi imperador, nunca rei da Espanha — embora tenha tentado.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">Onde os três Carlos aparecem na viagem</h2>
+    <div class="card blue">
+      <span class="place-tag">Madrid · Prado</span>
+      <h3>Carlos V e Carlos II nos retratos</h3>
+      <p>No Museu do Prado estão os retratos da família inteira: <strong>Carlos V</strong> a cavalo, pintado por Ticiano, e a corte de <strong>Felipe IV</strong>, pai de Carlos II, pintada por Velázquez — <em>As Meninas</em> é dessa corte.</p>
+      <a class="link-btn" href="madrid.html">Pontos importantes de Madrid →</a>
+    </div>
+    <div class="card green">
+      <span class="place-tag">Barcelona · Born e Ciutadella</span>
+      <h3>A guerra do Carlos II</h3>
+      <p>O bairro do <strong>Born</strong> e a <strong>Ciutadella</strong> guardam a memória de <strong>1714</strong>, quando Barcelona caiu defendendo o arquiduque Carlos — o futuro Carlos VI.</p>
+      <a class="link-btn" href="barcelona.html">Pontos importantes de Barcelona →</a>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Bratislava e Viena</span>
+      <h3>A filha do Carlos VI</h3>
+      <p>Em <strong>Bratislava</strong>, Maria Teresa foi coroada em 1741; em <strong>Viena</strong>, o Hofburg e Schönbrunn são os palácios que ela herdou do pai, Carlos VI.</p>
+      <a class="link-btn" href="bratislava.html">Pontos importantes de Bratislava →</a>
+      <a class="link-btn" href="viena.html">Pontos importantes de Viena →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz dos três Carlos</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Respondam às 21 perguntas sobre os três Carlos — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="guerra-sucessao.html">← Guerra de Sucessão</a> · <a href="maria-teresa.html">Maria Teresa →</a> · <a href="ligacoes.html">Como essas histórias se ligam</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+var questions = [
+    { q:"Quantos Carlos diferentes aparecem nesta página?", options:["Um só, com três números","Dois","Três","Quatro"], answer:2, note:"Três pessoas: Carlos V (século XVI), Carlos II (XVII) e Carlos VI (XVIII)." },
+    { q:"Quem é o neto de Fernando e Isabel?", options:["Carlos II","Carlos V","Carlos VI","Felipe V"], answer:1, note:"Carlos V, filho de Joana, filha dos Reis Católicos, com Filipe, o Belo." },
+    { q:"Na Espanha, Carlos V era conhecido como…", options:["Carlos I","Carlos II","Carlos III","Carlos, o Belo"], answer:0, note:"Carlos I da Espanha e Carlos V como imperador — a mesma pessoa, dois números." },
+    { q:"Quem eram os pais de Carlos V?", options:["Fernando e Isabel","Joana e Filipe, o Belo","Felipe II e Maria Tudor","Leopoldo I e Leonor"], answer:1, note:"Joana, herdeira da Espanha, e Filipe, o Belo, arquiduque Habsburgo." },
+    { q:"O que Carlos V fez ao abdicar, em 1555–1556?", options:["Entregou tudo à França","Dividiu o império entre o filho Felipe II e o irmão Fernando I","Coroou a filha Maria Teresa","Aboliu a monarquia"], answer:1, note:"Nasceram os dois ramos Habsburgo: o espanhol (Madrid) e o austríaco (Viena)." },
+    { q:"Quem ficou com a Espanha depois de Carlos V?", options:["Fernando I","Felipe II, filho dele","Carlos II","Luís XIV"], answer:1, note:"Felipe II, o que escolheu Madrid como capital em 1561." },
+    { q:"E quem ficou com a Áustria e a coroa de imperador?", options:["Felipe II","Fernando I, irmão de Carlos V","José I","Felipe V"], answer:1, note:"Fernando I fundou o ramo austríaco, em Viena." },
+    { q:"Carlos II, o que morreu em 1700, era de qual ramo?", options:["Do ramo austríaco","Do ramo espanhol","Dos Bourbon","Dos Tudor"], answer:1, note:"Descendente de Carlos V por Felipe II, Felipe III e Felipe IV, o pai dele." },
+    { q:"Por que a morte de Carlos II causou uma guerra?", options:["Ele declarou guerra à França ao morrer","Ele não tinha filhos e ninguém sabia quem herdaria a Espanha","Ele deixou a Espanha para Portugal","Ele aboliu o trono"], answer:1, note:"Sem herdeiro, dois candidatos disputaram a Espanha: Felipe de Bourbon e o arquiduque Carlos." },
+    { q:"Quem venceu a Guerra de Sucessão Espanhola?", options:["O arquiduque Carlos","Felipe de Bourbon, que virou Felipe V","Luís XIV pessoalmente","Maria Teresa"], answer:1, note:"Felipe V, primeiro Bourbon da Espanha e antepassado do rei atual, Felipe VI." },
+    { q:"Que cidade resistiu até 11 de setembro de 1714 defendendo o arquiduque?", options:["Madrid","Zaragoza","Barcelona","Toledo"], answer:2, note:"Barcelona — é essa a data lembrada na Diada, o dia nacional da Catalunha." },
+    { q:"Quem é, afinal, o arquiduque Carlos que perdeu a Espanha?", options:["Um primo sem importância","O próprio Carlos VI, pai da Maria Teresa","Carlos II disfarçado","O filho de Felipe V"], answer:1, note:"O mesmo homem: perdeu a Espanha, virou imperador em Viena e foi pai da Maria Teresa." },
+    { q:"Em que ano Carlos VI se tornou imperador?", options:["1700","1711","1714","1740"], answer:1, note:"1711, quando o irmão mais velho, José I, morreu sem filho homem." },
+    { q:"Qual era o problema de sucessão de Carlos VI?", options:["Ele não tinha filhos","Ele só tinha filhas, nenhum filho homem que sobrevivesse","Ele tinha filhos demais","Ele queria abdicar para a França"], answer:1, note:"Entre as filhas estava Maria Teresa, a herdeira." },
+    { q:"O que foi a Pragmática Sanção, de 1713?", options:["Uma declaração de guerra","O documento que permitia a Maria Teresa herdar as terras da família","A divisão da Espanha","Um tratado com Portugal"], answer:1, note:"Carlos VI mudou a regra de sucessão para a filha poder herdar." },
+    { q:"O que aconteceu quando Carlos VI morreu, em 1740?", options:["A Espanha voltou aos Habsburgo","Começou a Guerra de Sucessão Austríaca","Maria Teresa abdicou","Viena virou capital da Espanha"], answer:1, note:"Vários vizinhos não aceitaram Maria Teresa como herdeira." },
+    { q:"O que Maria Teresa perdeu nessa guerra?", options:["A Hungria","A Boêmia","A Silésia, para a Prússia","Viena"], answer:2, note:"Perdeu a Silésia, mas manteve o resto do império." },
+    { q:"Onde Maria Teresa foi coroada rainha da Hungria, em 1741?", options:["Budapeste","Bratislava","Viena","Praga"], answer:1, note:"Bratislava, parada da viagem — na época, capital da Hungria." },
+    { q:"Qual dos três Carlos nunca foi imperador?", options:["Carlos V","Carlos II","Carlos VI","Todos foram"], answer:1, note:"Carlos II foi só rei da Espanha. Carlos V e Carlos VI foram imperadores." },
+    { q:"E qual deles nunca foi rei da Espanha, embora tenha tentado?", options:["Carlos V","Carlos II","Carlos VI","Nenhum tentou"], answer:2, note:"Carlos VI disputou a Espanha como arquiduque, perdeu e governou a partir de Viena." },
+    { q:"Qual é a música de fundo do áudio desta página?", options:["Danúbio Azul, de Strauss","Sarabande, de Handel","Aragón, de Albéniz","Eine kleine Nachtmusik, de Mozart"], answer:1, note:"A Sarabande da Suíte em ré menor HWV 437, de Handel, contemporâneo das guerras de sucessão." }
+  ];
+
+
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já distinguem os três Carlos de olhos fechados. 👑';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Os Habsburgo aprovariam — Madrid, Barcelona e Viena vão ganhar outra camada agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam o esquema dos três Carlos e tentem outra vez.';
+    } else {
+      msg = 'Três Carlos em três séculos confundem mesmo! Releiam o esquema com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
