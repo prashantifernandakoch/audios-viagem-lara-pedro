@@ -151,6 +151,10 @@
   section.audio-top h2{font-size:1.6rem;margin-top:0}
   section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
   section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -167,9 +171,33 @@
     <h2 id="ouca">🎧 Ouça a história de Madrid</h2>
     <div class="card chapter blue">
       <h3>Madrid, a capital dos reis</h3>
-      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <p class="meta">A história da cidade para ouvir no caminho · ~5:02 min</p>
       <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/01-madrid.mp3"></audio>
     </div>
+  </section>
+
+  <section aria-labelledby="paginas-escondidas">
+    <h2 id="paginas-escondidas">✨ Páginas escondidas</h2>
+    <p style="margin:0 4px 16px">Para ir direto, sem procurar na página: as histórias e páginas especiais ligadas a esta cidade.</p>
+    <div class="card blue">
+      <span class="place-tag">Destaque · Página escondida</span>
+      <h3>Francisco Goya, o gigante do Prado</h3>
+      <p>E no mesmo museu mora o outro gigante espanhol: <strong>Francisco Goya</strong>, o rapaz de Fuendetodos que pintou no Pilar de Zaragoza e cujas obras mais arrepiantes — <em>O Três de Maio</em>, as Majas e o <em>Saturno</em> — estão aqui no Prado.</p>
+      <a class="link-btn" href="goya.html">Conhecer a história de Francisco Goya →</a>
+    </div>
+    <div class="card green">
+          <span class="place-tag">Conexão com a Sissi</span>
+          <h3>Os primos Habsburgo e o cerimonial espanhol</h3>
+          <p>Os <strong>Habsburgo</strong> — a poderosa dinastia que governou a Espanha entre 1516 e 1700 e, ao mesmo tempo, o império de Viena — eram primos entre si: os de Madrid e os de Viena. E aquela etiqueta rígida que sufocava a Sissi na corte austríaca chamava-se justamente <strong>“cerimonial espanhol”</strong>, herdada da corte de Madrid. No Prado, a ligação ganha rosto: a infanta <strong>Margarita Teresa</strong>, a menina de <em>Las Meninas</em>, cresceu e se casou com o imperador Leopoldo I, de Viena.</p>
+          <p>E a própria Sissi pisou na Espanha duas vezes: em 1861, passou por <strong>Cádiz e Sevilha</strong> fugindo da corte; em 1894, em Elche, encantou-se com uma palmeira de sete troncos batizada de <strong>Palmeira Imperial</strong> em sua homenagem. A história completa dela está na página escondida da imperatriz:</p>
+          <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
+        </div>
+    <div class="card blue">
+          <span class="place-tag">Destaque · Página escondida</span>
+          <h3>Como essas histórias se ligam</h3>
+          <p>Madrid foi a capital da Espanha <strong>Habsburgo</strong> (1516–1700), família que chegou ao trono por um casamento arranjado por <strong>Fernando de Aragão</strong> e que, em Viena, acolheria a <strong>Sissi</strong>. No Prado, esse fio encontra <strong>Goya</strong> — e, em Barcelona, a derrota de 1714 que um dia renasceria com <strong>Gaudí</strong>.</p>
+          <a class="link-btn" href="ligacoes.html">Descobrir como essas histórias se ligam →</a>
+        </div>
   </section>
 
   <section aria-labelledby="pontos">
@@ -181,7 +209,6 @@
       <figure class="photo portrait"><img src="img/madrid-meninas.jpg" alt="Las Meninas, de Velázquez, com a infanta Margarita no centro" loading="lazy"><figcaption><em>Las Meninas</em> (1656), de Diego Velázquez — a infanta Margarita no centro, o pintor à esquerda e os reis refletidos no espelho ao fundo. Domínio público (Wikimedia Commons).</figcaption></figure>
       <h3>Las Meninas e o espelho dos reis</h3>
       <p>O Prado guarda a coleção de pintura dos reis da Espanha — e a estrela é <strong><em>Las Meninas</em></strong>, pintada por <strong>Diego Velázquez</strong> em 1656. Reparem no truque: a infanta <strong>Margarita Teresa</strong> posa no centro, cercada pelas damas de companhia (as <em>meninas</em>), enquanto Velázquez se pinta a si mesmo, de paleta na mão. E no espelho ao fundo aparecem, borrados, o rei Felipe IV e a rainha — ou seja, quem está no lugar deles, olhando a cena, são vocês. É um quadro sobre olhar e ser olhado, e ninguém resolveu todos os seus mistérios até hoje.</p>
-      <p>E no mesmo museu mora o outro gigante espanhol: <strong>Francisco Goya</strong>, o rapaz de Fuendetodos que pintou no Pilar de Zaragoza e cujas obras mais arrepiantes — <em>O Três de Maio</em>, as Majas e o <em>Saturno</em> — estão aqui no Prado. <a href="goya.html">Conhecer a história de Francisco Goya →</a></p>
     </div>
 
     <div class="card green">
@@ -226,18 +253,6 @@
       <p>Franco morreu em 1975, a Espanha virou democracia — e em <strong>1981</strong>, a <em>Guernica</em> finalmente desembarcou em Madrid, recebida como um herói que volta para casa. Desde 1992, ela mora no Reina Sofía, numa sala só para ela, atrás de um vidro. Quando vocês estiverem diante dela, lembrem: não é só um quadro. É um exilado que esperou 44 anos para voltar.</p>
     </div>
   </section>
-
-  <section aria-labelledby="sissi">
-    <h2 id="sissi">E a Sissi, o que tem a ver com Madrid?</h2>
-    <div class="card green">
-      <span class="place-tag">Conexão com a Sissi</span>
-      <h3>Os primos Habsburgo e o cerimonial espanhol</h3>
-      <p>Os Habsburgo de Madrid e os de Viena eram primos — e aquela etiqueta rígida que sufocava a Sissi na corte austríaca chamava-se justamente <strong>“cerimonial espanhol”</strong>, herdada da corte de Madrid. No Prado, a ligação ganha rosto: a infanta <strong>Margarita Teresa</strong>, a menina de <em>Las Meninas</em>, cresceu e se casou com o imperador Leopoldo I, de Viena.</p>
-      <p>E a própria Sissi pisou na Espanha duas vezes: em 1861, passou por <strong>Cádiz e Sevilha</strong> fugindo da corte; em 1894, em Elche, encantou-se com uma palmeira de sete troncos batizada de <strong>Palmeira Imperial</strong> em sua homenagem. A história completa dela está na página escondida da imperatriz:</p>
-      <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
-    </div>
-  </section>
-
   <section aria-labelledby="quadro-informativo">
     <h2 id="quadro-informativo">Quadro informativo</h2>
     <div class="card dark">

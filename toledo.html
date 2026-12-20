@@ -150,6 +150,10 @@
   section.audio-top h2{font-size:1.6rem;margin-top:0}
   section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
   section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -166,9 +170,21 @@
     <h2 id="ouca">🎧 Ouça a história da cidade</h2>
     <div class="card chapter blue">
       <h3>Toledo, a Cidade das Três Culturas</h3>
-      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <p class="meta">A história da cidade para ouvir no caminho · ~6 min</p>
       <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/10-toledo.mp3"></audio>
     </div>
+  </section>
+
+  <section aria-labelledby="paginas-escondidas">
+    <h2 id="paginas-escondidas">✨ Páginas escondidas</h2>
+    <p style="margin:0 4px 16px">Para ir direto, sem procurar na página: as histórias e páginas especiais ligadas a esta cidade.</p>
+    <div class="card green">
+          <span class="place-tag">Destaque · O Reino de Aragão</span>
+          <h3>De Toledo a Granada: Fernando, Isabel e o fim da Reconquista</h3>
+          <p>Toledo foi um marco da longa Reconquista cristã da península: tomada em 1085, ela abriu caminho para o avanço dos reinos cristãos. Quatro séculos depois, <strong>Fernando II de Aragão</strong> e <strong>Isabel de Castela</strong> — os Reis Católicos — completaram esse processo com a conquista de <strong>Granada em 1492</strong>, o último reino muçulmano da península.</p>
+          <p>Em Toledo, os Reis Católicos mandaram construir o mosteiro de <strong>San Juan de los Reyes</strong>, joia do gótico isabelino. E Fernando é justamente o rei ancestral do Pedro Henrique, cuja história vocês conheceram em Zaragoza. Relembrem a saga de Aragão na página escondida do reino.</p>
+          <a class="link-btn" href="aragao.html">Conhecer a história do Reino de Aragão →</a>
+        </div>
   </section>
 
   <section aria-labelledby="intro">
@@ -244,18 +260,6 @@
       <p>É uma história bonita para lembrar enquanto vocês passeiam: a cidade das três culturas não foi só um lugar de convivência — foi uma ponte pela qual o conhecimento atravessou línguas e religiões e mudou o pensamento europeu. Poucos bate-voltas de um dia carregam tanta história.</p>
     </div>
   </section>
-
-  <section aria-labelledby="destaque">
-    <h2 id="destaque">Para continuar a história</h2>
-    <div class="card green">
-      <span class="place-tag">Destaque · O Reino de Aragão</span>
-      <h3>De Toledo a Granada: Fernando, Isabel e o fim da Reconquista</h3>
-      <p>Toledo foi um marco da longa Reconquista cristã da península: tomada em 1085, ela abriu caminho para o avanço dos reinos cristãos. Quatro séculos depois, <strong>Fernando II de Aragão</strong> e <strong>Isabel de Castela</strong> — os Reis Católicos — completaram esse processo com a conquista de <strong>Granada em 1492</strong>, o último reino muçulmano da península.</p>
-      <p>Em Toledo, os Reis Católicos mandaram construir o mosteiro de <strong>San Juan de los Reyes</strong>, joia do gótico isabelino. E Fernando é justamente o rei ancestral do Pedro Henrique, cuja história vocês conheceram em Zaragoza. Relembrem a saga de Aragão na página escondida do reino.</p>
-      <a class="link-btn" href="aragao.html">Conhecer a história do Reino de Aragão →</a>
-    </div>
-  </section>
-
   <section aria-labelledby="quadro-informativo">
     <h2 id="quadro-informativo">Quadro informativo</h2>
     <div class="card dark">
@@ -316,7 +320,7 @@
 
   <footer>
     <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
-    <p style="margin-top:10px"><a href="#">← Voltar para o site da viagem</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
   </footer>
 
 </div>

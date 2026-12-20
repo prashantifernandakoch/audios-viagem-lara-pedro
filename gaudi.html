@@ -151,6 +151,10 @@
   section.audio-top h2{font-size:1.6rem;margin-top:0}
   section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
   section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
 </style>
 </head>
 
@@ -168,7 +172,7 @@
     <h2 id="ouca-gaudi">🎧 Ouça a história de Gaudí</h2>
     <div class="card chapter blue">
       <h3>Antoni Gaudí, o arquiteto da natureza</h3>
-      <p class="meta">A história completa, com detalhes, para ouvir com calma · ~4:30 min</p>
+      <p class="meta">A história completa, com detalhes, para ouvir com calma · ~6 min</p>
       <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/gaudi-historia.mp3"></audio>
     </div>
   </section>
@@ -189,11 +193,11 @@
       <p>Gaudí nasceu em <strong>1852</strong>, em <strong>Reus</strong>, na Catalunha, filho de um <strong>caldeireiro</strong> — artesão que trabalhava o cobre. Na oficina do pai, vendo chapas de metal virarem formas curvas, ele aprendeu a pensar em três dimensões. Criança de saúde frágil, passava longas temporadas no campo, observando plantas, insetos e pedras: essa natureza da infância nunca mais saiu da obra dele.</p>
       <p>Jovem, mudou-se para <strong>Barcelona</strong> e formou-se arquiteto em <strong>1878</strong>. Conta a lenda que o diretor da escola, ao entregar o diploma, teria dito: <em>não sei se demos o título a um louco ou a um gênio</em>. O tempo mostrou que era um gênio — teimoso, que não aceitava uma linha reta se a natureza pudesse resolver melhor.</p>
       <p>O grande encontro da vida dele foi com <strong>Eusebi Güell</strong>, industrial riquíssimo que virou seu <strong>mecenas</strong> e bancou quase tudo: o Palau Güell, a cripta da Colònia Güell e o Park Güell. Com essa liberdade, Gaudí virou o nome maior do <strong>modernismo catalão</strong>, movimento que buscava uma arquitetura própria da Catalunha, cheia de cor, artesanato e identidade.</p>
-      <p>Na <strong>Casa Vicens</strong> (1883–1885), sua primeira obra importante, ele já misturava azulejos coloridos, tijolos e formas orientais como ninguém. Depois vieram o <strong>Park Güell</strong> (1900–1914), a <strong>Casa Batlló</strong> (1904–1906) e a <strong>Casa Milà, a La Pedrera</strong> (1906–1912) — e, acima de tudo, a <strong>Sagrada Família</strong>, que ele assumiu em <strong>1883</strong>, aos 31 anos, e à qual dedicou os últimos 43 anos de vida. Ela segue <strong>inacabada</strong> até hoje, mais de 140 anos depois do início, seguindo os modelos e desenhos que ele deixou.</p>
+      <p>Na <strong>Casa Vicens</strong> (1883–1885), sua primeira obra importante, ele já misturava azulejos coloridos, tijolos e formas orientais como ninguém. Depois vieram o <strong>Park Güell</strong> (1900–1914), a <strong>Casa Batlló</strong> (1904–1906) e a <strong>Casa Milà, a La Pedrera</strong> (1906–1912) — e, acima de tudo, a <strong>Sagrada Família</strong>, que ele assumiu em <strong>1883</strong>, aos 31 anos, e à qual dedicou os últimos 43 anos de vida. Seguindo os modelos e desenhos que ele deixou, a obra avançou por mais de 140 anos: em <strong>20 de fevereiro de 2026</strong> a torre de Jesus Cristo foi concluída por fora, com <strong>172,5 metros</strong>, tornando-a a <strong>igreja mais alta do mundo</strong>; a torre foi abençoada em <strong>10 de junho de 2026</strong>, no centenário da morte de Gaudí. Ainda falta, porém, a fachada da Glória e sua escadaria, previstas para meados dos anos 2030.</p>
       <p>Nos últimos anos, Gaudí vivia quase como um monge: dormia numa caminha dentro da oficina da Sagrada Família, com roupas gastas, só pensando na obra. Em <strong>7 de junho de 1926</strong>, foi <strong>atropelado por um bonde</strong> em Barcelona e, como parecia um mendigo, ninguém o reconheceu: os taxistas se recusavam a levá-lo, com medo de não receber, e ele foi parar num hospital de pobres. Morreu três dias depois, aos 73 anos. Barcelona parou para o enterro, e ele foi sepultado na <strong>cripta da própria Sagrada Família</strong>, debaixo da obra que sonhou.</p>
     </div>
     <div class="card dark">
-      <h3>Gaudí em sete datas</h3>
+      <h3>Gaudí em oito datas</h3>
       <ul class="timeline">
         <li><span class="year">1852</span><span class="what">Nasce em Reus, filho de um caldeireiro catalão.</span></li>
         <li><span class="year">1878</span><span class="what">Forma-se arquiteto em Barcelona: “um louco ou um gênio”.</span></li>
@@ -202,6 +206,7 @@
         <li><span class="year">1906</span><span class="what">Conclui a Casa Batlló, a casa do dragão de Sant Jordi.</span></li>
         <li><span class="year">1912</span><span class="what">Conclui a Casa Milà, a La Pedrera, a “pedreira” ondulada.</span></li>
         <li><span class="year">1926</span><span class="what">Atropelado por um bonde e confundido com um mendigo, morre e é enterrado na cripta da Sagrada Família.</span></li>
+        <li><span class="year">2026</span><span class="what">Torre de Jesus Cristo concluída por fora (172,5 m): a Sagrada Família vira a igreja mais alta do mundo; falta a fachada da Glória.</span></li>
       </ul>
     </div>
   </section>
@@ -257,6 +262,16 @@
       <h3>Casa Vicens e Colònia Güell</h3>
       <p>Se o roteiro permitir, dois extras preciosos: a <strong>Casa Vicens</strong>, em Gràcia, a primeira obra importante de Gaudí, cheia de azulejos coloridos; e a <strong>cripta da Colònia Güell</strong>, em Santa Coloma de Cervelló, a uma curta viagem de trem — o laboratório onde ele ensaiou os arcos inclinados da Sagrada Família.</p>
       <a class="link-btn" href="barcelona.html">← Voltar para a página de Barcelona</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="ligacao">
+    <h2 id="ligacao">E como tudo se liga?</h2>
+    <div class="card green">
+      <span class="place-tag">Destaque · Página escondida</span>
+      <h3>Como essas histórias se ligam</h3>
+      <p>A obra de Gaudí nasce do <strong>renascimento cultural catalão</strong> depois de séculos de repressão que começaram em <strong>1714</strong>, quando Barcelona caiu defendendo os <strong>Habsburgo</strong> contra os Bourbon. E os Habsburgo só chegaram à Espanha por um casamento arranjado por <strong>Fernando de Aragão</strong> — o mesmo fio que passa por <strong>Goya</strong> e chega à <strong>Sissi</strong> em Viena. Há uma página que costura tudo isso.</p>
+      <a class="link-btn" href="ligacoes.html">Descobrir como essas histórias se ligam →</a>
     </div>
   </section>
 

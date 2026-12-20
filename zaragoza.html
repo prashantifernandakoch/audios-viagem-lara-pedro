@@ -150,6 +150,10 @@
   section.audio-top h2{font-size:1.6rem;margin-top:0}
   section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
   section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -166,16 +170,39 @@
     <h2 id="ouca">🎧 Ouça a história da cidade</h2>
     <div class="card chapter blue">
       <h3>Zaragoza, a capital de Aragão</h3>
-      <p class="meta">A história da cidade para ouvir no caminho · ~2 min</p>
+      <p class="meta">A história da cidade para ouvir no caminho · ~5:12 min</p>
       <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/02-zaragoza.mp3"></audio>
     </div>
+  </section>
+
+  <section aria-labelledby="paginas-escondidas">
+    <h2 id="paginas-escondidas">✨ Páginas escondidas</h2>
+    <p style="margin:0 4px 16px">Para ir direto, sem procurar na página: as histórias e páginas especiais ligadas a esta cidade.</p>
+    <div class="card green">
+          <span class="place-tag">Destaque · Página escondida</span>
+          <h3>O Reino de Aragão e Fernando, o Católico</h3>
+          <p>Zaragoza foi a capital de um reino que cresceu dos Pireneus até dominar o Mediterrâneo — e o rei mais famoso dele, <strong>Fernando II de Aragão</strong>, é, segundo a história da família, ancestral do Pedro Henrique. É a história que a Lara tanto queria conhecer: o reino, o casamento com Isabel, o filho que Fernando teve antes do casamento e muito mais.</p>
+          <a class="link-btn" href="aragao.html">Conhecer a história do Reino de Aragão →</a>
+        </div>
+        <div class="card blue">
+          <span class="place-tag">Destaque · Página escondida</span>
+          <h3>Francisco Goya, o rapaz de Fuendetodos</h3>
+          <p>O pintor mais famoso da Espanha nasceu pertinho de Zaragoza, brigou com o cunhado pintando no teto do Pilar, virou pintor dos reis em Madrid e, já velho e surdo, pintou os pesadelos mais famosos da arte. A história completa dele — com áudio e quiz — está na página escondida.</p>
+          <a class="link-btn" href="goya.html">Conhecer a história de Francisco Goya →</a>
+        </div>
+    <div class="card green">
+          <span class="place-tag">Destaque · Página escondida</span>
+          <h3>Como essas histórias se ligam</h3>
+          <p>Zaragoza é onde o fio começa: capital de <strong>Aragão</strong>, terra de <strong>Fernando</strong> — que casou a filha Joana com um <strong>Habsburgo</strong> e, sem planejar, pôs essa família no trono da Espanha — e do jovem <strong>Goya</strong>, que pintou no Pilar. Daí a história segue para a Barcelona de <strong>Gaudí</strong> e a Viena da <strong>Sissi</strong>.</p>
+          <a class="link-btn" href="ligacoes.html">Descobrir como essas histórias se ligam →</a>
+        </div>
   </section>
 
   <section aria-labelledby="intro">
     <h2 id="intro">Para começar</h2>
     <div class="card">
       <p>Vocês chegam a <strong>Zaragoza</strong> em <strong>30 de dezembro</strong> e seguem para Barcelona no dia seguinte — uma parada curtinha, mas cheia de história. Zaragoza é a <strong>capital de Aragão</strong>, uma cidade de dois mil anos às margens do <strong>rio Ebro</strong>: foi romana, muçulmana, capital de um reino que virou império do Mediterrâneo e, hoje, é famosa pela Basílica del Pilar e pelas torres mudéjares de tijolo e cerâmica.</p>
-      <p>Em poucas horas dá para ver o essencial: o Pilar e La Seo, a Aljafería, a Puente de Piedra e as muralhas romanas — tudo perto, num passeio a pé pelo centro histórico. E, para a história do reino e de Fernando, o Católico, há uma página escondida só dela, logo abaixo.</p>
+      <p>Em poucas horas dá para ver o essencial: o Pilar e La Seo, a Aljafería, a Puente de Piedra e as muralhas romanas — tudo perto, num passeio a pé pelo centro histórico. E, para a história do reino e de Fernando, o Católico, há uma página escondida só dela, logo no início desta página.</p>
     </div>
   </section>
 
@@ -225,23 +252,6 @@
       <p>Anos depois, Goya se tornaria o pintor mais famoso da Espanha. Mas foi em Zaragoza, na basílica da sua terra, que o rapaz de Fuendetodos mostrou pela primeira vez do que era capaz. Quando vocês entrarem no Pilar, lembrem-se de olhar para o teto. 🎨</p>
     </div>
   </section>
-
-  <section aria-labelledby="destaque">
-    <h2 id="destaque">Para continuar a história</h2>
-    <div class="card green">
-      <span class="place-tag">Destaque · Página escondida</span>
-      <h3>O Reino de Aragão e Fernando, o Católico</h3>
-      <p>Zaragoza foi a capital de um reino que cresceu dos Pireneus até dominar o Mediterrâneo — e o rei mais famoso dele, <strong>Fernando II de Aragão</strong>, é, segundo a história da família, ancestral do Pedro Henrique. É a história que a Lara tanto queria conhecer: o reino, o casamento com Isabel, o filho que Fernando teve antes do casamento e muito mais.</p>
-      <a class="link-btn" href="aragao.html">Conhecer a história do Reino de Aragão →</a>
-    </div>
-    <div class="card blue">
-      <span class="place-tag">Destaque · Página escondida</span>
-      <h3>Francisco Goya, o rapaz de Fuendetodos</h3>
-      <p>O pintor mais famoso da Espanha nasceu pertinho de Zaragoza, brigou com o cunhado pintando no teto do Pilar, virou pintor dos reis em Madrid e, já velho e surdo, pintou os pesadelos mais famosos da arte. A história completa dele — com áudio e quiz — está na página escondida.</p>
-      <a class="link-btn" href="goya.html">Conhecer a história de Francisco Goya →</a>
-    </div>
-  </section>
-
   <section aria-labelledby="quadro-informativo">
     <h2 id="quadro-informativo">Quadro informativo</h2>
     <div class="card dark">

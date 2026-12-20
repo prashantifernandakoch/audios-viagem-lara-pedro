@@ -153,6 +153,10 @@
   section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
   section.audio-top audio{height:56px}
   .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -167,14 +171,36 @@
     <h2 id="ouca">🎧 Ouça a história da cidade</h2>
     <div class="card chapter green">
       <h3>Viena, a capital do império e da valsa</h3>
-      <p class="meta">Para ouvir no trem, chegando de Bratislava · ~2 min</p>
+      <p class="meta">Para ouvir no trem, chegando de Bratislava · ~5:50 min</p>
       <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/06-viena.mp3"></audio>
     </div>
   </section>
 
+  <section aria-labelledby="paginas-escondidas">
+    <h2 id="paginas-escondidas">✨ Páginas escondidas</h2>
+    <p style="margin:0 4px 16px">Para ir direto, sem procurar na página: as histórias e páginas especiais ligadas a esta cidade.</p>
+    <div class="card dark">
+          <span class="place-tag">Página escondida</span>
+          <h3>A Sissi em Viena</h3>
+          <p>Viena é a cidade onde a Sissi viveu, sofreu com a corte e virou lenda: o Museu Sisi no Hofburg, os aposentos em Schönbrunn e o túmulo sempre florido na Cripta dos Capuchinhos. Antes de visitar, ouçam os capítulos 3 e 4 do audiobook dela — a cidade vai ganhar outra camada.</p>
+          <a class="cross-btn" href="sissi.html">Abrir a página da Imperatriz Sissi 👑</a>
+        </div>
+    <div class="card green">
+          <h3>Frases em alemão, com áudio para ouvir e repetir</h3>
+          <p>Por favor, obrigado, quanto custa, quero um café, a conta, os números de 1 a 10 e frases para o hotel — tudo em alemão, com a pronúncia escrita e um botão para ouvir cada frase antes de usar em Viena e Salzburgo.</p>
+          <a class="link-btn" href="frases-alemao.html">🗣️ Palavras para usar aqui →</a>
+        </div>
+    <div class="card dark">
+          <span class="place-tag">Destaque · Página escondida</span>
+          <h3>Como essas histórias se ligam</h3>
+          <p>Viena é a casa dos <strong>Habsburgo</strong> — a família que também reinou na Espanha entre <strong>1516 e 1700</strong>, depois que <strong>Fernando de Aragão</strong> casou a filha Joana com Filipe, o Belo. É o fio que liga a <strong>Sissi</strong> a Aragão, a <strong>Goya</strong> e à Barcelona de <strong>Gaudí</strong>, que caiu em 1714 defendendo essa mesma família.</p>
+          <a class="link-btn" href="ligacoes.html">Descobrir como essas histórias se ligam →</a>
+        </div>
+  </section>
+
   <section aria-labelledby="pontos">
     <h2 id="pontos">Pontos importantes para conhecer</h2>
-    <p style="margin:0 4px 16px">Lara e Pedro Henrique, vocês ficam em Viena de <strong>9 a 12 de janeiro</strong> — tempo de sobra para a cidade dos Habsburgo, da valsa e dos cafés. Viena foi capital de um império imenso e, ao mesmo tempo, a casa de Mozart, Beethoven e Strauss. Preparem os casacos: janeiro aqui é frio de verdade, e nada combina mais com ele que um chocolate quente num café vienense.</p>
+    <p style="margin:0 4px 16px">Lara e Pedro Henrique, vocês ficam em Viena de <strong>9 a 12 de janeiro</strong> — tempo de sobra para a cidade dos Habsburgo (a poderosa família que governou um império enorme a partir daqui, durante séculos), da valsa e dos cafés. Viena foi capital de um império imenso e, ao mesmo tempo, a casa de Mozart, Beethoven e Strauss. Preparem os casacos: janeiro aqui é frio de verdade, e nada combina mais com ele que um chocolate quente num café vienense.</p>
     <div class="card dark">
       <span class="place-tag">Hofburg e Museu Sisi</span>
       <figure class="photo"><img src="img/viena-hofburg.jpg" alt="Fachada curva do Hofburg, em Viena, com suas cúpulas verdes" loading="lazy"><figcaption>O Hofburg, a residência de inverno dos Habsburgo no coração de Viena. Foto: Diego Delso, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
@@ -228,12 +254,6 @@
       <p>Décadas depois, o filho de Franz fundou o <strong>Hotel Sacher</strong>, que vendia o bolo como “o original”. Mas a confeitaria <strong>Demel</strong>, onde Franz tinha trabalhado e aperfeiçoado a receita, também reivindicava o título. A disputa foi parar nos tribunais e durou anos: só em 1963 houve acordo — o hotel ficou com o selo de “Sachertorte original” e a Demel passou a vender a sua como “Sachertorte Demel”, com a geleia em outra camada.</p>
       <p>Ou seja, Lara e Pedro Henrique: em Viena, vocês podem fazer o teste mais gostoso da viagem — provar as duas versões e decidir de que lado estão. A ciência agradece.</p>
     </div>
-    <div class="card dark">
-      <span class="place-tag">Página escondida</span>
-      <h3>A Sissi em Viena</h3>
-      <p>Viena é a cidade onde a Sissi viveu, sofreu com a corte e virou lenda: o Museu Sisi no Hofburg, os aposentos em Schönbrunn e o túmulo sempre florido na Cripta dos Capuchinhos. Antes de visitar, ouçam os capítulos 3 e 4 do audiobook dela — a cidade vai ganhar outra camada.</p>
-      <a class="cross-btn" href="sissi.html">Abrir a página da Imperatriz Sissi 👑</a>
-    </div>
   </section>
 
   <section aria-labelledby="quadro-informativo">
@@ -248,16 +268,6 @@
       </ul>
     </div>
   </section>
-
-  <section aria-labelledby="palavras-para-usar">
-    <h2 id="palavras-para-usar">🗣️ Palavras para usar aqui</h2>
-    <div class="card green">
-      <h3>Frases em alemão, com áudio para ouvir e repetir</h3>
-      <p>Por favor, obrigado, quanto custa, quero um café, a conta, os números de 1 a 10 e frases para o hotel — tudo em alemão, com a pronúncia escrita e um botão para ouvir cada frase antes de usar em Viena e Salzburgo.</p>
-      <a class="link-btn" href="frases-alemao.html">🗣️ Palavras para usar aqui →</a>
-    </div>
-  </section>
-
   <section aria-labelledby="comidas-tipicas">
     <h2 id="comidas-tipicas">Comidas típicas</h2>
 

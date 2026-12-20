@@ -151,6 +151,10 @@
   section.audio-top h2{font-size:1.6rem;margin-top:0}
   section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
   section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
 </style>
 </head>
 
@@ -168,7 +172,7 @@
     <h2 id="ouca-goya">🎧 Ouça a história de Francisco Goya</h2>
     <div class="card chapter blue">
       <h3>De Fuendetodos aos pesadelos: a vida de Goya</h3>
-      <p class="meta">A história completa, para ouvir com calma no caminho · ~5 min</p>
+      <p class="meta">A história completa, para ouvir com calma no caminho · ~6 min e meio</p>
       <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/goya-historia.mp3"></audio>
     </div>
   </section>
@@ -272,6 +276,16 @@
       <h3>O Reino de Aragão e Fernando, o Católico</h3>
       <p>Goya nasceu na terra de Aragão — o reino que cresceu dos Pireneus até dominar o Mediterrâneo e cujo rei mais famoso, <strong>Fernando II</strong>, é, segundo a história da família, ancestral do Pedro Henrique. É a história que a Lara tanto queria conhecer.</p>
       <a class="link-btn" href="aragao.html">Conhecer a história do Reino de Aragão →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="ligacao">
+    <h2 id="ligacao">E como tudo se liga?</h2>
+    <div class="card blue">
+      <span class="place-tag">Destaque · Página escondida</span>
+      <h3>Como essas histórias se ligam</h3>
+      <p>Goya nasceu em <strong>Aragão</strong>, a terra de Fernando, pintou no teto do <strong>Pilar</strong> e virou pintor da corte <strong>Bourbon</strong> de Madrid — a família que tinha vencido os <strong>Habsburgo</strong> em <strong>1714</strong>, quando Barcelona caiu defendendo-os. É o mesmo fio que liga Aragão, a Catalunha de <strong>Gaudí</strong> e a <strong>Sissi</strong> de Viena. Há uma página que conta essa ligação inteira.</p>
+      <a class="link-btn" href="ligacoes.html">Descobrir como essas histórias se ligam →</a>
     </div>
   </section>
 

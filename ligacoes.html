@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como essas histórias se ligam — Lara e Pedro Henrique</title>
+<meta name="description" content="Como as histórias escondidas da viagem se ligam: o Reino de Aragão, Goya, Gaudí e a Sissi costurados pelo fio dos Habsburgo, de 1137 a 1894, com áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Como essas histórias se ligam</h1>
+  <p class="subtitle">Aragão, Goya, Gaudí e Sissi — quatro histórias, um fio só: os Habsburgo</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca-ligacoes">
+    <h2 id="ouca-ligacoes">🎧 Ouça como essas histórias se ligam</h2>
+    <div class="card chapter blue">
+      <h3>Um fio só: de Aragão a Viena, passando por Goya e Gaudí</h3>
+      <p class="meta">A história das ligações, para ouvir com calma no caminho · ~4 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/ligacoes-historia.mp3"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p>Lara, Pedro Henrique: na viagem de vocês há quatro histórias escondidas que, à primeira vista, parecem não ter nada a ver uma com a outra. Um <strong>reino medieval</strong> com capital em Zaragoza. Um <strong>pintor surdo</strong> que retratou reis e pesadelos. Um <strong>arquiteto</strong> que fez uma floresta de pedra em Barcelona. E uma <strong>imperatriz</strong> triste e linda em Viena. 🏰🎨🌿👑</p>
+      <p>Mas elas se ligam — e o fio que costura tudo é uma família: os <strong>Habsburgo</strong>. É uma história de casamentos que mudaram países, de uma guerra perdida que ainda dói na Catalunha e de como a arte respondeu a tudo isso. Vamos por partes, na ordem do tempo.</p>
+      <a class="link-btn" href="aragao.html">Reino de Aragão →</a>
+      <a class="link-btn" href="goya.html">Francisco Goya →</a>
+      <a class="link-btn" href="gaudi.html">Antoni Gaudí →</a>
+      <a class="link-btn" href="sissi.html">Imperatriz Sissi →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="habsburgo">
+    <h2 id="habsburgo">Antes de tudo: quem são os Habsburgo?</h2>
+    <div class="card green">
+      <p>Em poucas palavras: os <strong>Habsburgo</strong> foram uma das famílias mais poderosas da história da Europa. A receita deles não era tanto conquistar pela espada, e sim <strong>casar bem</strong>: durante séculos, eles foram se casando com herdeiros e herdeiras de outros reinos, até governarem um império enorme a partir de <strong>Viena</strong>, na Áustria.</p>
+      <p>E aqui está o ponto que liga a viagem inteira de vocês: entre <strong>1516 e 1700</strong>, os Habsburgo também foram <strong>reis da Espanha</strong> — reis como <strong>Carlos V</strong> e <strong>Felipe II</strong>. Ou seja, os primos de Madrid e os primos de Viena eram a mesma família. A Sissi, séculos depois, casou-se com um Habsburgo de Viena. E foi um rei de Aragão, <strong>Fernando, o Católico</strong>, quem trouxe essa família para o trono espanhol. Como? Com um casamento, claro.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="linha-do-tempo">
+    <h2 id="linha-do-tempo">A linha do tempo que entrelaça tudo</h2>
+    <div class="card dark">
+      <h3>De 1137 a 1894: um fio só</h3>
+      <ul class="timeline">
+        <li><span class="year">1137</span><span class="what">Aragão e Barcelona se unem pelo casamento de Petronila com o conde Ramon Berenguer IV: nasce a Coroa de Aragão.</span></li>
+        <li><span class="year">1469</span><span class="what">Fernando de Aragão casa-se com Isabel de Castela: os Reis Católicos unem os dois grandes reinos da Espanha.</span></li>
+        <li><span class="year">1496</span><span class="what">Fernando e Isabel casam a filha Joana com Filipe, o Belo, um Habsburgo.</span></li>
+        <li><span class="year">1516</span><span class="what">Carlos V, neto de Fernando e filho de Joana e Filipe, vira rei da Espanha — e logo imperador. Começa a Espanha Habsburgo.</span></li>
+        <li><span class="year">1700</span><span class="what">Morre Carlos II, o último Habsburgo espanhol, sem filhos. Começa a Guerra da Sucessão: Bourbon contra Habsburgo.</span></li>
+        <li><span class="year">1714</span><span class="what">Barcelona, que defendia os Habsburgo, cai em 11 de setembro. Os Bourbon aboliriam as instituições catalãs.</span></li>
+        <li><span class="year">1746</span><span class="what">Nasce Goya em Fuendetodos, em Aragão. Ele pintará no Pilar e, depois, para a corte Bourbon de Madrid.</span></li>
+        <li><span class="year">1808</span><span class="what">A revolta de Madrid contra Napoleão, que Goya pintará no Três de Maio.</span></li>
+        <li><span class="year">1854</span><span class="what">Sissi casa-se com Francisco José, o imperador Habsburgo de Viena.</span></li>
+        <li><span class="year">1861</span><span class="what">Fugindo da corte, Sissi passa por Cádiz e Sevilha, na Espanha dos antigos primos Habsburgo.</span></li>
+        <li><span class="year">1882</span><span class="what">Começa a Sagrada Família de Gaudí, no auge do renascimento cultural catalão depois de séculos de repressão.</span></li>
+        <li><span class="year">1894</span><span class="what">Em Elche, Sissi encanta-se com a palmeira de sete troncos, batizada de Palmeira Imperial.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="aragao-barcelona">
+    <h2 id="aragao-barcelona">1137: Aragão e Barcelona, do mesmo lado</h2>
+    <div class="card">
+      <figure class="photo"><img src="img/aragao-mapa.jpg" alt="Mapa da Coroa de Aragão e de seus territórios no Mediterrâneo" loading="lazy"><figcaption>A Coroa de Aragão em seu auge, por volta de 1450: da Espanha às ilhas e à Itália, um império feito de mar. Mapa: Nagihuin, CC0 (Wikimedia Commons).</figcaption></figure>
+      <p>Tudo começa com um casamento. Em <strong>1137</strong>, <strong>Petronila</strong>, a herdeira do Reino de Aragão, casou-se com <strong>Ramon Berenguer IV</strong>, conde de Barcelona. Aragão trazia a coroa e as terras do interior, com capital em <strong>Zaragoza</strong>; Barcelona trazia o porto, os mercadores e o mar.</p>
+      <p>Juntos, viraram a <strong>Coroa de Aragão</strong>: um reino que cresceu pelo Mediterrâneo, conquistou ilhas e chegou à Itália. Guardem este detalhe: durante séculos, <strong>Zaragoza e Barcelona foram parceiras</strong>, do mesmo lado da história. Isso vai importar — muito — quando chegarmos a 1714.</p>
+      <a class="link-btn" href="aragao.html">Conhecer a história do Reino de Aragão →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="fernando">
+    <h2 id="fernando">Fernando, Isabel — e a porta aberta para os Habsburgo</h2>
+    <div class="card green">
+      <figure class="photo portrait"><img src="img/fernando.jpg" alt="Retrato de Fernando II de Aragão, o Católico" loading="lazy"><figcaption>Fernando II de Aragão, o Católico (1452–1516), em retrato do Museu do Prado. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Saltamos para <strong>1469</strong>: <strong>Fernando II de Aragão</strong> — segundo a história da família, ancestral do Pedro Henrique — casa-se com <strong>Isabel de Castela</strong>. Os <strong>Reis Católicos</strong> unem Aragão e Castela, e a Espanha moderna começa a nascer.</p>
+      <p>Como todo rei da época, Fernando usava os casamentos dos filhos como peças de xadrez. A filha <strong>Joana</strong> foi casada com <strong>Filipe, o Belo</strong>, herdeiro dos <strong>Habsburgo</strong> — uma aliança contra a França, parecia um ótimo negócio. Ninguém imaginava a consequência: os filhos mais velhos de Fernando e Isabel morreram, Joana virou a herdeira e o filho dela com Filipe, <strong>Carlos</strong>, herdou tudo.</p>
+      <p>Em <strong>1516</strong>, ano da morte de Fernando, <strong>Carlos V</strong> virou rei da Espanha — e, três anos depois, <strong>imperador</strong> do Sacro Império. Reparem na ironia bonita: foi <strong>Fernando, o rei de Aragão, quem trouxe os Habsburgo ao trono da Espanha</strong>, sem nunca ter planejado isso. O neto dele era Habsburgo pelo pai e rei espanhol pela mãe.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="espanha-habsburgo">
+    <h2 id="espanha-habsburgo">A Espanha Habsburgo — e a ferida de 1714</h2>
+    <div class="card blue">
+      <p>De <strong>1516 a 1700</strong>, a Espanha foi governada pelos Habsburgo: Carlos V, Felipe II — o rei que fez de <strong>Madrid</strong> a capital — e seus descendentes, primos dos imperadores de Viena. No <strong>Prado</strong>, vocês vão ver essa família de perto: <em>Las Meninas</em>, de Velázquez, mostra a infanta <strong>Margarita Teresa</strong>, que depois se casou com um imperador Habsburgo de Viena.</p>
+      <p>Em <strong>1700</strong>, o último deles, <strong>Carlos II</strong>, morreu sem filhos, e a pergunta “quem fica com o trono?” virou a <strong>Guerra da Sucessão Espanhola</strong>: de um lado, <strong>Felipe V</strong>, dos <strong>Bourbon</strong> franceses; do outro, o arquiduque <strong>Carlos</strong>, dos Habsburgo de Viena.</p>
+      <p>E os catalães? Escolheram os <strong>Habsburgo</strong> — os velhos parceiros desde os tempos da Coroa de Aragão — porque o arquiduque prometia respeitar as <strong>leis e instituições próprias</strong> da Catalunha, enquanto os Bourbon queriam um rei que mandasse em tudo, de um centro só. Em <strong>1705</strong>, Carlos foi proclamado rei em Barcelona. Mas os aliados abandonaram os catalães, Barcelona resistiu sozinha a um cerco de mais de um ano e caiu em <strong>11 de setembro de 1714</strong>.</p>
+      <p>O castigo foi pesado: os <strong>decretos de Nova Planta</strong> aboliram as instituições catalãs e reprimiram a língua. O 11 de setembro virou a <strong>Diada</strong>, o dia nacional da Catalunha — uma derrota lembrada até hoje. E é aqui que o fio continua, por dois caminhos: o de <strong>Goya</strong> e o de <strong>Gaudí</strong>.</p>
+      <a class="link-btn" href="barcelona.html">Pontos importantes de Barcelona →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="goya-ligacao">
+    <h2 id="goya-ligacao">Goya: filho de Aragão, pintor dos Bourbon</h2>
+    <div class="card">
+      <figure class="photo"><img src="img/goya-3-maio.jpg" alt="O Três de Maio de 1808, de Goya: homem de camisa branca diante do pelotão de fuzilamento francês" loading="lazy"><figcaption><em>O Três de Maio de 1808</em> (1814): a lanterna no chão, o homem de camisa branca e o pelotão sem rosto. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p><strong>Francisco Goya</strong> nasceu em <strong>1746</strong> em <strong>Fuendetodos</strong>, pertinho de Zaragoza — ou seja, na terra do antigo Reino de Aragão, o mesmo de Fernando. Jovem, pintou um afresco no teto da <strong>Basílica del Pilar</strong>, o símbolo de Aragão às margens do Ebro, e brigou com o cunhado por causa dele.</p>
+      <p>Depois, Goya subiu até o topo: virou o <strong>primeiro pintor da corte de Carlos IV</strong>, em Madrid. Reparem: já não era uma corte Habsburgo, e sim <strong>Bourbon</strong> — a família que tinha vencido a guerra de 1714. Goya pintou esses reis sem retoque nenhum, ficou <strong>surdo</strong> depois de uma doença misteriosa e passou a enxergar a sociedade com olhos afiadíssimos.</p>
+      <p>Quando <strong>Napoleão</strong> ocupou a Espanha, em <strong>1808</strong>, Goya viveu a <strong>Guerra Peninsular</strong> e pintou a revolta de Madrid no <strong><em>Três de Maio</em></strong> — o quadro que inventou a pintura moderna, sem heróis, do lado das vítimas. O rapaz de Aragão tinha virado a consciência da Espanha inteira.</p>
+      <a class="link-btn" href="goya.html">Conhecer a história de Francisco Goya →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="gaudi-ligacao">
+    <h2 id="gaudi-ligacao">Gaudí: o renascimento depois da repressão</h2>
+    <div class="card green">
+      <figure class="photo portrait"><img src="img/gaudi-sagrada.jpg" alt="A fachada do Nascimento da Sagrada Família, com suas torres esculpidas" loading="lazy"><figcaption>A fachada do Nascimento da Sagrada Família, a única que Gaudí viu quase pronta. Foto: Julian Lupyan, CC0 (Wikimedia Commons).</figcaption></figure>
+      <p>Depois de 1714, a Catalunha passou séculos com suas instituições abolidas e sua língua reprimida. No <strong>século XIX</strong>, veio a resposta: a <strong>Renaixença</strong>, o <strong>renascimento</strong> da língua, da literatura e da identidade catalãs. Barcelona enriqueceu com a indústria, encheu-se de orgulho próprio — e quis construir esse orgulho em pedra.</p>
+      <p>É nesse clima que surge <strong>Antoni Gaudí</strong>, o arquiteto da natureza: a <strong>Casa Batlló</strong> com seu dragão de Sant Jordi, o <strong>Park Güell</strong> e, acima de tudo, a <strong>Sagrada Família</strong>, começada em <strong>1882</strong> e ainda crescendo. A basílica não é só uma igreja: é o símbolo de uma cultura que se recusou a desaparecer — a resposta, em torres e luz colorida, à ferida de 1714.</p>
+      <a class="link-btn" href="gaudi.html">Conhecer a história do Gaudí →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="sissi-ligacao">
+    <h2 id="sissi-ligacao">Sissi: a Habsburgo de Viena que voltou à Espanha</h2>
+    <div class="card blue">
+      <figure class="photo portrait"><img src="img/sissi-retrato.jpg" alt="Retrato da imperatriz Sissi de vestido branco, com estrelas de diamante no cabelo" loading="lazy"><figcaption>A Sissi em 1865, com as famosas estrelas de diamante no cabelo. Retrato de Franz Xaver Winterhalter, domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>E a quarta história fecha o círculo. Em <strong>1854</strong>, a jovem <strong>Sissi</strong> casou-se com <strong>Francisco José</strong>, o imperador Habsburgo de <strong>Viena</strong> — a mesma família que Fernando tinha trazido para a Espanha três séculos antes. Os Habsburgo de Madrid tinham acabado em 1700, mas os de Viena continuavam reinando, e a etiqueta rígida que sufocava a Sissi na corte austríaca chamava-se justamente <strong>“cerimonial espanhol”</strong>, herdada dos primos de Madrid.</p>
+      <p>A Sissi passou a vida fugindo dessa corte — e fugiu, entre outros lugares, para a <strong>Espanha</strong>. Em <strong>1861</strong>, com a saúde abalada, passou por <strong>Cádiz e Sevilha</strong> a caminho da Madeira. Em <strong>1894</strong>, já de luto e viajando sem parar pelo Mediterrâneo, foi a <strong>Elche</strong> e encantou-se com uma palmeira raríssima de <strong>sete troncos</strong>, batizada de <strong>Palmeira Imperial</strong> em homenagem a ela.</p>
+      <figure class="photo"><img src="img/elche.jpg" alt="Palmeira Imperial de sete troncos em Elche" loading="lazy"><figcaption>A Palmeira Imperial de Elche, com seus sete troncos — batizada em homenagem à visita da Sissi em 1894. Foto: Benidormone, CC BY 2.0 (Wikimedia Commons).</figcaption></figure>
+      <p>Ou seja: a imperatriz de Viena pisou, sem talvez pensar nisso, na terra onde a família do marido já tinha reinado. O fio que começou num casamento em Aragão terminava, séculos depois, numa palmeira em Elche. 🌴</p>
+      <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="na-viagem">
+    <h2 id="na-viagem">O fio na viagem de vocês</h2>
+    <div class="card green">
+      <span class="place-tag">Zaragoza · 30 e 31 de dezembro</span>
+      <h3>Onde tudo começou</h3>
+      <p>A capital do Reino de Aragão: a <strong>Aljafería</strong> dos reis, <strong>La Seo</strong> e o teto do <strong>Pilar</strong>, com o afresco do jovem Goya. Fernando e Goya, na mesma cidade.</p>
+      <a class="link-btn" href="zaragoza.html">Pontos importantes de Zaragoza →</a>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Barcelona · virada do ano</span>
+      <h3>A ferida e o renascimento</h3>
+      <p>A cidade que caiu em <strong>1714</strong> defendendo os Habsburgo — e que respondeu com a Renaixença e a <strong>Sagrada Família</strong> de Gaudí.</p>
+      <a class="link-btn" href="barcelona.html">Pontos importantes de Barcelona →</a>
+    </div>
+    <div class="card green">
+      <span class="place-tag">Viena · 9 a 12 de janeiro</span>
+      <h3>A casa dos Habsburgo</h3>
+      <p>O <strong>Hofburg</strong>, <strong>Schönbrunn</strong> e o túmulo florido da Sissi: a capital da família que um casamento de Aragão ligou à Espanha.</p>
+      <a class="link-btn" href="viena.html">Pontos importantes de Viena →</a>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Madrid · gran finale</span>
+      <h3>Os primos no Prado</h3>
+      <p>No <strong>Prado</strong>, o fio inteiro num museu só: <em>Las Meninas</em> dos Habsburgo, o <em>Três de Maio</em> e o <em>Saturno</em> de Goya.</p>
+      <a class="link-btn" href="madrid.html">Pontos importantes de Madrid →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz das ligações</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Cada um no seu celular: respondam às 21 perguntas sobre como Aragão, Goya, Gaudí e Sissi se ligam — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="aragao.html">Aragão</a> · <a href="goya.html">Goya</a> · <a href="gaudi.html">Gaudí</a> · <a href="sissi.html">Sissi</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+
+var questions = [
+    { q:"Em 1137, o que uniu Aragão e Barcelona numa mesma coroa?", options:["A conquista de Barcelona pelos reis de Madrid","O casamento de Fernando com Isabel","O casamento de Petronila de Aragão com Ramon Berenguer IV, conde de Barcelona","A fundação da Sagrada Família"], answer:2, note:"Foi um casamento: Petronila, herdeira de Aragão, casou-se com o conde de Barcelona. Nascia a Coroa de Aragão, com Zaragoza e Barcelona do mesmo lado." },
+    { q:"Quem eram Fernando e Isabel, o casal que uniu Aragão e Castela?", options:["Fernando de Aragão e Isabel de Castela, os Reis Católicos","Fernando de Barcelona e Isabel da Áustria","Os pais de Gaudí","O imperador e a imperatriz de Viena"], answer:0, note:"Fernando II de Aragão casou-se com Isabel I de Castela em 1469. Juntos, os Reis Católicos deram o passo decisivo para a Espanha unida." },
+    { q:"Com quem Fernando e Isabel casaram a filha Joana?", options:["Com Napoleão","Com Carlos IV","Com Francisco José, de Viena","Com Filipe, o Belo, da família Habsburgo"], answer:3, note:"Joana casou-se com Filipe, o Belo, um Habsburgo. Sem saber, Fernando estava abrindo a porta da Espanha para essa família." },
+    { q:"Quem foi o filho de Joana e Filipe que herdou a Espanha?", options:["Felipe V, o Bourbon","Carlos V, rei da Espanha e imperador","Goya","Rafael Casanova"], answer:1, note:"Carlos V: rei da Espanha a partir de 1516 e, logo depois, imperador do Sacro Império. Um Habsburgo no trono espanhol, neto de Fernando." },
+    { q:"Por que se diz que foi Fernando quem trouxe os Habsburgo ao trono da Espanha?", options:["Porque ele conquistou Viena","Porque ele nasceu na Áustria","Porque ele casou a filha Joana com um Habsburgo, e o neto dele virou rei","Porque ele fundou a Sagrada Família"], answer:2, note:"O casamento de Joana com Filipe, o Belo, fez do neto de Fernando, Carlos V, o primeiro rei Habsburgo da Espanha." },
+    { q:"Quem são os Habsburgo, em poucas palavras?", options:["Uma família de pintores de Zaragoza","Uma das famílias mais poderosas da Europa, que governou de Viena e também foi rei da Espanha","Um time de futebol de Barcelona","Os arquitetos da Sagrada Família"], answer:1, note:"Uma dinastia: governaram um império enorme a partir de Viena durante séculos e, entre 1516 e 1700, também foram reis da Espanha." },
+    { q:"Entre que anos os Habsburgo foram reis da Espanha?", options:["1137 a 1469","1808 a 1814","1854 a 1898","1516 a 1700"], answer:3, note:"De Carlos V, em 1516, até Carlos II, que morreu em 1700 sem filhos. Foram quase dois séculos de Espanha Habsburgo." },
+    { q:"O que aconteceu quando Carlos II, o último Habsburgo espanhol, morreu sem filhos em 1700?", options:["Começou a Guerra da Sucessão Espanhola, entre Bourbon e Habsburgo","A Espanha acabou","Gaudí começou a Sagrada Família","Goya virou pintor da corte"], answer:0, note:"A pergunta “quem fica com o trono?” virou guerra europeia: de um lado Felipe V, dos Bourbon franceses; do outro, o arquiduque Carlos, dos Habsburgo de Viena." },
+    { q:"De que lado lutaram os catalães na Guerra da Sucessão?", options:["Do lado dos Bourbon","Do lado dos Habsburgo, que prometiam respeitar as leis e instituições catalãs","Do lado de Napoleão","Eles não participaram"], answer:1, note:"Os catalães defenderam o arquiduque Carlos Habsburgo, proclamado rei em Barcelona em 1705, porque temiam o centralismo dos Bourbon." },
+    { q:"Em que data Barcelona caiu, depois de um cerco de mais de um ano?", options:["2 de maio de 1808","1º de janeiro de 1900","24 de dezembro de 1861","11 de setembro de 1714"], answer:3, note:"11 de setembro de 1714 — hoje a Diada, o dia nacional da Catalunha. Rafael Casanova foi ferido defendendo a cidade." },
+    { q:"O que Felipe V fez com a Catalunha depois da vitória de 1714?", options:["Deu independência total a Barcelona","Construiu a Sagrada Família","Aboliu as instituições catalãs com os decretos de Nova Planta","Convidou Goya para a corte"], answer:2, note:"Os decretos de Nova Planta acabaram com as instituições próprias da Catalunha e reprimiram a língua catalã. É a ferida que o renascimento de Gaudí tentaria curar." },
+    { q:"Onde nasceu Goya, em 1746?", options:["Em Fuendetodos, pertinho de Zaragoza, em Aragão","Em Viena","Em Barcelona","Em Elche"], answer:0, note:"Goya é filho de Aragão: nasceu em Fuendetodos, aprendeu a pintar em Zaragoza e pintou no teto da Basílica del Pilar." },
+    { q:"No teto de qual basílica o jovem Goya pintou um afresco?", options:["Na Sagrada Família","Na catedral de Viena","Na catedral de Elche","Na Basílica del Pilar, em Zaragoza"], answer:3, note:"A cúpula Regina Martyrum, no Pilar — a basílica da terra dele, capital do antigo Reino de Aragão." },
+    { q:"Sob qual família reinava a Espanha quando Goya virou pintor da corte de Carlos IV?", options:["Os Habsburgo","Os Bourbon","Os condes de Barcelona","Os imperadores de Viena"], answer:1, note:"Goya pintou para os Bourbon, a família que tinha vencido os Habsburgo em 1714. Ele retratou a corte sem retoque nenhum." },
+    { q:"Que guerra Goya viveu e pintou em O Três de Maio de 1808?", options:["A guerra contra a ocupação francesa de Napoleão","A Guerra da Sucessão Espanhola","A Primeira Guerra Mundial","A guerra entre Aragão e Castela"], answer:0, note:"A Guerra Peninsular: o povo de Madrid se revoltou em 2 de maio de 1808 e os franceses fuzilaram os revoltosos no dia seguinte." },
+    { q:"O que foi a Renaixença, o movimento da época de Gaudí?", options:["Uma guerra contra a França","A fundação de Aragão","O renascimento da língua e da cultura catalãs depois de séculos de repressão","Um estilo de pintura de Goya"], answer:2, note:"No século XIX, a Catalunha voltou a cultivar sua língua, sua literatura e sua identidade. Gaudí é o arquiteto desse renascimento." },
+    { q:"Qual é a obra-prima de Gaudí que virou símbolo de Barcelona e da Catalunha?", options:["O Pilar de Zaragoza","O Hofburg de Viena","O Museu do Prado","A Sagrada Família"], answer:3, note:"A Sagrada Família, começada em 1882 e ainda em construção: fé, natureza e identidade catalã em pedra." },
+    { q:"Com quem a Sissi se casou, entrando para a família Habsburgo?", options:["Com Fernando de Aragão","Com Francisco José, imperador em Viena","Com Carlos V","Com Filipe, o Belo"], answer:1, note:"Em 1854, Sissi casou-se com Francisco José e virou imperatriz da Áustria — a mesma família que já tinha reinado na Espanha." },
+    { q:"Por que a etiqueta rígida da corte de Viena que sufocava a Sissi se chamava “cerimonial espanhol”?", options:["Porque a Sissi nasceu na Espanha","Porque Goya a inventou","Porque era herdada da corte Habsburgo de Madrid, prima da de Viena","Porque Gaudí a desenhou"], answer:2, note:"Os Habsburgo de Madrid e os de Viena eram primos, e a etiqueta vienense herdou o rigor da corte espanhola. A Sissi fugia justamente disso." },
+    { q:"Por quais cidades espanholas a Sissi passou em 1861, fugindo da corte?", options:["Cádiz e Sevilha","Zaragoza e Barcelona","Madrid e Toledo","Elche e Alicante"], answer:0, note:"Em 1861, com a saúde abalada e fugindo da corte, ela passou por Cádiz e Sevilha a caminho da Madeira." },
+    { q:"O que encantou a Sissi em Elche, em 1894?", options:["A Sagrada Família","O teto do Pilar","As Majas de Goya","Uma palmeira de sete troncos, batizada de Palmeira Imperial em homenagem a ela"], answer:3, note:"A Palmeira Imperial de Elche, com sete troncos em forma de candelabro. A imperatriz Habsburgo, de volta à terra dos primos Habsburgo." }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já enxergam o fio inteiro, de Aragão a Viena. 🧵';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Zaragoza, Barcelona, Viena e Madrid vão fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam a linha do tempo e tentem outra vez.';
+    } else {
+      msg = 'São quase 800 anos de história entrelaçada mesmo! Releiam com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>
