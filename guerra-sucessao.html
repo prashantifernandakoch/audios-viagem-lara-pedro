@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1714 e a Guerra da Sucessão — Página escondida da viagem</title>
+<meta name="description" content="A Guerra da Sucessão Espanhola e 1714: Carlos II sem filhos, Felipe V Bourbon contra o arquiduque Carlos Habsburgo, por que os catalães escolheram os Habsburgo, Utrecht, o cerco de Barcelona, Rafael Casanova, a Nueva Planta, a Ciutadella, a Diada e a senyera, com áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>1714: a guerra que explica a Catalunha</h1>
+  <p class="subtitle">A Guerra da Sucessão Espanhola, o cerco de Barcelona e por que a senyera aparece em tantas sacadas</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca-guerra">
+    <h2 id="ouca-guerra">🎧 Ouça a história de 1714</h2>
+    <div class="card chapter blue">
+      <h3>Do rei sem filhos à Diada de 11 de setembro</h3>
+      <p class="meta">A história completa, para ouvir com calma no caminho · ~6 min 27 s</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/guerra-sucessao-historia.mp3"></audio>
+      <p class="meta" style="margin-top:12px">🎵 A música de fundo é a <em>Sarabande</em> da <em>Suíte para teclado em ré menor</em> HWV 437, de <strong>Georg Friedrich Handel</strong> — barroco, contemporâneo da guerra. Gravação de Edward Cree (órgão sintetizado), CC BY-SA 3.0, via Wikimedia Commons.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p>Quando vocês andarem por <strong>Barcelona</strong>, vão reparar nas bandeiras amarelas com <strong>quatro listras vermelhas</strong> penduradas nas sacadas: é a <strong>senyera</strong>, a bandeira da Catalunha. E o feriado mais importante dos catalães, a <strong>Diada, em 11 de setembro</strong>, não comemora uma vitória — lembra uma <strong>derrota</strong>: a queda de Barcelona em <strong>1714</strong>, no fim da <strong>Guerra da Sucessão Espanhola</strong>.</p>
+      <p>Esta página conta essa história de um jeito simples: quem eram os <strong>Habsburgo</strong> e os <strong>Bourbon</strong>, por que os catalães escolheram o lado que perdeu, o que aconteceu depois da derrota — e onde ver tudo isso de perto na viagem.</p>
+      <a class="link-btn" href="barcelona.html">Ver a página de Barcelona →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="rei-sem-filhos">
+    <h2 id="rei-sem-filhos">Um rei sem filhos e dois candidatos</h2>
+    <div class="card green">
+      <p>Em <strong>1700</strong>, morreu <strong>Carlos II</strong>, rei da Espanha, <strong>sem deixar filhos</strong>. Ele era o último rei espanhol da família dos <strong>Habsburgo</strong> — a mesma família poderosíssima que governava a <strong>Áustria</strong> e que vocês vão reencontrar em Viena, na história da <a href="sissi.html">Sissi</a>. No testamento, Carlos II deixou o trono para <strong>Felipe</strong>, neto do rei da França, da família dos <strong>Bourbon</strong>: assim, <strong>Felipe V</strong> se tornou rei da Espanha.</p>
+      <p>A Áustria não aceitou e apresentou o seu próprio candidato, o <strong>arquiduque Carlos</strong>, um Habsburgo. Inglaterra e Holanda entraram na disputa, com medo de que Espanha e França juntas ficassem fortes demais. Começou a <strong>Guerra da Sucessão Espanhola</strong>: uma guerra enorme, travada em vários países da Europa ao mesmo tempo, por mais de dez anos.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="escolha-catala">
+    <h2 id="escolha-catala">Por que os catalães escolheram os Habsburgo</h2>
+    <div class="card blue">
+      <p>A Catalunha fazia parte da Espanha, mas tinha <strong>leis próprias</strong> (os <em>fueros</em>, as constituições catalãs), <strong>parlamento próprio</strong> e instituições próprias — uma autonomia bem ampla, conquistada ao longo de séculos.</p>
+      <p>Os catalães temiam Felipe V: o avô dele governava a França de forma muito <strong>centralizada</strong>, mandando em tudo a partir de Paris. Medo de perder as leis e a liberdade, eles apoiaram o arquiduque Carlos, que prometia respeitar os <em>fueros</em>. Em <strong>1705</strong>, Carlos desembarcou em Barcelona e foi proclamado rei ali, como <strong>Carlos III</strong>. Barcelona virou a capital dele — e, por anos, acreditou ter escolhido o lado vencedor.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="utrecht-cerco">
+    <h2 id="utrecht-cerco">Utrecht, o abandono e o cerco</h2>
+    <div class="card dark">
+      <p>Mas a guerra europeia mudou de rumo: o irmão de Carlos, imperador da Áustria, morreu, e Carlos herdou o trono austríaco. De repente, Inglaterra e Holanda passaram a temer o contrário — se Carlos ficasse com a Áustria <em>e</em> com a Espanha, ele é que ficaria forte demais.</p>
+      <p>Em <strong>1713</strong>, pelo <strong>Tratado de Utrecht</strong>, os aliados fizeram a paz com Felipe V e <strong>abandonaram os catalães</strong>. Carlos foi embora. Barcelona ficou sozinha — e mesmo assim decidiu resistir.</p>
+      <figure class="photo portrait"><img src="img/guerra-sucessao-cerco-1714.jpg" alt="Litografia antiga do encontro entre o coronel Dalmau e o senhor Orry durante o cerco de Barcelona" loading="lazy"><figcaption>O cerco de Barcelona numa litografia de Josep Serra i Porsón: o encontro entre o coronel Sebastián Dalmau e o enviado Orry, em 1714. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Começou um cerco duríssimo, de cerca de <strong>14 meses</strong>, com bombardeios, fome e doenças. Quem comandava a defesa civil era <strong>Rafael Casanova</strong>, o conselheiro-chefe da cidade. Em <strong>11 de setembro de 1714</strong>, as tropas de Felipe V tomaram Barcelona de assalto; Casanova foi <strong>ferido lutando nas muralhas</strong>. A Catalunha tinha perdido a guerra.</p>
+      <figure class="photo portrait"><img src="img/guerra-sucessao-casanova.jpg" alt="Monumento a Rafael Casanova em Barcelona, com flores da Diada" loading="lazy"><figcaption>O monumento a Rafael Casanova, na ronda de Sant Pere, com flores da Diada de 2014 — trezentos anos depois da queda da cidade. Foto: Jordiferrer, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+    <div class="card dark">
+      <h3>1714 em oito datas</h3>
+      <ul class="timeline">
+        <li><span class="year">1700</span><span class="what">Morre Carlos II, sem filhos; o testamento entrega a Espanha a Felipe V, Bourbon.</span></li>
+        <li><span class="year">1705</span><span class="what">O arquiduque Carlos, Habsburgo, é proclamado Carlos III em Barcelona.</span></li>
+        <li><span class="year">1713</span><span class="what">Tratado de Utrecht: os aliados abandonam os catalães.</span></li>
+        <li><span class="year">1714</span><span class="what">Após cerca de 14 meses de cerco, Barcelona cai em 11 de setembro.</span></li>
+        <li><span class="year">1716</span><span class="what">Decreto de Nueva Planta para a Catalunha: instituições e leis próprias abolidas.</span></li>
+        <li><span class="year">1718</span><span class="what">Fica pronta a fortaleza da Ciutadella, para vigiar a cidade.</span></li>
+        <li><span class="year">1888</span><span class="what">A fortaleza já demolida vira o Parc de la Ciutadella, na Exposição Universal.</span></li>
+        <li><span class="year">1980</span><span class="what">A Diada de 11 de setembro volta a ser feriado oficial da Catalunha.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="nova-planta">
+    <h2 id="nova-planta">O castigo: Nueva Planta e a Ciutadella</h2>
+    <div class="card green">
+      <p>O que veio depois foi um castigo. Felipe V promulgou os <strong>Decretos de Nueva Planta</strong> — para a Catalunha, em <strong>1716</strong> — que <strong>aboliram as instituições catalãs, o parlamento e as leis próprias</strong>. A <strong>universidade de Barcelona foi fechada</strong> (transferida para Cervera) e o <strong>catalão foi proibido nos documentos oficiais</strong>, substituído pelo castelhano.</p>
+      <p>Para vigiar a cidade, o rei mandou construir uma fortaleza enorme, a <strong>Ciutadella</strong>, ao lado do bairro que tinha resistido. Para abrir espaço, demoliu um bairro inteiro, o da <strong>Ribera</strong> — mais de mil casas. As ruas e casas demolidas ficaram enterradas por séculos, até serem redescobertas debaixo do antigo <strong>mercado do Born</strong>.</p>
+      <figure class="photo"><img src="img/guerra-sucessao-born.jpg" alt="Ruínas de ruas e casas de 1714 escavadas dentro do antigo mercado do Born" loading="lazy"><figcaption>As ruínas do bairro demolido depois de 1714, escavadas dentro do antigo mercado do Born — hoje o Born Centre de Cultura i Memòria. Foto: Joe Mabel, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="diada-identidade">
+    <h2 id="diada-identidade">A Diada, a senyera e a identidade</h2>
+    <div class="card blue">
+      <p>Por isso a <strong>Diada, em 11 de setembro</strong>, lembra uma derrota e a perda das liberdades. Nesse dia, levam-se flores ao monumento de <strong>Rafael Casanova</strong> e ao <strong>Fossar de les Moreres</strong>, onde foram enterrados muitos defensores da cidade. E a <strong>senyera nas sacadas</strong> é um jeito de dizer: <em>nós continuamos aqui</em>.</p>
+      <figure class="photo"><img src="img/guerra-sucessao-fossar-diada.jpg" alt="Fossar de les Moreres durante a Diada, com senyeras e homenagens" loading="lazy"><figcaption>O Fossar de les Moreres durante a Diada de 2017, ao lado de Santa Maria del Mar. Foto: Jordiferrer, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <p>Essa memória atravessou os séculos. No século XIX, um movimento chamado <strong>Renaixença</strong> (o «renascimento») recuperou a língua e a cultura catalãs — e foi nesse clima que <a href="gaudi.html">Gaudí</a> construiu obras cheias de símbolos da Catalunha. Por trás da Sagrada Família e da Casa Batlló existe também essa história de identidade.</p>
+      <p>E há uma ligação bonita com o resto da viagem: o arquiduque Carlos, o rei proclamado em Barcelona, depois se tornou <strong>imperador da Áustria</strong>, em Viena. A filha dele foi <strong>Maria Teresa</strong>, a imperatriz poderosa de Viena e Bratislava, antepassada do imperador Francisco José, marido da Sissi. Uma guerra começada por um trono vazio em Madrid acabou ligando Barcelona, Viena e Bratislava — três cidades do roteiro de vocês. Vejam também <a href="ligacoes.html">como as histórias se ligam</a>.</p>
+      <a class="link-btn" href="gaudi.html">Conhecer a história do Gaudí →</a>
+      <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">O que ver de 1714 na viagem</h2>
+    <div class="card green">
+      <span class="place-tag">Barcelona · Born e Ribera</span>
+      <h3>As ruínas e a memória</h3>
+      <ul>
+        <li><strong>Born Centre de Cultura i Memòria</strong> — dentro do antigo mercado do Born, perto de <strong>Santa Maria del Mar</strong>, as ruas e casas demolidas depois de 1714 ficam expostas sob o piso. É o lugar onde a história desta página vira pedra de verdade.</li>
+        <li><strong>Fossar de les Moreres</strong> — a praça-memorial ao lado de Santa Maria del Mar, com a chama acesa em homenagem aos defensores enterrados ali.</li>
+      </ul>
+      <a class="link-btn" href="barcelona.html">Pontos importantes de Barcelona →</a>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Barcelona · Ciutadella e Montjuïc</span>
+      <h3>Da fortaleza ao parque</h3>
+      <ul>
+        <li><strong>Parc de la Ciutadella</strong> — onde ficava a fortaleza de Felipe V, hoje há o parque mais querido da cidade, com a Font de la Cascada e o Parlamento da Catalunha num dos antigos edifícios militares.</li>
+        <li><strong>Passeig de Lluís Companys e Arc de Triomf</strong> — o passeio largo que leva do arco de 1888 até a entrada do parque da Ciutadella.</li>
+        <li><strong>Castelo de Montjuïc</strong> — a fortaleza no alto da colina, de onde se avista a cidade inteira e o porto; por séculos, símbolo do poder militar sobre Barcelona.</li>
+      </ul>
+      <figure class="photo"><img src="img/guerra-sucessao-ciutadella.jpg" alt="Font de la Cascada, a grande fonte do Parc de la Ciutadella" loading="lazy"><figcaption>A Font de la Cascada, no Parc de la Ciutadella: a fortaleza que vigiava Barcelona virou o parque da cidade. Foto: Isiwal, CC BY-SA 3.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="destaque">
+    <h2 id="destaque">Para continuar a história</h2>
+    <div class="card green">
+      <span class="place-tag">Destaque · Página escondida</span>
+      <h3>Como essas histórias se ligam</h3>
+      <p>1714 liga Barcelona a Viena dos Habsburgo, ao Gaudí da Renaixença e à Madrid dos Bourbon. A página das ligações mostra esses fios.</p>
+      <a class="link-btn" href="ligacoes.html">Ver como as histórias se ligam →</a>
+      <a class="link-btn" href="guerra-civil-espanha.html">E a outra guerra: a Guerra Civil de 1936–1939 →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz de 1714</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Respondam às 21 perguntas sobre a guerra que explica a Catalunha — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="barcelona.html">← Voltar para Barcelona</a> · <a href="madrid.html">Madrid →</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+
+var questions = [
+    { q:"O que aconteceu em 1700 que deu início à Guerra da Sucessão Espanhola?", options:["Barcelona foi fundada", "Carlos II morreu sem filhos", "A França invadiu a Catalunha", "Gaudí nasceu"], answer:1, note:"Carlos II, o último Habsburgo espanhol, morreu sem filhos — e o trono ficou em disputa." },
+    { q:"Quem eram os Habsburgo?", options:["Uma família de mercadores catalães", "Os reis da Inglaterra", "A família que governava a Espanha e também a Áustria", "Uma ordem de cavaleiros"], answer:2, note:"Os Habsburgo governavam a Espanha e a Áustria — a mesma família da Sissi, séculos depois." },
+    { q:"Quem o testamento de Carlos II indicou como rei da Espanha?", options:["O arquiduque Carlos", "Felipe, neto do rei da França, da família Bourbon", "O rei de Portugal", "Rafael Casanova"], answer:1, note:"Felipe V, um Bourbon francês — e a Áustria não aceitou." },
+    { q:"Quem era o candidato dos Habsburgo austríacos ao trono espanhol?", options:["Felipe V", "Napoleão", "O arquiduque Carlos", "Carlos II"], answer:2, note:"O arquiduque Carlos, que os catalães proclamariam Carlos III em Barcelona." },
+    { q:"Por que Inglaterra e Holanda entraram na guerra?", options:["Para conquistar Barcelona", "Com medo de Espanha e França juntas ficarem fortes demais", "Para defender a língua catalã", "Por causa de uma disputa comercial com Portugal"], answer:1, note:"Equilíbrio de poder: ninguém queria uma superpotência franco-espanhola." },
+    { q:"O que eram os fueros dos catalães?", options:["Impostos sobre o vinho", "Fortalezas de fronteira", "As leis próprias e a autonomia da Catalunha", "Moedas de ouro"], answer:2, note:"Leis próprias, parlamento próprio e instituições próprias, conquistados ao longo de séculos." },
+    { q:"Por que os catalães temiam Felipe V?", options:["Porque ele não falava catalão", "Porque o avô dele governava a França de forma muito centralizada", "Porque ele era protestante", "Porque ele queria mudar a capital para Sevilha"], answer:1, note:"Medo do centralismo francês: perder as leis e a liberdade catalãs." },
+    { q:"Em que ano o arquiduque Carlos foi proclamado rei em Barcelona, como Carlos III?", options:["1700", "1713", "1705", "1714"], answer:2, note:"1705: Barcelona virou a capital dele por anos." },
+    { q:"O que mudou quando Carlos herdou o trono da Áustria?", options:["Ele desistiu da Espanha na hora", "Os aliados passaram a temê-lo forte demais, com Áustria e Espanha", "Felipe V fugiu para a França", "A guerra acabou"], answer:1, note:"O medo mudou de lado: agora o perigoso era Carlos." },
+    { q:"O que foi o Tratado de Utrecht, de 1713?", options:["A paz em que os aliados abandonaram os catalães", "A fundação da universidade de Barcelona", "Um acordo comercial com a Inglaterra", "A proclamação de Carlos III"], answer:0, note:"Inglaterra e Holanda fizeram a paz com Felipe V — e Barcelona ficou sozinha." },
+    { q:"Quanto tempo durou o cerco de Barcelona?", options:["Cerca de 14 dias", "Cerca de 14 anos", "Cerca de 14 meses", "Uma semana"], answer:2, note:"Cerca de 14 meses de bombardeios, fome e doenças." },
+    { q:"Quem comandava a defesa civil de Barcelona durante o cerco?", options:["Gaudí", "Rafael Casanova", "Felipe V", "O arquiduque Carlos"], answer:1, note:"Rafael Casanova, o conselheiro-chefe da cidade, ferido lutando nas muralhas." },
+    { q:"Em que dia Barcelona caiu, em 1714?", options:["25 de dezembro", "1º de janeiro", "11 de setembro", "23 de abril"], answer:2, note:"11 de setembro de 1714 — hoje a Diada, o feriado nacional da Catalunha." },
+    { q:"A Diada de 11 de setembro comemora o quê?", options:["Uma grande vitória catalã", "A memória de uma derrota e da perda das liberdades", "A fundação de Barcelona", "O aniversário de Gaudí"], answer:1, note:"Não é festa de vitória: é memória da queda de 1714." },
+    { q:"O que fizeram os Decretos de Nueva Planta na Catalunha?", options:["Criaram o parlamento catalão", "Construíram a Sagrada Família", "Aboliram instituições, parlamento e leis próprias", "Deram independência à Catalunha"], answer:2, note:"Para a Catalunha, em 1716: fim das instituições e das leis próprias." },
+    { q:"O que aconteceu com a universidade de Barcelona e com a língua catalã?", options:["A universidade cresceu e o catalão virou oficial", "A universidade foi fechada e o catalão, proibido nos documentos oficiais", "Nada mudou", "A universidade virou um mercado"], answer:1, note:"Universidade transferida para Cervera; castelhano imposto nos documentos oficiais." },
+    { q:"Para que servia a fortaleza da Ciutadella?", options:["Para proteger Barcelona dos piratas", "Como palácio de verão do rei", "Para vigiar e controlar a própria cidade", "Como prisão de Napoleão"], answer:2, note:"Uma fortaleza voltada contra Barcelona, construída sobre um bairro demolido." },
+    { q:"Onde ficam hoje as ruínas do bairro demolido depois de 1714?", options:["Debaixo do antigo mercado do Born", "Dentro da Sagrada Família", "No castelo de Montjuïc", "Na praia da Barceloneta"], answer:0, note:"No Born Centre de Cultura i Memòria, perto de Santa Maria del Mar." },
+    { q:"O que é a senyera?", options:["Uma dança tradicional", "A bandeira amarela com quatro listras vermelhas da Catalunha", "Uma sopa de inverno", "O hino da Espanha"], answer:1, note:"A bandeira que vocês vão ver nas sacadas de Barcelona." },
+    { q:"O que foi a Renaixença, no século XIX?", options:["Uma guerra civil", "A construção da Ciutadella", "O renascimento da língua e da cultura catalãs, clima em que Gaudí construiu", "Um tratado de paz"], answer:2, note:"Recuperação da identidade catalã — por trás das obras de Gaudí." },
+    { q:"Qual é a ligação de 1714 com Viena, outra cidade da viagem?", options:["Nenhuma", "O arquiduque Carlos virou imperador da Áustria e foi pai de Maria Teresa", "Felipe V nasceu em Viena", "Barcelona foi capital da Áustria"], answer:1, note:"Carlos, o rei proclamado em Barcelona, tornou-se imperador em Viena — pai de Maria Teresa, antepassada do imperador Francisco José, marido da Sissi." }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita ao Born e à Ciutadella. 🏴';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Barcelona — e as senyeras nas sacadas — vão fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam a história de 1714 e tentem outra vez.';
+    } else {
+      msg = 'É uma história de mais de trezentos anos! Releiam com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Guerra Civil Espanhola e a Catalunha — Página escondida da viagem</title>
+<meta name="description" content="A Guerra Civil Espanhola (1936–1939) a partir da Catalunha: a Segunda República, o Estatuto de 1932, o levante de Franco, a Barcelona revolucionária, Gernika e o Guernica, o Ebro, a Retirada, a repressão do catalão e o que ver no Refugi 307, no MNAC, em Montjuïc, no Reina Sofía e no Alcázar de Toledo, com áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>A Guerra Civil Espanhola e a Catalunha</h1>
+  <p class="subtitle">1936–1939: a República, o levante de Franco, a Barcelona revolucionária, o exílio — e os lugares onde essa memória ainda se vê</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca-guerra">
+    <h2 id="ouca-guerra">🎧 Ouça a história da Guerra Civil</h2>
+    <div class="card chapter blue">
+      <h3>Da República de 1931 ao exílio de 1939, a partir da Catalunha</h3>
+      <p class="meta">A história completa, para ouvir com calma no caminho · 6:26</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/guerra-civil-espanha-historia.mp3"></audio>
+      <p class="meta" style="margin-top:12px">🎵 A música de fundo é <em>Cataluña</em> (Curranda), a segunda peça da <em>Suíte Espanhola</em> Op. 47 (1886), de <strong>Isaac Albéniz</strong> — uma dança catalã sonhada ao piano, da terra que é o coração desta história. Gravação de Chris Breemer (piano), CC0, via IMSLP.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p>A <strong>Guerra Civil Espanhola (1936–1939)</strong> é a história difícil por trás de vários lugares da viagem: o <strong>refúgio antiaéreo</strong> e o <strong>castelo de Montjuïc</strong>, em Barcelona; o <strong><em>Guernica</em></strong> do Picasso, em Madrid; e o <strong>Alcázar</strong>, em Toledo. Entendê-la ajuda a perceber por que a memória da guerra — e da ditadura que veio depois — ainda é tão viva na Espanha, e especialmente na Catalunha.</p>
+      <p>É um tema sensível: foi uma guerra entre espanhóis, com famílias divididas e feridas que atravessaram gerações. Aqui ela é contada de forma simples e factual: o que aconteceu, em que ordem, e onde vocês podem ver os vestígios.</p>
+      <a class="link-btn" href="barcelona.html">Ver a página de Barcelona →</a>
+      <a class="link-btn" href="madrid.html">Ver a página de Madrid →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="republica">
+    <h2 id="republica">Antes da guerra: a República e a autonomia catalã</h2>
+    <div class="card green">
+      <p>Em <strong>1931</strong>, a Espanha se tornou uma república — a <strong>Segunda República</strong> —, com eleições livres, direitos novos (inclusive o voto das mulheres, em 1933) e a esperança de modernizar um país muito desigual, de grandes proprietários de terra e trabalhadores pobres.</p>
+      <p>Para a Catalunha, foi um momento especial: em <strong>1932</strong> foi aprovado o <strong>Estatuto de Autonomia</strong> e voltou a existir a <strong>Generalitat</strong>, o governo catalão, com o <strong>catalão como língua oficial</strong> ao lado do espanhol e competências próprias, como educação e ordem pública.</p>
+      <p>Mas a República nasceu cercada de tensões. Trabalhadores e camponeses queriam reformas rápidas; parte dos militares, dos grandes proprietários e da Igreja temia as mudanças e a perda de privilégios. Em poucos anos, o país se dividiu em dois campos que já quase não conversavam — e cada eleição era vivida como uma batalha decisiva.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="levante">
+    <h2 id="levante">Julho de 1936: o levante e os dois lados</h2>
+    <div class="card blue">
+      <p>Em <strong>17–18 de julho de 1936</strong>, um grupo de generais se levantou contra o governo eleito. O golpe venceu em algumas regiões, mas <strong>falhou em Madrid e em Barcelona</strong>, onde foi derrotado nas ruas por forças leais ao governo e por milícias de trabalhadores. O que era para ser um golpe rápido partiu o país em dois e virou uma guerra de quase três anos.</p>
+      <ul>
+        <li><strong>A República</strong> — o governo legal, defendido por republicanos, socialistas, comunistas e anarquistas, e também por catalães e bascos, que defendiam as suas autonomias.</li>
+        <li><strong>Os nacionalistas</strong> — os militares levantados e seus apoiadores (parte da Igreja, grandes proprietários, monárquicos e a Falange fascista), chefiados com o tempo pelo general <strong>Francisco Franco</strong>.</li>
+      </ul>
+      <figure class="photo"><img src="img/guerra-civil-barcelona-1936.jpg" alt="Tropas republicanas nas ruas de Barcelona durante o levante de julho de 1936" loading="lazy"><figcaption>Tropas leais à República em Barcelona, durante o levante de julho de 1936 — na cidade, o golpe foi derrotado nas ruas. Fotografia de época, domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Nos dois lados houve violência e repressão contra civis, sobretudo nos primeiros meses — um dos motivos pelos quais a memória da guerra continua tão dolorosa para tantas famílias.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="mundo">
+    <h2 id="mundo">Uma guerra espanhola com o mundo dentro</h2>
+    <div class="card">
+      <p>A Alemanha nazista e a Itália fascista ajudaram Franco com aviões, armas e soldados. Foi a aviação alemã, a <strong>Legião Condor</strong>, que em <strong>26 de abril de 1937</strong> bombardeou a cidadezinha basca de <strong>Gernika</strong>, em dia de feira, matando centenas de civis. O episódio inspirou o <em>Guernica</em>, que <strong>Picasso</strong> pintou em Paris em pouco mais de um mês — e que vocês vão ver no Reina Sofía.</p>
+      <p>Do lado da República vieram as <strong>Brigadas Internacionais</strong>: cerca de 35 mil voluntários de muitos países, jovens que atravessaram a Europa para lutar contra o fascismo. Já as democracias, como França e Reino Unido, assinaram um acordo de <strong>não intervenção</strong> e, na prática, deixaram a República quase sozinha — ela só recebeu ajuda importante da União Soviética e do México.</p>
+      <a class="link-btn" href="picasso.html">Conhecer a história do Picasso e do Guernica →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="barcelona-guerra">
+    <h2 id="barcelona-guerra">Barcelona: revolução e Jornadas de Maio</h2>
+    <div class="card green">
+      <p>Em Barcelona, o verão de 1936 foi também uma <strong>revolução</strong>. Os <strong>anarquistas</strong> da CNT, muito fortes na cidade, organizaram coletivos de trabalhadores, assumiram fábricas e serviços e mudaram a vida cotidiana de um dia para o outro — até os nomes das ruas.</p>
+      <p>Mas dentro do próprio campo republicano havia brigas profundas: fazer primeiro a revolução ou primeiro vencer a guerra? Elas explodiram nas <strong>Jornadas de Maio de 1937</strong>, com combates nas ruas de Barcelona entre grupos que, em tese, estavam do mesmo lado. Foi um sinal de como a República estava dividida por dentro, enquanto Franco mantinha o seu campo unido sob um comando só.</p>
+      <p>Barcelona também foi bombardeada repetidas vezes pela aviação italiana e alemã. Para se proteger, os moradores escavaram <strong>refúgios antiaéreos</strong> por toda a cidade — mais de mil. Um deles, o <strong>Refugi 307</strong>, pode ser visitado hoje.</p>
+      <figure class="photo"><img src="img/guerra-civil-refugi-307.jpg" alt="Túnel escavado na rocha do Refugi 307, abrigo antiaéreo no Poble-sec, em Barcelona" loading="lazy"><figcaption>O interior do Refugi 307, no Poble-sec: túneis escavados na rocha onde os moradores se protegiam dos bombardeios. Foto: Patian, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="fim">
+    <h2 id="fim">O Ebro, a queda de Barcelona e a Retirada</h2>
+    <div class="card dark">
+      <p>Em <strong>1938</strong>, a República fez a sua última grande aposta: a <strong>Batalha do Ebro</strong>, a mais longa e sangrenta da guerra, para tentar cortar o avanço franquista e ganhar tempo, na esperança de que a Europa entrasse em guerra contra Hitler. Não deu certo: o exército republicano saiu esgotado.</p>
+      <p>Em <strong>26 de janeiro de 1939</strong>, Barcelona caiu, quase sem combate. Centenas de milhares de pessoas fugiram para a França, a pé, no inverno, atravessando os Pireneus: foi a <strong>Retirada</strong>, um dos maiores êxodos da Europa da época. Muitos foram parar em campos de refugiados improvisados na praia, como o de <strong>Argelès</strong>, em condições duríssimas.</p>
+      <figure class="photo"><img src="img/guerra-civil-retirada-argeles.jpg" alt="Caminhões de pão destinados aos refugiados espanhóis no campo de Argelès, na França, em 1939" loading="lazy"><figcaption>Caminhões de pão para os refugiados espanhóis em Argelès, na França, em 1939: a Retirada levou centenas de milhares de pessoas ao exílio. Foto: Albert Belloc, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <p>A guerra terminou em <strong>1º de abril de 1939</strong>, com a vitória de Franco.</p>
+    </div>
+    <div class="card dark">
+      <h3>A guerra em oito datas</h3>
+      <ul class="timeline">
+        <li><span class="year">1931</span><span class="what">Proclamação da Segunda República espanhola.</span></li>
+        <li><span class="year">1932</span><span class="what">Estatuto de Autonomia da Catalunha; volta a Generalitat.</span></li>
+        <li><span class="year">1936</span><span class="what">Levante militar de julho; começa a Guerra Civil. Em Barcelona, revolução anarquista.</span></li>
+        <li><span class="year">1937</span><span class="what">Jornadas de Maio em Barcelona; bombardeio de Gernika (26 de abril) e o Guernica de Picasso.</span></li>
+        <li><span class="year">1938</span><span class="what">Batalha do Ebro, a última grande ofensiva republicana.</span></li>
+        <li><span class="year">1939</span><span class="what">Queda de Barcelona (26 de janeiro), a Retirada para a França e o fim da guerra (1º de abril).</span></li>
+        <li><span class="year">1940</span><span class="what">Lluís Companys, presidente da Generalitat, é fuzilado no Castelo de Montjuïc (15 de outubro).</span></li>
+        <li><span class="year">1975</span><span class="what">Morte de Franco; começa a transição para a democracia — e a autonomia catalã volta em 1979.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="ditadura">
+    <h2 id="ditadura">A ditadura e a repressão da Catalunha</h2>
+    <div class="card blue">
+      <p>Franco governou a Espanha como ditador por quase quarenta anos, até morrer em <strong>1975</strong>. Para a Catalunha, a derrota de 1939 significou o <strong>fim da autonomia</strong>: a Generalitat foi abolida, o <strong>catalão foi proibido</strong> na escola, na administração e na vida pública, e a cultura catalã foi perseguida. A língua sobreviveu sobretudo em casa, transmitida de pais para filhos.</p>
+      <p>O presidente da Generalitat, <strong>Lluís Companys</strong>, refugiado na França, foi preso pela Gestapo, entregue a Franco e <strong>fuzilado em 15 de outubro de 1940</strong> no fosso do <strong>Castelo de Montjuïc</strong>. Perto dali, o <strong>Fossar de la Pedrera</strong>, uma antiga pedreira no cemitério de Montjuïc, guarda a memória de milhares de pessoas executadas nos primeiros anos da ditadura e enterradas em valas comuns. Hoje é um espaço de memória, com os nomes gravados.</p>
+      <figure class="photo"><img src="img/guerra-civil-fossar-pedrera.jpg" alt="O Fossar de la Pedrera, espaço de memória no cemitério de Montjuïc, em Barcelona" loading="lazy"><figcaption>O Fossar de la Pedrera, em Montjuïc: espaço de memória das vítimas da repressão franquista, com os nomes gravados na pedra. Foto: Aniol, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <p>Só com a democracia a Catalunha recuperou a autonomia (novo Estatuto em <strong>1979</strong>) e o catalão voltou às escolas e às ruas. Quando vocês ouvirem catalão no metrô e nas placas de Barcelona, lembrem: isso também é parte desta história.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">O que ver dessa história na viagem</h2>
+    <div class="card green">
+      <span class="place-tag">Barcelona</span>
+      <h3>Refúgio, museu, castelo e memória</h3>
+      <ul>
+        <li><strong>Refugi 307 (rua Nou de la Rambla nº 169, Poble-sec)</strong> — abrigo antiaéreo escavado na rocha, com túneis, enfermaria e até uma escola infantil subterrânea; visita guiada pelo Museu d'Història de Barcelona.</li>
+        <li><strong>MNAC — Museu Nacional d'Art de Catalunya</strong>, no <strong>Palau Nacional</strong> de Montjuïc, construído para a Exposição Internacional de <strong>1929</strong>: guarda a grande coleção de arte catalã, incluindo obras e cartazes dos anos da República e da guerra.</li>
+        <li><strong>El Born Centre de Cultura i Memòria</strong> — sob o antigo mercado, as ruínas de um bairro demolido depois de <strong>1714</strong>, quando a Catalunha perdeu as suas instituições pela primeira vez: uma história mais antiga de perda de liberdades.</li>
+        <li><strong>Castelo de Montjuïc e Fossar de la Pedrera</strong> — o castelo onde Companys foi fuzilado em 1940 e, no cemitério da mesma montanha, o espaço de memória das vítimas da repressão.</li>
+      </ul>
+      <figure class="photo"><img src="img/guerra-civil-mnac-palau-nacional.jpg" alt="O Palau Nacional de Montjuïc, sede do MNAC, visto das fontes de Montjuïc" loading="lazy"><figcaption>O Palau Nacional (1929), sede do MNAC, no alto de Montjuïc. Foto: Zarateman, CC0 (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="barcelona.html">Pontos importantes de Barcelona →</a>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Madrid e Toledo</span>
+      <h3>O Guernica e o Alcázar</h3>
+      <ul>
+        <li><strong>Museu Reina Sofía, Madrid</strong> — o <em>Guernica</em> de Picasso, pintado em 1937 depois do bombardeio de Gernika, cercado pelos estudos do quadro. É o encontro mais forte da viagem com esta história.</li>
+        <li><strong>Alcázar de Toledo</strong> — a fortaleza no alto da cidade ficou cercada por forças republicanas durante semanas em <strong>1936</strong>, até ser socorrida pelas tropas de Franco; o episódio virou um dos símbolos mais usados pela propaganda franquista. Hoje o prédio, reconstruído, abriga o Museu do Exército e a biblioteca regional.</li>
+      </ul>
+      <a class="link-btn" href="picasso.html">A história do Picasso e do Guernica →</a>
+      <a class="link-btn" href="guerra-sucessao.html">E a guerra de 1714: Habsburgo × Bourbon →</a>
+      <a class="link-btn" href="goya.html">Goya, o outro pintor espanhol da guerra →</a>
+      <a class="link-btn" href="madrid.html">Pontos importantes de Madrid →</a>
+      <a class="link-btn" href="toledo.html">Pontos importantes de Toledo →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz da Guerra Civil</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Respondam às 21 perguntas sobre a guerra e a Catalunha — e comparem o score no final.</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="barcelona.html">← Voltar para Barcelona</a> · <a href="madrid.html">Madrid →</a> · <a href="toledo.html">Toledo →</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+
+var questions = [
+    { q:"Em que ano foi proclamada a Segunda República espanhola?", options:["1914", "1931", "1936", "1975"], answer:1, note:"1931: eleições livres, direitos novos e a esperança de modernizar um país muito desigual." },
+    { q:"O que a Catalunha conseguiu em 1932, ainda na República?", options:["A independência total", "Um Estatuto de Autonomia, com a Generalitat e o catalão oficial", "Um rei próprio", "Sair da Espanha"], answer:1, note:"O Estatuto de 1932 restaurou a Generalitat, o governo catalão, com o catalão como língua oficial ao lado do espanhol." },
+    { q:"Como se chama o governo autônomo da Catalunha?", options:["Generalitat", "Alcázar", "Condor", "Born"], answer:0, note:"Generalitat — abolida por Franco em 1939 e restaurada com a democracia." },
+    { q:"O que aconteceu em julho de 1936?", options:["A morte de Franco", "Um levante militar contra o governo eleito, que deu início à Guerra Civil", "A Exposição de Barcelona", "A volta da democracia"], answer:1, note:"O golpe falhou em Madrid e Barcelona, o país se partiu em dois e a guerra durou quase três anos." },
+    { q:"Quem chefiou, com o tempo, o campo nacionalista?", options:["Lluís Companys", "Pablo Picasso", "O general Francisco Franco", "Isaac Albéniz"], answer:2, note:"Franco unificou o campo levantado sob um comando só — e depois governou como ditador até 1975." },
+    { q:"Quem defendia a República?", options:["Só os militares", "Republicanos, socialistas, comunistas, anarquistas — e catalães e bascos defendendo as autonomias", "A Alemanha e a Itália", "Ninguém"], answer:1, note:"Um campo muito diverso, e dividido por dentro — como mostraram as Jornadas de Maio de 1937." },
+    { q:"Quais países ajudaram Franco com aviões, armas e soldados?", options:["França e Reino Unido", "A Alemanha nazista e a Itália fascista", "Portugal e Brasil", "Os Estados Unidos"], answer:1, note:"A Legião Condor alemã e as tropas italianas foram decisivas para o campo nacionalista." },
+    { q:"O que foi a Legião Condor?", options:["Uma brigada de voluntários republicanos", "A aviação da Alemanha nazista que apoiava Franco", "Um time de futebol", "O governo catalão"], answer:1, note:"Foi ela que bombardeou Gernika em 26 de abril de 1937." },
+    { q:"O que aconteceu em Gernika em 26 de abril de 1937?", options:["Nasceu Picasso", "Um bombardeio contra civis, em dia de feira, que inspirou o Guernica", "O fim da guerra", "A assinatura do Estatuto catalão"], answer:1, note:"Centenas de civis mortos; Picasso pintou o Guernica em Paris, em pouco mais de um mês." },
+    { q:"Quem eram as Brigadas Internacionais?", options:["Soldados alemães", "Voluntários de muitos países que lutaram pela República contra o fascismo", "A polícia de Franco", "Jornalistas estrangeiros"], answer:1, note:"Cerca de 35 mil voluntários atravessaram a Europa para defender a República." },
+    { q:"O que fizeram França e Reino Unido durante a guerra?", options:["Enviaram exércitos para a República", "Assinaram a não intervenção e, na prática, deixaram a República quase sozinha", "Declararam guerra a Franco", "Ocuparam Barcelona"], answer:1, note:"A República só recebeu ajuda importante da União Soviética e do México." },
+    { q:"O que aconteceu em Barcelona no verão de 1936, além da guerra?", options:["Uma revolução anarquista, com coletivos de trabalhadores", "A construção da Sagrada Família", "Os Jogos Olímpicos", "Nada de especial"], answer:0, note:"Os anarquistas da CNT assumiram fábricas e serviços e mudaram a vida cotidiana da cidade." },
+    { q:"O que foram as Jornadas de Maio de 1937?", options:["Uma festa popular", "Combates em Barcelona entre grupos do próprio campo republicano", "A queda de Madrid", "Um congresso de paz"], answer:1, note:"Revolução primeiro ou vencer a guerra primeiro? A briga explodiu nas ruas de Barcelona." },
+    { q:"Para que servia o Refugi 307, no Poble-sec?", options:["Guardar tesouros", "Proteger os moradores dos bombardeios aéreos", "Estacionar trens", "Esconder o governo"], answer:1, note:"Um dos mais de mil refúgios antiaéreos escavados em Barcelona; hoje é visitável." },
+    { q:"Qual foi a última grande ofensiva republicana, em 1938?", options:["A Batalha do Ebro", "O cerco do Alcázar", "As Jornadas de Maio", "A Retirada"], answer:0, note:"A batalha mais longa e sangrenta da guerra; o exército republicano saiu esgotado." },
+    { q:"Quando caiu Barcelona, e o que foi a Retirada?", options:["1936; uma festa", "Janeiro de 1939; a fuga de centenas de milhares de pessoas para a França, a pé, pelos Pireneus", "1975; a volta da democracia", "1931; uma eleição"], answer:1, note:"Muitos refugiados foram parar em campos na praia, como o de Argelès." },
+    { q:"Quando terminou a Guerra Civil, e quem venceu?", options:["1937; a República", "1º de abril de 1939; Franco e os nacionalistas", "1945; os Aliados", "1975; a democracia"], answer:1, note:"Começaram então quase quarenta anos de ditadura franquista." },
+    { q:"O que aconteceu com a Catalunha depois de 1939?", options:["Ganhou mais autonomia", "Perdeu a autonomia e o catalão foi proibido na escola e na vida pública", "Virou um país independente", "Nada mudou"], answer:1, note:"A língua sobreviveu sobretudo em casa, até voltar às ruas com a democracia." },
+    { q:"Quem foi Lluís Companys, e o que aconteceu com ele?", options:["Um pintor; morreu em Paris", "O presidente da Generalitat; foi fuzilado no Castelo de Montjuïc em 1940", "Um general de Franco", "O arquiteto do Palau Nacional"], answer:1, note:"Preso na França e entregue a Franco, foi executado em 15 de outubro de 1940." },
+    { q:"O que é o Fossar de la Pedrera, em Montjuïc?", options:["Um mercado", "Um espaço de memória das vítimas da repressão franquista, com os nomes gravados", "Um estádio", "Uma estação de metrô"], answer:1, note:"Antiga pedreira no cemitério de Montjuïc, onde milhares de executados foram enterrados em valas comuns." },
+    { q:"Onde vocês vão ver o Guernica, e onde fica o MNAC?", options:["Guernica no Prado; MNAC na Rambla", "Guernica no Reina Sofía, em Madrid; MNAC no Palau Nacional de Montjuïc, de 1929", "Os dois em Toledo", "Guernica em Barcelona; MNAC em Madrid"], answer:1, note:"O Palau Nacional foi construído para a Exposição Internacional de 1929; o Guernica espera no Reina Sofía." }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita ao Refugi 307, a Montjuïc e ao Reina Sofía.';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Barcelona, Madrid e Toledo vão fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam a história da guerra e tentem outra vez.';
+    } else {
+      msg = 'É uma história longa e difícil — releiam com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>

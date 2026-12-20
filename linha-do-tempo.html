@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linha do tempo — Lara e Pedro Henrique</title>
+<meta name="description" content="A linha do tempo da viagem: de 999 a 2027, mil anos de história — Toledo, Aragão, Habsburgo, 1714, Vivaldi, Goya, Mozart, Sissi, Gaudí, Guernica e a viagem da Lara e do Pedro Henrique, com áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+
+  /* linha do tempo visual */
+  .era{margin:26px 4px 14px;font-size:1.25rem}
+  .vtl{position:relative;margin:0 0 8px 14px;padding-left:34px}
+  .vtl:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:4px;border-radius:4px;background:linear-gradient(var(--green),var(--blue),var(--teal))}
+  .ev{position:relative;background:var(--beige-card);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px;box-shadow:0 2px 10px rgba(14,79,74,.08)}
+  .ev:before{content:"";position:absolute;left:-34px;top:24px;width:18px;height:18px;border-radius:50%;background:var(--beige);border:5px solid var(--green)}
+  .ev.blue:before{border-color:var(--blue)} .ev.dark{background:var(--teal);color:#f2f8f5} .ev.dark:before{border-color:#ffe9b8;background:var(--teal)}
+  .ev .yr{font-size:1.7rem;font-weight:700;color:var(--teal-dark);line-height:1.15}
+  .ev.dark .yr{color:#ffe9b8}
+  .ev h3{font-size:1.12rem;margin:4px 0 8px}
+  .ev p{margin-bottom:10px}.ev p:last-child{margin-bottom:0}
+  .ev a{color:inherit;font-weight:600}
+  .ev .go{display:inline-block;margin-top:4px;background:var(--green-soft);color:var(--teal-dark);text-decoration:none;border-radius:999px;padding:10px 18px;min-height:44px}
+  .ev.dark .go{background:rgba(255,255,255,.18);color:#fff}
+
+  /* experiência unificada: linha do tempo + ligações */
+  .duo{display:grid;grid-template-columns:1fr;gap:12px;margin-top:4px}
+  @media(min-width:560px){.duo{grid-template-columns:1fr 1fr}}
+  .duo a{display:block;text-decoration:none;border-radius:18px;padding:18px;min-height:88px;background:var(--blue-soft);color:var(--teal-dark);border:3px solid transparent}
+  .duo a strong{display:block;font-size:1.08rem;margin-bottom:4px}
+  .duo a span{font-size:.94rem;color:var(--ink)}
+  .duo a.current{background:var(--teal);color:#fff;border-color:#ffe9b8}
+  .duo a.current span{color:#eef7f2}
+  .connection{margin-top:12px;padding:12px 14px;border-left:5px solid var(--green);background:var(--green-soft);border-radius:0 14px 14px 0}
+  .ev.dark .connection{background:rgba(255,255,255,.16);border-left-color:#ffe9b8}
+  .connection a{font-weight:700}
+  .knot-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .knot-nav a{background:var(--green-soft);color:var(--teal-dark)!important;text-decoration:none;border-radius:999px;padding:10px 14px;min-height:44px}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Linha do tempo</h1>
+  <p class="subtitle">Mil anos de história, de 999 a 2027 — e no final, vocês dois</p>
+</header>
+<div class="wrap">
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a linha do tempo</h2>
+    <div class="card chapter blue">
+      <h3>Mil anos num fio só: de Toledo à viagem de vocês</h3>
+      <p class="meta">A linha do tempo inteira, para ouvir no caminho · ~5:46 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/linha-do-tempo-historia.mp3"></audio>
+      <p class="meta" style="font-size:.85rem;margin-top:8px">🎵 Música de fundo: <em>Uma Pequena Serenata Noturna</em> (Eine kleine Nachtmusik, K. 525, 1787), de Wolfgang Amadeus Mozart — classicismo vienense; gravação Musopen/European Archive via Wikimedia Commons, domínio público. Se lembrar <em>As Quatro Estações</em> de Vivaldi (1725), não é coincidência: Mozart cresceu ouvindo aquele barroco de cordas brilhantes.</p>
+    </div>
+  </section>
+  <section aria-labelledby="duo-nav">
+    <h2 id="duo-nav">🧵 Uma história, duas leituras</h2>
+    <div class="card">
+      <p>A <strong>linha do tempo</strong> mostra <strong>quando</strong> tudo aconteceu. <strong>Como essas histórias se ligam</strong> mostra <strong>por que</strong> um fato puxa o outro. Percorram as duas juntas: cada marco aponta para o seu nó de ligação, e cada nó volta ao ano exato na linha.</p>
+      <nav class="duo" aria-label="Linha do tempo e ligações">
+        <a href="linha-do-tempo.html" class="current" aria-current="page"><strong>🕰️ Linha do tempo</strong><span>De 999 a 2027: os fatos em ordem, era por era.</span></a>
+        <a href="ligacoes.html"><strong>🧵 Como essas histórias se ligam</strong><span>Os nós que costuram Aragão, Goya, Gaudí, Sissi e os Habsburgo.</span></a>
+      </nav>
+    </div>
+  </section>
+  <section aria-labelledby="intro">
+    <h2 id="intro">Como usar esta página</h2>
+    <div class="card">
+      <p>Lara, Pedro Henrique: tudo o que fomos contando nas páginas escondidas — reinos, guerras, pintores, compositores e uma imperatriz — cabe numa linha só. Sigam o fio de cima para baixo: cada data é uma porta, e o botão de cada cartão leva à página onde aquela história mora.</p>
+      <p>Reparem como os personagens se cruzam: <strong>Fernando</strong> traz os Habsburgo, os Habsburgo perdem <strong>Barcelona em 1714</strong>, <strong>Goya</strong> nasce na terra de Fernando e pinta para os vencedores, <strong>Gaudí</strong> responde à ferida catalã em pedra, e a <strong>Sissi</strong> fecha o círculo em Viena. No fim da linha, em 2026–2027, estão vocês. ✨</p>
+    </div>
+  </section>
+  <section aria-labelledby="linha">
+    <h2 id="linha">De 999 a 2027</h2>
+    <div class="vtl">
+<h2 class="era">🌙 Três culturas e um reino</h2>
+<div class="ev " id="ev-999"><div class="yr">999</div><h3>Toledo: a mesquita do Cristo de la Luz</h3><p>Numa Toledo onde muçulmanos, judeus e cristãos conviviam e traduziam os clássicos, inaugura-se a pequena e perfeita mesquita do <strong>Cristo de la Luz</strong> — mais de mil anos depois, ela espera vocês no bate-volta de janeiro.</p><p class="connection">🔗 <strong>Ligação:</strong> Toledo abre a linha; séculos depois, os Habsburgo governariam a Espanha a partir de Madrid. <a href="ligacoes.html#habsburgo">Ver o nó →</a></p><a class="go" href="toledo.html">Pontos importantes de Toledo →</a></div>
+<div class="ev blue" id="ev-1035"><div class="yr">1035</div><h3>Nasce o Reino de Aragão</h3><p>Nos Pireneus, <strong>Ramiro I</strong> funda o reino que a Lara tanto queria conhecer — o começo de uma história que vai cruzar a viagem inteira.</p><p class="connection">🔗 <strong>Ligação:</strong> É o reino que, em 1137, se une a Barcelona e começa o fio inteiro. <a href="ligacoes.html#aragao-barcelona">Ver o nó →</a></p><a class="go" href="aragao.html">História do Reino de Aragão →</a></div>
+<div class="ev " id="ev-1118"><div class="yr">1118</div><h3>Zaragoza vira capital</h3><p><strong>Afonso I</strong> conquista Zaragoza e faz dela a capital de Aragão. É a cidade da <strong>Aljafería</strong>, de <strong>La Seo</strong> e do <strong>Pilar</strong> — onde vocês passam 30 e 31 de dezembro.</p><p class="connection">🔗 <strong>Ligação:</strong> Zaragoza capital é a base de Aragão antes da união com Barcelona. <a href="ligacoes.html#aragao-barcelona">Ver o nó →</a></p><a class="go" href="zaragoza.html">Pontos importantes de Zaragoza →</a></div>
+<div class="ev blue" id="ev-1137"><div class="yr">1137</div><h3>Aragão e Barcelona, do mesmo lado</h3><p><strong>Petronila</strong>, herdeira de Aragão, casa-se com <strong>Ramon Berenguer IV</strong>, conde de Barcelona. Nasce a <strong>Coroa de Aragão</strong>: Zaragoza e Barcelona parceiras, construindo um império pelo Mediterrâneo.</p><p class="connection">🔗 <strong>Ligação:</strong> O primeiro nó: Aragão e Barcelona parceiras — detalhe decisivo em 1714. <a href="ligacoes.html#aragao-barcelona">Ver o nó →</a></p><a class="go" href="ligacoes.html">Como essas histórias se ligam →</a></div>
+<h2 class="era">👑 Reis Católicos e Habsburgo</h2>
+<div class="ev " id="ev-1469"><div class="yr">1469</div><h3>Fernando e Isabel</h3><p><strong>Fernando II de Aragão</strong> — segundo a história da família, ancestral do Pedro Henrique — casa-se com <strong>Isabel de Castela</strong>. Os Reis Católicos unem Aragão e Castela.</p><p class="connection">🔗 <strong>Ligação:</strong> Fernando e Isabel unem os reinos e abrem, sem planejar, a porta aos Habsburgo. <a href="ligacoes.html#fernando">Ver o nó →</a></p><a class="go" href="aragao.html">Fernando, o Católico →</a></div>
+<div class="ev blue" id="ev-1492"><div class="yr">1492</div><h3>Granada e Colombo</h3><p>Os Reis Católicos completam a reconquista com a tomada de <strong>Granada</strong> e financiam a viagem de <strong>Cristóvão Colombo</strong>. A Espanha moderna — e um novo mundo — começam aqui.</p><p class="connection">🔗 <strong>Ligação:</strong> A Espanha dos Reis Católicos é a que o neto deles, um Habsburgo, herdará. <a href="ligacoes.html#fernando">Ver o nó →</a></p><a class="go" href="madrid.html">Pontos importantes de Madrid →</a></div>
+<div class="ev " id="ev-1516"><div class="yr">1516</div><h3>Começa a Espanha Habsburgo</h3><p><strong>Carlos V</strong>, neto de Fernando e filho de Joana com Filipe, o Belo, vira rei da Espanha e logo imperador. Foi Fernando quem, sem planejar, trouxe os <strong>Habsburgo</strong> ao trono espanhol — a família de Viena, a família da Sissi.</p><p class="connection">🔗 <strong>Ligação:</strong> Carlos V realiza a ligação: neto de Fernando, rei Habsburgo da Espanha. <a href="ligacoes.html#fernando">Ver o nó →</a></p><a class="go" href="sissi.html">História da Sissi →</a></div>
+<h2 class="era">⚔️ A ferida catalã e a música nova</h2>
+<div class="ev blue" id="ev-1714"><div class="yr">1700–1714</div><h3>Guerra da Sucessão: Bourbon contra Habsburgo</h3><p>Morre <strong>Carlos II</strong>, o último Habsburgo espanhol, sem filhos. A Catalunha escolhe os Habsburgo; Barcelona resiste sozinha por 14 meses e cai em <strong>11 de setembro de 1714</strong> — a <strong>Diada</strong>, o dia nacional catalão, uma derrota lembrada nas bandeiras das sacadas.</p><p class="connection">🔗 <strong>Ligação:</strong> A Catalunha defende os velhos parceiros Habsburgo e perde: nasce a ferida de 1714. <a href="ligacoes.html#espanha-habsburgo">Ver o nó →</a></p><a class="go" href="barcelona.html">Barcelona e 1714 →</a></div>
+<div class="ev " id="ev-1725"><div class="yr">1725</div><h3>Vivaldi: As Quatro Estações</h3><p>Em Veneza, pertinho de Verona, <strong>Antonio Vivaldi</strong> publica <em>As Quatro Estações</em>, o auge do barroco: cordas brilhantes, frases curtas, ritmo saltitante. Guardem esse som — ele volta daqui a pouco.</p><p class="connection">🔗 <strong>Ligação:</strong> Vivaldi é o som barroco que Mozart transformará — a música também liga as cidades. <a href="ligacoes.html#na-viagem">Ver o nó →</a></p><a class="go" href="verona.html">Pontos importantes de Verona →</a></div>
+<div class="ev blue" id="ev-1746"><div class="yr">1746</div><h3>Nasce Goya</h3><p>Em <strong>Fuendetodos</strong>, pertinho de Zaragoza, nasce <strong>Francisco Goya</strong>: o menino de Aragão que pintaria no teto do Pilar e, depois, para a corte Bourbon de Madrid.</p><p class="connection">🔗 <strong>Ligação:</strong> Goya nasce na terra de Fernando, mas pintará para os Bourbon vencedores de 1714. <a href="ligacoes.html#goya-ligacao">Ver o nó →</a></p><a class="go" href="goya.html">História de Francisco Goya →</a></div>
+<div class="ev " id="ev-1756"><div class="yr">1756</div><h3>Nasce Mozart</h3><p>Em <strong>Salzburgo</strong>, na Getreidegasse, nasce <strong>Wolfgang Amadeus Mozart</strong> — o prodígio que aos seis anos já encantava a corte de Viena.</p><p class="connection">🔗 <strong>Ligação:</strong> Mozart nasce na Áustria dos Habsburgo, o mesmo mundo de Viena da Sissi. <a href="ligacoes.html#sissi-ligacao">Ver o nó →</a></p><a class="go" href="mozart.html">História de Mozart →</a></div>
+<div class="ev blue" id="ev-1787"><div class="yr">1787</div><h3>Uma Pequena Serenata Noturna</h3><p>Mozart escreve em Viena a <em>Eine kleine Nachtmusik</em>. Ela lembra <em>As Quatro Estações</em> de Vivaldi — e não é coincidência: Mozart cresceu ouvindo aquele mundo barroco, mas o transformou em <strong>classicismo</strong>, mais limpo e elegante. Menos tempestade, mais conversa bem-educada em Viena.</p><p class="connection">🔗 <strong>Ligação:</strong> A Viena clássica de Mozart é a capital Habsburgo que a Sissi encontrará em 1854. <a href="ligacoes.html#sissi-ligacao">Ver o nó →</a></p><a class="go" href="viena.html">Pontos importantes de Viena →</a></div>
+<div class="ev " id="ev-1791"><div class="yr">1791</div><h3>A morte de Mozart</h3><p>Mozart morre em Viena aos 35 anos, deixando o <strong>Réquiem</strong> inacabado. O mistério — e a ficção do Salieri — dura até hoje; o memorial dele fica no Cemitério Central, cercado por Beethoven, Schubert e Strauss.</p><p class="connection">🔗 <strong>Ligação:</strong> Viena e Salzburgo guardam Mozart; Viena guardará também a Sissi. <a href="ligacoes.html#na-viagem">Ver o nó →</a></p><a class="go" href="salzburgo.html">Pontos importantes de Salzburgo →</a></div>
+<h2 class="era">🎨 Arte, império e dor</h2>
+<div class="ev blue" id="ev-1808"><div class="yr">1808</div><h3>Goya pinta O Três de Maio</h3><p>Madrid se revolta contra <strong>Napoleão</strong> e Goya pinta os fuzilamentos no <em>Três de Maio</em> — o original enorme, 268 × 347 cm, espera vocês no <strong>Prado, sala 64</strong>, ao lado do <em>Dois de Maio</em>.</p><p class="connection">🔗 <strong>Ligação:</strong> O filho de Aragão vira a consciência da Espanha contra Napoleão. <a href="ligacoes.html#goya-ligacao">Ver o nó →</a></p><a class="go" href="madrid.html">Os quadros do Prado →</a></div>
+<div class="ev " id="ev-1852"><div class="yr">1852</div><h3>Nasce Gaudí</h3><p>Na Catalunha nasce <strong>Antoni Gaudí</strong>, o arquiteto da natureza — filho do renascimento cultural catalão que respondeu, em pedra e luz, à ferida de 1714.</p><p class="connection">🔗 <strong>Ligação:</strong> Gaudí nasce da Renaixença, a resposta catalã à repressão iniciada em 1714. <a href="ligacoes.html#gaudi-ligacao">Ver o nó →</a></p><a class="go" href="gaudi.html">História de Antoni Gaudí →</a></div>
+<div class="ev blue" id="ev-1854"><div class="yr">1854</div><h3>Sissi casa-se com Francisco José</h3><p>A jovem <strong>Sissi</strong> entra para a família Habsburgo ao se casar com o imperador de Viena — o fio que começou num casamento de Aragão reaparece, séculos depois, no Hofburg.</p><p class="connection">🔗 <strong>Ligação:</strong> Sissi entra pelo casamento na família que Fernando ligara à Espanha. <a href="ligacoes.html#sissi-ligacao">Ver o nó →</a></p><a class="go" href="sissi.html">História da Sissi →</a></div>
+<div class="ev " id="ev-1867"><div class="yr">1867</div><h3>Sissi, rainha da Hungria</h3><p>Sissi e Francisco José são coroados em <strong>Budapeste</strong>, a cidade do coração dela. Vocês vão ver o <strong>Parlamento</strong>, a Ponte das Correntes e as termas dessa mesma época de ouro.</p><p class="connection">🔗 <strong>Ligação:</strong> Budapeste coroa a Habsburgo Sissi rainha da Hungria. <a href="ligacoes.html#sissi-ligacao">Ver o nó →</a></p><a class="go" href="budapeste.html">Pontos importantes de Budapeste →</a></div>
+<div class="ev blue" id="ev-1898"><div class="yr">1898</div><h3>O fim da Sissi</h3><p>Sissi é assassinada em <strong>Genebra</strong>. Com ela, encerra-se uma era — a dos Habsburgo que governaram de Viena e, um dia, também de Madrid.</p><p class="connection">🔗 <strong>Ligação:</strong> Com a Sissi, encerra-se a era Habsburgo que atravessa toda a linha. <a href="ligacoes.html#sissi-ligacao">Ver o nó →</a></p><a class="go" href="viena.html">Viena da Sissi →</a></div>
+<h2 class="era">🕊️ O século XX: dor e festa</h2>
+<div class="ev " id="ev-1926"><div class="yr">1926</div><h3>A morte de Gaudí</h3><p>Gaudí morre atropelado por um bonde em Barcelona, sem ser reconhecido, e é enterrado na cripta da <strong>Sagrada Família</strong> — a obra da vida dele, ainda crescendo.</p><p class="connection">🔗 <strong>Ligação:</strong> Gaudí morre, mas a Sagrada Família segue como símbolo da identidade catalã. <a href="ligacoes.html#gaudi-ligacao">Ver o nó →</a></p><a class="go" href="barcelona.html">Barcelona de Gaudí →</a></div>
+<div class="ev blue" id="ev-1936"><div class="yr">1936–1939</div><h3>Guerra Civil e a Guernica</h3><p>A <strong>Guerra Civil Espanhola</strong> devasta o país; <strong>Picasso</strong> pinta a <em>Guernica</em>, que hoje espera vocês no <strong>Reina Sofía</strong>. E a Catalunha vê sua língua perseguida outra vez, como em 1714.</p><p class="connection">🔗 <strong>Ligação:</strong> A língua catalã é perseguida outra vez, como depois de 1714; Picasso responde com a Guernica. <a href="ligacoes.html#espanha-habsburgo">Ver o nó →</a></p><a class="go" href="picasso.html">História de Pablo Picasso →</a></div>
+<div class="ev " id="ev-1992"><div class="yr">1992</div><h3>Barcelona olímpica</h3><p>Barcelona recebe os <strong>Jogos Olímpicos</strong>, abre-se para o mar e ganha a <strong>Vila Olímpica</strong> e o peixe dourado de Frank Gehry — a cidade de costas para o Mediterrâneo vira cidade de praia.</p><p class="connection">🔗 <strong>Ligação:</strong> Barcelona celebra-se aberta ao mundo, um século depois do renascimento de Gaudí. <a href="ligacoes.html#gaudi-ligacao">Ver o nó →</a></p><a class="go" href="barcelona.html">Montjuïc e Vila Olímpica →</a></div>
+<h2 class="era">✨ E então, vocês</h2>
+<div class="ev blue" id="ev-2026"><div class="yr">2026</div><h3>A torre maior da Sagrada Família</h3><p>A torre de Jesus Cristo é concluída e a basílica de Gaudí vira a igreja mais alta do mundo — 144 anos depois do começo da obra. Vocês vão vê-la novinha em folha, na virada do ano.</p><p class="connection">🔗 <strong>Ligação:</strong> A obra de Gaudí alcança o céu: a resposta em pedra continua viva. <a href="ligacoes.html#gaudi-ligacao">Ver o nó →</a></p><a class="go" href="gaudi.html">A Sagrada Família hoje →</a></div>
+<div class="ev dark" id="ev-viagem"><div class="yr">2026–2027</div><h3>A viagem da Lara e do Pedro Henrique</h3><p>De <strong>29 de dezembro de 2026 a 21 de janeiro de 2027</strong>: Madrid, Zaragoza, Barcelona, Budapeste, Bratislava, Viena, Salzburgo, Verona, Milão, Madrid de novo e Toledo. Mil anos de história — e agora vocês caminham por ela, cidade por cidade, página escondida por página escondida.</p><p class="connection">🔗 <strong>Ligação:</strong> Vocês percorrem todos os nós: Zaragoza, Barcelona, Budapeste, Viena e Madrid. <a href="ligacoes.html#na-viagem">Ver o nó →</a></p><a class="go" href="ligacoes.html">Como essas histórias se ligam →</a></div>
+    </div>
+  </section>
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz da linha do tempo</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">21 perguntas sobre os mil anos da linha — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <p>Página escondida da viagem da Lara e do Pedro Henrique — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="ligacoes.html">Como essas histórias se ligam</a> · <a href="aragao.html">Aragão</a> · <a href="goya.html">Goya</a> · <a href="gaudi.html">Gaudí</a> · <a href="sissi.html">Sissi</a> · <a href="mozart.html">Mozart</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+
+var questions = [{"q": "Em que ano foi inaugurada a mesquita do Cristo de la Luz, em Toledo?", "options": ["999", "1035", "1492", "1714"], "answer": 0, "note": "Em 999 — mais de mil anos atrás, numa Toledo de três culturas."}, {"q": "Em que ano nasceu o Reino de Aragão?", "options": ["999", "1035", "1137", "1469"], "answer": 1, "note": "Em 1035, nos Pireneus, com Ramiro I."}, {"q": "Quem conquistou Zaragoza em 1118 e fez dela a capital de Aragão?", "options": ["Fernando, o Católico", "Carlos V", "Afonso I", "Napoleão"], "answer": 2, "note": "Afonso I, o Batalhador, tomou Zaragoza em 1118."}, {"q": "O que aconteceu em 1137?", "options": ["A queda de Barcelona", "O casamento de Petronila de Aragão com o conde de Barcelona", "A morte de Mozart", "A coroação da Sissi"], "answer": 1, "note": "Petronila e Ramon Berenguer IV uniram Aragão e Barcelona: nasceu a Coroa de Aragão."}, {"q": "Quem se casou em 1469 unindo Aragão e Castela?", "options": ["Sissi e Francisco José", "Joana e Filipe", "Fernando e Isabel, os Reis Católicos", "Petronila e Ramon"], "answer": 2, "note": "Fernando II de Aragão e Isabel I de Castela."}, {"q": "O que os Reis Católicos fizeram em 1492?", "options": ["Tomaram Granada e financiaram Colombo", "Construíram a Sagrada Família", "Perderam Barcelona", "Coroaram a Sissi"], "answer": 0, "note": "Granada caiu e Colombo partiu — tudo no mesmo ano."}, {"q": "Quem virou rei da Espanha em 1516, começando a era Habsburgo?", "options": ["Felipe V", "Goya", "Carlos V, neto de Fernando", "Gaudí"], "answer": 2, "note": "Carlos V, filho de Joana e Filipe, o Belo."}, {"q": "Por que a Catalunha apoiou os Habsburgo na Guerra da Sucessão?", "options": ["Porque eram franceses", "Porque prometiam respeitar as leis e instituições catalãs", "Porque Napoleão mandou", "Porque queriam a Sagrada Família"], "answer": 1, "note": "Os catalães temiam o centralismo Bourbon e defenderam suas instituições."}, {"q": "Em que data Barcelona caiu, depois de 14 meses de cerco?", "options": ["2 de maio de 1808", "11 de setembro de 1714", "1º de janeiro de 1900", "24 de dezembro de 1861"], "answer": 1, "note": "11 de setembro de 1714 — hoje a Diada, o dia nacional da Catalunha."}, {"q": "Quem publicou As Quatro Estações em 1725?", "options": ["Mozart", "Beethoven", "Vivaldi", "Liszt"], "answer": 2, "note": "Antonio Vivaldi, em Veneza, no auge do barroco."}, {"q": "Onde nasceu Goya, em 1746?", "options": ["Em Viena", "Em Fuendetodos, pertinho de Zaragoza", "Em Barcelona", "Em Elche"], "answer": 1, "note": "Goya é filho de Aragão: nasceu em Fuendetodos."}, {"q": "Em que cidade nasceu Mozart, em 1756?", "options": ["Viena", "Budapeste", "Salzburgo", "Verona"], "answer": 2, "note": "Na Getreidegasse, em Salzburgo."}, {"q": "Por que Uma Pequena Serenata Noturna (1787) lembra Vivaldi?", "options": ["Porque foi escrita por Vivaldi", "Porque Mozart cresceu ouvindo o barroco de cordas brilhantes e o transformou em classicismo", "Porque é a mesma música", "Porque foi composta em Veneza"], "answer": 1, "note": "Mesmas cordas brilhantes, 60 anos depois: barroco vira classicismo."}, {"q": "Com quantos anos Mozart morreu, em 1791?", "options": ["35", "56", "74", "90"], "answer": 0, "note": "Aos 35, deixando o Réquiem inacabado."}, {"q": "Onde está O Três de Maio de Goya, que vocês vão ver?", "options": ["No Reina Sofía", "No Pilar de Zaragoza", "No Prado, sala 64", "Em Viena"], "answer": 2, "note": "No Prado, sala 64 do térreo, ao lado do Dois de Maio."}, {"q": "Em que ano nasceu Gaudí?", "options": ["1746", "1852", "1898", "1926"], "answer": 1, "note": "Antoni Gaudí nasceu em 1852, na Catalunha."}, {"q": "Com quem a Sissi se casou em 1854?", "options": ["Fernando de Aragão", "Carlos V", "Francisco José, imperador em Viena", "Napoleão"], "answer": 2, "note": "Ela entrou para a família Habsburgo pelo casamento com Francisco José."}, {"q": "Em que cidade a Sissi foi coroada rainha da Hungria, em 1867?", "options": ["Bratislava", "Budapeste", "Viena", "Salzburgo"], "answer": 1, "note": "Em Budapeste, a cidade do coração dela."}, {"q": "Como morreu a Sissi, em 1898?", "options": ["De velhice em Viena", "Assassinada em Genebra", "Num acidente de trem", "Em Budapeste"], "answer": 1, "note": "Ela foi assassinada em Genebra, encerrando uma era."}, {"q": "Como Gaudí morreu, em 1926?", "options": ["Atropelado por um bonde em Barcelona, sem ser reconhecido", "Em Paris", "De velhice na Sagrada Família pronta", "Em Viena"], "answer": 0, "note": "Ele foi enterrado na cripta da Sagrada Família, a obra da vida dele."}, {"q": "O que Picasso pintou durante a Guerra Civil Espanhola (1936–1939)?", "options": ["Las Meninas", "A Guernica", "O Três de Maio", "A Maja vestida"], "answer": 1, "note": "A Guernica, hoje no Museu Reina Sofía, em Madrid."}];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês dominam os mil anos da linha do tempo! 🧵';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Cada cidade da viagem vai fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Passeiem pela linha do tempo outra vez e tentem de novo.';
+    } else {
+      msg = 'São mil anos de história mesmo! Releiam com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
