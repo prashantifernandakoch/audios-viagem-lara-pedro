@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Os impérios — Página escondida da viagem</title>
+<meta name="description" content="Sacro Império Romano-Germânico, Napoleão, Império Austríaco e Áustria-Hungria: três impérios, uma família, esquemas visuais, fotos, áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:var(--teal);
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+
+  /* Modelo aprovado 20 dez 2026: verde + azul + dourado, cores lisas, sem degradê */
+  :root{
+    --navy:#123a5f; --blue-deep:#1b4f7a; --blue:#2f6f9f; --blue-soft:#dcebf6;
+    --gold:#b98a2e; --gold-bright:#d9b45c; --gold-soft:#f7ecd2; --gold-pale:#fff8e8;
+    --teal-dark:#0e4f4a; --teal:#14655e; --green:#2e7d6b; --green-soft:#dcefe6;
+    --beige:#edf3f1; --beige-card:#ffffff; --card:#ffffff; --ink:#20302e; --muted:#52665f;
+  }
+  body{background:#e9f1ee}
+  header{background:#14655e;border-bottom:6px solid var(--gold-bright);box-shadow:0 10px 28px rgba(14,79,74,.25)}
+  header .eyebrow,.eyebrow{color:#f3d98b}
+  header .subtitle,.subtitle{color:#e3eef7}
+  h2{color:var(--teal-dark)}
+  h2::after{content:"";display:block;width:64px;height:4px;border-radius:999px;background:var(--gold-bright);margin-top:8px}
+  .card{border:1px solid #d5e4dc;box-shadow:0 3px 14px rgba(14,79,74,.09)}
+  .card.dark{background:#14655e;color:#f4f8fc;border-color:#0e4f4a}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft);border-color:#bcdccf}
+  .card.dark h3{color:#f3d98b}
+  .dark .place-tag{background:rgba(217,180,92,.22);color:#ffe9b8}
+  .blue .place-tag{background:var(--blue-deep);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .tag,.plan .tag{background:var(--green);color:#fff}
+  .btn,.link-btn,.cross-btn,.hear-btn,.links a,.duo a{background:var(--blue-deep);color:#fff!important;border:2px solid var(--gold-bright)}
+  .btn:active,.link-btn:active,.cross-btn:active,.hear-btn:active{background:var(--navy)}
+  .duo a span{color:#dcebf6}.duo a.current{background:#14655e}
+  section.audio-top .card{border:3px solid var(--gold-bright);box-shadow:0 8px 24px rgba(185,138,46,.22)}
+  .quiz-bar{background:var(--blue-soft)} .quiz-bar>div{background:var(--gold-bright)}
+  .quiz-option,.number-btn{background:var(--blue-soft);border-color:var(--blue);color:var(--ink)}
+  input,select,textarea{background:var(--blue-soft);border:2px solid var(--blue);color:var(--ink)}
+  .quiz-option.correct{background:#e2f0e4;border-color:#2e7d5b}
+  .quiz-feedback{background:var(--gold-pale);border:1px solid #e8d5a8}
+  .quiz-result .score{color:var(--teal-dark)}
+  .path{border-left-color:var(--gold-bright)} .dot{background:var(--gold-bright);border-color:#fff} .arrow{color:var(--gold)}
+  ul.audios li{border-bottom-color:#d7e4ef}
+  details summary,h3 a{color:var(--teal-dark)}
+  .back,.back a,footer a{color:var(--teal)}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffe9b8}
+  figure.photo img{border:3px solid #fff;outline:1px solid #d7e4ef}
+  .ev:before{background:var(--gold-bright)} .ev.blue:before{background:var(--blue)} .ev .yr{color:var(--gold)}
+  .connection{background:var(--gold-pale);border-color:#e8d5a8}
+  .grid .cell,.cal{background:var(--blue-soft)}
+  .card.blue .step .num{background:var(--blue-deep);color:#fff}
+
+  /* Esquemas dos três Carlos — cores lisas, sem degradê */
+  .tres{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0}
+  @media (min-width:640px){.tres{grid-template-columns:1fr 1fr 1fr}}
+  .carlos{border-radius:16px;padding:18px;border:2px solid}
+  .carlos .seculo{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .carlos .nome{font-size:1.7rem;font-weight:700;line-height:1.2;margin:4px 0 2px}
+  .carlos .datas{font-weight:600;margin-bottom:10px}
+  .carlos p{font-size:.98rem}
+  .carlos.c1{background:#dcefe6;border-color:#2e7d6b;color:#173f35}
+  .carlos.c2{background:#fbe9e5;border-color:#c65b4e;color:#5a241c}
+  .carlos.c3{background:#dcebf6;border-color:#1b4f7a;color:#123a5f}
+  .ligacao{background:#f7ecd2;border:2px solid #d9b45c;border-radius:16px;padding:16px 18px;margin:6px 0 4px}
+  .linha-tempo{margin:14px 0 18px}
+  .lt-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .lt-label{flex:0 0 76px;font-weight:700;font-size:.95rem}
+  .lt-track{position:relative;flex:1;height:18px;background:#eef3f1;border-radius:999px}
+  .lt-bar{position:absolute;top:0;height:18px;border-radius:999px}
+  .lt-bar.b1{background:#2e7d6b}.lt-bar.b2{background:#c65b4e}.lt-bar.b3{background:#1b4f7a}
+  .lt-datas{flex:0 0 86px;font-size:.88rem;color:var(--muted);font-weight:600}
+  .lt-axis{display:flex;justify-content:space-between;margin-left:86px;margin-right:96px;font-size:.8rem;color:var(--muted)}
+  .tree{margin:14px 0 18px;text-align:center}
+  .tree .node{background:#fff;border:2px solid #bcdccf;border-radius:14px;padding:12px 16px;max-width:480px;margin:0 auto}
+  .tree .node span{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
+  .tree .node.casal{background:#f7ecd2;border-color:#d9b45c}
+  .tree .node.destaque{color:#fff}
+  .tree .node.destaque span{color:#f2f8f5}
+  .tree .node.destaque.verde{background:#14655e;border-color:#0e4f4a}
+  .tree .node.destaque.vermelho{background:#b04a3e;border-color:#8c372d}
+  .tree .node.destaque.azul{background:#1b4f7a;border-color:#123a5f}
+  .tree .arrow{color:#b98a2e;font-weight:700;font-size:.92rem;padding:6px 0}
+  .ramos{display:grid;grid-template-columns:1fr;gap:12px;max-width:640px;margin:0 auto}
+  @media (min-width:640px){.ramos{grid-template-columns:1fr 1fr}}
+  .ramo{border-radius:14px;padding:14px 16px;text-align:left;border:2px solid}
+  .ramo span{display:block;font-size:.88rem;font-weight:600;margin:2px 0 8px}
+  .ramo p{font-size:.95rem;margin:0}
+  .ramo.espanhol{background:#fbe9e5;border-color:#c65b4e;color:#5a241c}
+  .ramo.austriaco{background:#dcebf6;border-color:#1b4f7a;color:#123a5f}
+  .card.dark .timeline .year{flex:0 0 92px}
+
+  /* Esquemas dos impérios */
+  .imperios{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0}
+  @media (min-width:640px){.imperios{grid-template-columns:1fr 1fr 1fr}}
+  .imperio{border-radius:16px;padding:18px;border:2px solid}
+  .imperio .periodo{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .imperio .nome{font-size:1.35rem;font-weight:700;line-height:1.25;margin:4px 0 2px}
+  .imperio .datas{font-weight:600;margin-bottom:10px}
+  .imperio p{font-size:.98rem}
+  .imperio.i1{background:#dcefe6;border-color:#2e7d6b;color:#173f35}
+  .imperio.i2{background:#f7ecd2;border-color:#d9b45c;color:#5a4310}
+  .imperio.i3{background:#dcebf6;border-color:#1b4f7a;color:#123a5f}
+  .seta{text-align:center;font-weight:700;color:#b98a2e;font-size:1.3rem;margin:2px 0}
+  .fluxo{margin:14px 0}
+  .fluxo .passo{background:#fff;border:2px solid #bcdccf;border-radius:14px;padding:14px 16px;max-width:560px;margin:0 auto;text-align:center}
+  .fluxo .passo span{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
+  .fluxo .passo.destaque{background:#14655e;border-color:#0e4f4a;color:#fff}
+  .fluxo .passo.destaque span{color:#e6f2ee}
+  .fluxo .passo.alerta{background:#fbe9e5;border-color:#c65b4e;color:#5a241c}
+  .fluxo .passo.alerta span{color:#7a3a30}
+  .fluxo .arrow{color:#b98a2e;font-weight:700;font-size:.92rem;padding:6px 0;text-align:center}
+  .metades{display:grid;grid-template-columns:1fr;gap:12px;max-width:640px;margin:14px auto}
+  @media (min-width:640px){.metades{grid-template-columns:1fr 1fr}}
+  .metade{border-radius:14px;padding:14px 16px;border:2px solid}
+  .metade span{display:block;font-size:.88rem;font-weight:600;margin:2px 0 8px}
+  .metade p{font-size:.95rem;margin:0}
+  .metade.austriaca{background:#fbe9e5;border-color:#c65b4e;color:#5a241c}
+  .metade.hungara{background:#dcefe6;border-color:#2e7d6b;color:#173f35}
+  .povos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .povos span{background:var(--blue-soft);border:1px solid var(--blue);color:var(--navy);border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:600}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Os impérios</h1>
+  <p class="subtitle">Do Sacro Império Romano-Germânico à Áustria-Hungria: três impérios, uma família, mil anos — e Napoleão no meio</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história dos impérios</h2>
+    <div class="card chapter blue">
+      <h3>Três impérios, uma família só</h3>
+      <p class="meta">A explicação completa, para ouvir com calma no caminho · ~9 min 44</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/imperios-historia.mp3"></audio>
+      <p class="meta" style="margin-top:12px">🎵 A música desta história: <em>Danúbio Azul</em> Op. 314, de <strong>Johann Strauss II</strong> (1867) — a valsa vienense do ano em que nasceu a Áustria-Hungria. United States Marine Band, regência de Albert F. Schoepper, domínio público, via Wikimedia Commons.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="esquema">
+    <h2 id="esquema">🗺️ O esquema: três impérios, um depois do outro</h2>
+    <div class="card">
+      <p>A dúvida é comum: <strong>a Áustria-Hungria era o Sacro Império com outro nome?</strong> Não era. São <strong>três impérios diferentes</strong>, um depois do outro, com o imperador Habsburgo em Viena nos três — mas com mapas, regras e tamanhos muito diferentes.</p>
+      <div class="imperios">
+        <div class="imperio i1">
+          <div class="periodo">962–1806 · 844 anos</div>
+          <div class="nome">Sacro Império Romano-Germânico</div>
+          <div class="datas">Confederação de centenas de estados</div>
+          <p>Reinos, ducados, cidades livres e terras de bispos, cada um com o seu governante. No topo, o <strong>imperador eleito</strong> — quase sempre um Habsburgo, de Viena.</p>
+        </div>
+        <div class="imperio i2">
+          <div class="periodo">1804–1867</div>
+          <div class="nome">Império Austríaco</div>
+          <div class="datas">Um império só, governado de Viena</div>
+          <p>Depois de Napoleão, Francisco I guardou só as terras da família: Áustria, Boêmia, Hungria, Galícia, Croácia — e <strong>Milão e Verona</strong>, no norte da Itália.</p>
+        </div>
+        <div class="imperio i3">
+          <div class="periodo">1867–1918</div>
+          <div class="nome">Áustria-Hungria</div>
+          <div class="datas">Monarquia dupla: Viena + Budapeste</div>
+          <p>Duas metades com governos próprios e <strong>o mesmo imperador</strong>: Francisco José e a <strong>Sissi</strong>. Desfez-se na Primeira Guerra Mundial.</p>
+        </div>
+      </div>
+      <div class="ligacao">
+        <strong>⚡ A frase para guardar:</strong> o Sacro Império <strong>nunca virou</strong> a Áustria-Hungria. Ele <strong>acabou em 1806</strong>, dissolvido por pressão de Napoleão. A Áustria-Hungria só nasceu <strong>61 anos depois</strong>, em 1867.
+      </div>
+      <h3 style="margin-top:20px">A linha do tempo dos três impérios</h3>
+      <div class="linha-tempo" aria-label="Linha do tempo: Sacro Império 962 a 1806, Império Austríaco 1804 a 1867, Áustria-Hungria 1867 a 1918">
+        <div class="lt-row"><span class="lt-label">Sacro Império</span><span class="lt-track"><span class="lt-bar b1" style="left:0%;width:88%"></span></span><span class="lt-datas">962–1806</span></div>
+        <div class="lt-row"><span class="lt-label">Imp. Austríaco</span><span class="lt-track"><span class="lt-bar" style="left:88%;width:6.5%;background:#b98a2e"></span></span><span class="lt-datas">1804–1867</span></div>
+        <div class="lt-row"><span class="lt-label">Áustria-Hungria</span><span class="lt-track"><span class="lt-bar b3" style="left:94.5%;width:5.5%"></span></span><span class="lt-datas">1867–1918</span></div>
+        <div class="lt-axis"><span>962</span><span>1500</span><span>1806</span><span>1918</span></div>
+      </div>
+      <p>Reparem na escala: o Sacro Império durou <strong>844 anos</strong> — a Áustria-Hungria, só <strong>51</strong>. E reparem na sobreposição: o Império Austríaco foi criado em 1804, dois anos <em>antes</em> de o Sacro Império acabar. Já vão entender por quê.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sacro">
+    <h2 id="sacro">1 · O Sacro Império Romano-Germânico (962–1806)</h2>
+    <div class="card">
+      <span class="place-tag" style="background:var(--green);color:#fff">Séculos X–XVIII · A confederação</span>
+      <p>Comecemos pelo nome comprido, palavra por palavra:</p>
+      <ul>
+        <li><strong>Sacro</strong> — dizia-se sagrado, ligado à Igreja católica;</li>
+        <li><strong>Romano</strong> — dizia-se herdeiro do antigo Império Romano;</li>
+        <li><strong>Germânico</strong> — o coração dele eram as terras de língua alemã.</li>
+      </ul>
+      <p>Ele nasceu em <strong>962</strong>, quando <strong>Oto I</strong> foi coroado imperador em Roma, e durou mais de oito séculos.</p>
+      <div class="ligacao">
+        <strong>🔑 O detalhe essencial:</strong> o Sacro Império <strong>não era um país único</strong>, como a França ou a Espanha. Era uma <strong>confederação de centenas de estados</strong> — reinos, ducados, cidades livres e territórios de bispos — cada um com o seu governante, as suas leis e até as suas moedas.
+      </div>
+      <h3>Quem mandava, afinal?</h3>
+      <div class="fluxo">
+        <div class="passo destaque"><strong>👑 O imperador</strong><span>eleito pelos príncipes-eleitores · a partir de 1440, quase sempre um Habsburgo, em Viena</span></div>
+        <div class="arrow">↓ no papel, acima de todos os reis cristãos — na prática, cada um mandava na sua terra</div>
+        <div class="metades">
+          <div class="metade austriaca"><strong>Centenas de príncipes</strong><span>reinos, ducados, cidades livres, bispos</span><p>Cada estado com governante, leis e moedas próprias. O imperador pouco mandava neles.</p></div>
+          <div class="metade hungara"><strong>As terras da família</strong><span>Áustria · Boêmia · Hungria</span><p>Onde o imperador Habsburgo mandava de verdade: eram as terras herdadas da própria família.</p></div>
+        </div>
+      </div>
+      <p>Em teoria, o imperador estava <strong>acima de todos os reis cristãos</strong> — era o título mais alto da Europa. Na prática, o poder real dele estava nas terras da família.</p>
+      <div class="ligacao">
+        <strong>🇪🇸 E Felipe II estava abaixo do imperador?</strong> Quando Carlos V dividiu o império, o filho <strong>Felipe II</strong> ficou rei da Espanha e o irmão <strong>Fernando I</strong> ficou imperador em Viena. No papel, o imperador era o chefe nominal da cristandade. Na prática, Felipe era rei soberano da Espanha e do maior império colonial do mundo, com mais dinheiro e exércitos que o tio — <strong>não obedecia a Viena</strong>. Eram aliados da mesma família, cada um no seu ramo: Felipe em Madrid, Fernando em Viena.
+      </div>
+      <figure class="photo"><img src="img/imperios-sacro-1789.jpg" alt="Mapa do Sacro Império Romano-Germânico em 1789, um mosaico de centenas de estados coloridos" loading="lazy"><figcaption>O Sacro Império em <strong>1789</strong>, pouco antes do fim: reparem no mosaico de centenas de estados coloridos — não era um país, era uma confederação. Mapa baseado no <em>Historischer Weltatlas</em> de Putzger, via Wikimedia Commons.</figcaption></figure>
+      <p>Com os séculos, o império foi ficando cada vez mais fraco e dividido — sobretudo depois da <strong>Reforma protestante</strong> (século XVI), que partiu as terras alemãs entre católicos e protestantes. Era um gigante antigo, respeitado, mas quase sem força. E aí chegou Napoleão.</p>
+      <a class="link-btn" href="carlos.html">Ver a página dos três Carlos →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="napoleao">
+    <h2 id="napoleao">2 · Napoleão e o fim do Sacro Império (1804–1806)</h2>
+    <div class="card">
+      <span class="place-tag" style="background:#b98a2e;color:#fff">Napoleão Bonaparte · 1769–1821</span>
+      <figure class="photo portrait"><img src="img/imperios-napoleao-alpes.jpg" alt="Napoleão cruzando os Alpes a cavalo, pintura de Jacques-Louis David" loading="lazy"><figcaption><strong>Napoleão cruzando os Alpes</strong> (1800), na pintura famosa de Jacques-Louis David — propaganda: na realidade, ele atravessou a montanha numa mula, com mau tempo. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p><strong>Napoleão Bonaparte</strong> era um general nascido na Córsega que virou o governante da França depois da Revolução Francesa. Em <strong>1804</strong>, coroou-se <strong>imperador dos franceses</strong> — reparem: um segundo imperador na Europa, rival direto do Habsburgo de Viena. O sonho dele era dominar o continente inteiro, e o velho Sacro Império, fraco e dividido, estava bem no caminho.</p>
+      <h3>Como o Sacro Império acabou, passo a passo</h3>
+      <div class="fluxo">
+        <div class="passo"><strong>1804 — Francisco se protege</strong><span>prevendo o perigo, o imperador Francisco II cria um título novo só para as terras da família: <strong>imperador da Áustria</strong>, como Francisco I</span></div>
+        <div class="arrow">↓</div>
+        <div class="passo alerta"><strong>2 dez 1805 — Batalha de Austerlitz</strong><span>Napoleão derrota os exércitos da Áustria e da Rússia juntos, na atual Tchequia — a batalha mais famosa dele</span></div>
+        <div class="arrow">↓</div>
+        <div class="passo alerta"><strong>Jul 1806 — Confederação do Reno</strong><span>Napoleão junta vários estados alemães sob proteção da França e exige a renúncia do imperador</span></div>
+        <div class="arrow">↓</div>
+        <div class="passo destaque"><strong>6 ago 1806 — O fim</strong><span>Francisco abdica e dissolve o Sacro Império Romano-Germânico: 844 anos terminam com uma assinatura</span></div>
+        <div class="arrow">↓ mas ele continua imperador…</div>
+        <div class="passo"><strong>…do Império Austríaco</strong><span>o título que ele tinha criado em 1804, só para as terras Habsburgo, governadas de Viena</span></div>
+      </div>
+      <p>Napoleão ainda ocupou <strong>Viena duas vezes</strong> (1805 e 1809) e chegou a casar com uma arquiduquesa Habsburgo, <strong>Maria Luísa</strong>, filha do imperador — o conquistador queria entrar para a família mais antiga da Europa. Mas em <strong>1815</strong>, derrotado em <strong>Waterloo</strong>, foi exilado para sempre na ilha de Santa Helena. O <strong>Congresso de Viena</strong> redesenhou o mapa da Europa — mas o Sacro Império <strong>nunca voltou</strong>: as terras alemãs viraram uma confederação frouxa, e a Áustria seguiu como império próprio.</p>
+      <div class="ligacao">
+        <strong>🎼 Curiosidade da viagem:</strong> Beethoven, que vocês encontram em Viena, dedicou a <em>Sinfonia Heroica</em> (1804) a Napoleão, que ele admirava como herói da liberdade. Quando soube que Napoleão se coroou imperador, riscou a dedicatória com tanta força que rasgou o papel.
+      </div>
+      <a class="link-btn" href="beethoven.html">Ver a página do Beethoven →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="austriaco">
+    <h2 id="austriaco">3 · O Império Austríaco (1804–1867)</h2>
+    <div class="card">
+      <span class="place-tag" style="background:#b98a2e;color:#fff">Século XIX · Viena manda</span>
+      <p>O novo império era <strong>menor, mas muito mais unido</strong> que o Sacro Império: um só imperador, uma só capital, <strong>Viena</strong>, e as terras da família Habsburgo — Áustria, Boêmia, Hungria, Galícia, Croácia, Transilvânia e, no norte da Itália, a Lombardia-Veneza, com <strong>Milão e Verona</strong>, paradas da viagem de vocês.</p>
+      <figure class="photo"><img src="img/imperio-austriaco-1855.jpg" alt="Mapa do Império Austríaco em 1855, da Boêmia e Galícia à Hungria e ao norte da Itália" loading="lazy"><figcaption>O Império Austríaco em <strong>1855</strong>, um ano depois do casamento da Sissi: ia da Boêmia e da Galícia até a Hungria — e incluía <strong>Milão e Verona</strong>. Budapeste, Bratislava, Viena e Salzburgo estavam todas dentro dele. Mapa de 1855, domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Mas o século XIX foi de perdas:</p>
+      <ul>
+        <li><strong>1859</strong> — perde a <strong>Lombardia</strong>, com Milão, para a Itália que estava nascendo;</li>
+        <li><strong>1866</strong> — perde <strong>Veneza</strong>, com Verona, e é derrotado pela <strong>Prússia</strong>, que passa a mandar nas terras alemãs;</li>
+        <li>e a <strong>Hungria</strong>, a maior parte do império, exigia mais autonomia havia anos.</li>
+      </ul>
+      <p>A solução de Francisco José foi dividir para não perder: em <strong>1867</strong>, o império virou uma <strong>monarquia dupla</strong>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="austro-hungaro">
+    <h2 id="austro-hungaro">4 · A Áustria-Hungria da Sissi (1867–1918)</h2>
+    <div class="card">
+      <span class="place-tag" style="background:var(--blue-deep);color:#fff">1867 · A monarquia dupla</span>
+      <p>Em <strong>1867</strong>, Francisco José e a <strong>Sissi</strong> foram coroados <strong>rei e rainha da Hungria em Budapeste</strong> — e nasceu a <strong>Áustria-Hungria</strong>: duas metades, dois governos, dois parlamentos, e <strong>o mesmo imperador</strong> no topo. Exército, moeda e política externa eram comuns; o resto, cada metade decidia.</p>
+      <div class="metades">
+        <div class="metade austriaca">
+          <strong>🇦🇹 Metade austríaca</strong>
+          <span>capital: Viena</span>
+          <p>Áustria, Salzburgo, Boêmia (Praga), Galícia, Dalmácia. É a Viena de Strauss, de Klimt e de Freud.</p>
+        </div>
+        <div class="metade hungara">
+          <strong>🇭🇺 Metade húngara</strong>
+          <span>capital: Budapeste</span>
+          <p>Hungria, Bratislava, Transilvânia, Croácia. Era a Hungria que adorava a Sissi — e onde ela passava meses.</p>
+        </div>
+      </div>
+      <figure class="photo"><img src="img/austria-hungria-1899.jpg" alt="Mapa da Áustria-Hungria em 1899, um dos maiores países da Europa" loading="lazy"><figcaption>A Áustria-Hungria em <strong>1899</strong>, um ano depois da morte da Sissi: um dos maiores países da Europa, já sem Milão nem Verona. Mapa: Henry D. Lange, 1899, domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Era um império enorme e culto — mais de <strong>50 milhões de habitantes</strong> — mas também uma <strong>panela de pressão</strong>: dezenas de povos e línguas, cada um querendo mais direitos, ou até a independência.</p>
+      <div class="povos" aria-label="Povos da Áustria-Hungria">
+        <span>alemães</span><span>húngaros</span><span>tchecos</span><span>eslovacos</span><span>poloneses</span><span>croatas</span><span>romenos</span><span>italianos</span><span>eslovenos</span><span>ucranianos</span><span>judeus</span><span>e muitos outros</span>
+      </div>
+      <a class="link-btn" href="sissi.html">Ver a página da Sissi →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="fim">
+    <h2 id="fim">5 · O fim: a Primeira Guerra Mundial (1914–1918)</h2>
+    <div class="card">
+      <span class="place-tag" style="background:#b04a3e;color:#fff">1914–1918 · O império se parte</span>
+      <p>A explosão veio em <strong>1914</strong>: o herdeiro do trono, o arquiduque <strong>Francisco Ferdinando</strong>, sobrinho de Francisco José, foi assassinado em <strong>Sarajevo</strong>, na Bósnia, que a Áustria-Hungria tinha anexado em 1908. Um mês depois, a Áustria-Hungria declarou guerra à Sérvia — e as alianças militares puxaram a Europa inteira para a <strong>Primeira Guerra Mundial</strong>.</p>
+      <div class="fluxo">
+        <div class="passo alerta"><strong>28 jun 1914 — Sarajevo</strong><span>assassinato do arquiduque Francisco Ferdinando, herdeiro do trono</span></div>
+        <div class="arrow">↓ um mês depois</div>
+        <div class="passo alerta"><strong>Jul 1914 — A guerra começa</strong><span>Áustria-Hungria × Sérvia vira a Primeira Guerra Mundial, com a Europa inteira</span></div>
+        <div class="arrow">↓</div>
+        <div class="passo"><strong>1916 — Morre Francisco José</strong><span>depois de 68 anos de reinado; sobe o sobrinho-neto, <strong>Carlos I</strong> — outro Carlos!</span></div>
+        <div class="arrow">↓</div>
+        <div class="passo alerta"><strong>Out–nov 1918 — Os povos saem</strong><span>tchecos e eslovacos, poloneses, croatas, eslovenos e húngaros declaram independência, um atrás do outro</span></div>
+        <div class="arrow">↓</div>
+        <div class="passo destaque"><strong>11–13 nov 1918 — O fim</strong><span>Carlos I renuncia a governar a Áustria (11 nov) e a Hungria (13 nov): o império deixa de existir</span></div>
+      </div>
+      <figure class="photo portrait"><img src="img/imperios-carlos-i-1917.jpg" alt="Retrato fotográfico do imperador Carlos I da Áustria, em 1917" loading="lazy"><figcaption><strong>Carlos I</strong> (1887–1922), o último imperador, fotografado em <strong>1917</strong>. Tentou secretamente negociar a paz, mas a guerra já estava perdida. Foto: Hermann Clemens Kosel, Biblioteca Nacional da Áustria (Wikimedia Commons).</figcaption></figure>
+      <p><strong>Carlos I</strong> — reparem, o quarto Carlos desta viagem — tentou secretamente negociar a paz em 1917, mas já era tarde: fome nas cidades, exército desmoronando e os povos saindo um a um. O império partiu-se em vários países: <strong>Áustria, Hungria, Tchecoslováquia, Polônia e Iugoslávia</strong>, com pedaços para a Itália e a Romênia. Carlos I foi exilado e morreu em <strong>1922</strong>, na ilha da <strong>Madeira</strong>, em Portugal, com apenas 34 anos.</p>
+      <div class="ligacao">
+        <strong>🗺️ É por isso que vocês cruzam tantas fronteiras:</strong> Budapeste, Bratislava, Viena, Salzburgo, Verona e Milão já foram todas cidades do mesmo império. Hoje, cada uma está num país — ou numa região — diferente.
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="resumo">
+    <h2 id="resumo">Para não confundir mais</h2>
+    <div class="card dark">
+      <h3>Os três impérios em três frases</h3>
+      <ul class="timeline">
+        <li><span class="year">962–1806</span><span class="what"><strong>Sacro Império Romano-Germânico.</strong> Confederação enorme e dividida de centenas de estados; imperador Habsburgo em Viena. Dissolvido por pressão de <strong>Napoleão</strong>.</span></li>
+        <li><span class="year">1804–1867</span><span class="what"><strong>Império Austríaco.</strong> Menor e unido, governado de Viena, ainda com Milão e Verona — perdidas para a Itália em 1859 e 1866.</span></li>
+        <li><span class="year">1867–1918</span><span class="what"><strong>Áustria-Hungria.</strong> Monarquia dupla da Sissi: Viena + Budapeste, o mesmo imperador. Desfeita pela <strong>Primeira Guerra Mundial</strong>; último imperador, Carlos I.</span></li>
+      </ul>
+      <p style="margin-top:14px"><strong>E a resposta à pergunta inicial:</strong> a Áustria-Hungria nunca foi o Sacro Império com outro nome. Entre um e outro houve Napoleão, um império austríaco inteiro e 61 anos de história.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">Onde os impérios aparecem na viagem</h2>
+    <div class="card blue">
+      <span class="place-tag">Viena · Hofburg e Schönbrunn</span>
+      <h3>A capital dos três impérios</h3>
+      <p>O <strong>Hofburg</strong> foi a residência dos imperadores do Sacro Império, do Império Austríaco e da Áustria-Hungria. Na Cripta dos Capuchinhos estão enterrados Francisco José, a Sissi e Carlos I — o fim da história, numa sala só.</p>
+      <a class="link-btn" href="viena.html">Pontos importantes de Viena →</a>
+    </div>
+    <div class="card green">
+      <span class="place-tag">Budapeste · Parlamento</span>
+      <h3>A outra capital</h3>
+      <p>O <strong>Parlamento de Budapeste</strong>, onde vocês têm visita marcada, é o símbolo da metade húngara depois de 1867: enorme de propósito, para mostrar que Budapeste era capital também.</p>
+      <a class="link-btn" href="budapeste.html">Pontos importantes de Budapeste →</a>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Bratislava · Salzburgo · Verona · Milão</span>
+      <h3>Cidades que mudaram de império</h3>
+      <p><strong>Bratislava</strong> foi capital da Hungria e coroou Maria Teresa; <strong>Salzburgo</strong> era um principado de arcebispos dentro do Sacro Império; <strong>Verona e Milão</strong> foram austríacas até 1866 e 1859. Cada uma carrega um pedaço desta página.</p>
+      <a class="link-btn" href="bratislava.html">Pontos importantes de Bratislava →</a>
+      <a class="link-btn" href="salzburgo.html">Pontos importantes de Salzburgo →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz dos impérios</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Respondam às 21 perguntas sobre os três impérios — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="carlos.html">← Os três Carlos</a> · <a href="sissi.html">A Sissi →</a> · <a href="ligacoes.html">Como essas histórias se ligam</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+var questions = [
+    { q:"A Áustria-Hungria era o Sacro Império com outro nome?", options:["Sim, só mudou o nome","Não: são impérios diferentes, um depois do outro","Sim, mas só a partir de 1867","Ninguém sabe"], answer:1, note:"O Sacro Império acabou em 1806; a Áustria-Hungria só nasceu em 1867, 61 anos depois." },
+    { q:"Em que ano nasceu o Sacro Império Romano-Germânico?", options:["800","962","1440","1804"], answer:1, note:"Em 962, quando Oto I foi coroado imperador em Roma." },
+    { q:"O que significa o “germânico” do nome?", options:["Que era governado de Berlim","Que o coração dele eram as terras de língua alemã","Que era protestante","Que não tinha imperador"], answer:1, note:"Sacro, ligado à Igreja; romano, herdeiro de Roma; germânico, de coração alemão." },
+    { q:"O Sacro Império era um país único, como a França?", options:["Sim, bem centralizado","Não: era uma confederação de centenas de estados","Era uma república","Era uma colônia da Espanha"], answer:1, note:"Reinos, ducados, cidades livres e terras de bispos, cada um com governante e leis próprias." },
+    { q:"Quem elegia o imperador do Sacro Império?", options:["O povo, em votação","Um grupo de príncipes-eleitores","O papa, sozinho","O rei da França"], answer:1, note:"E a partir de 1440, o eleito foi quase sempre um Habsburgo, de Viena." },
+    { q:"Onde o imperador Habsburgo mandava de verdade?", options:["Em toda a Europa","Nas terras da própria família: Áustria, Boêmia e Hungria","Só em Roma","Na Espanha"], answer:1, note:"No papel ele estava acima dos reis; na prática, mandava nas terras da família." },
+    { q:"Felipe II da Espanha obedecia ao imperador Fernando I?", options:["Sim, era um vassalo","Não: era rei soberano e mais poderoso que o tio","Só aos domingos","Obedecia ao papa"], answer:1, note:"Eram aliados da mesma família: Felipe em Madrid, Fernando em Viena." },
+    { q:"Quem foi Napoleão Bonaparte?", options:["Um rei Habsburgo","Um general da Córsega que virou imperador dos franceses","Um príncipe-eleitor","O último imperador austríaco"], answer:1, note:"Coroou-se imperador dos franceses em 1804, rival do Habsburgo de Viena." },
+    { q:"Que batalha famosa Napoleão venceu em dezembro de 1805?", options:["Waterloo","Austerlitz","Lepanto","Trafalgar"], answer:1, note:"Austerlitz, na atual Tchequia, contra Áustria e Rússia juntas." },
+    { q:"Em que ano o Sacro Império foi dissolvido?", options:["1789","1804","1806","1815"], answer:2, note:"Em 6 de agosto de 1806, por pressão de Napoleão, depois de 844 anos." },
+    { q:"Como Francisco continuou imperador depois de 1806?", options:["Fugiu para a Espanha","Já tinha criado, em 1804, o título de imperador da Áustria","Napoleão o coroou de novo","Virou rei da Hungria apenas"], answer:1, note:"O Império Austríaco foi a proteção que ele preparou dois anos antes." },
+    { q:"Com quem Napoleão se casou, para entrar na família Habsburgo?", options:["Com a Sissi","Com Maria Luísa, filha do imperador Francisco","Com Maria Teresa","Com Joana, a Louca"], answer:1, note:"Maria Luísa, arquiduquesa austríaca, em 1810." },
+    { q:"Onde Napoleão foi derrotado de vez, em 1815?", options:["Austerlitz","Waterloo","Sarajevo","Leipzig apenas"], answer:1, note:"Waterloo; depois foi exilado para sempre em Santa Helena." },
+    { q:"O Sacro Império voltou depois da queda de Napoleão?", options:["Sim, igualzinho","Não: nunca voltou","Voltou só na Áustria","Voltou em 1867"], answer:1, note:"As terras alemãs viraram uma confederação frouxa; a Áustria seguiu império próprio." },
+    { q:"Que cidades da viagem o Império Austríaco perdeu para a Itália?", options:["Viena e Salzburgo","Milão (1859) e Verona (1866)","Budapeste e Bratislava","Madrid e Toledo"], answer:1, note:"A Lombardia em 1859 e Veneza, com Verona, em 1866." },
+    { q:"Em que ano nasceu a Áustria-Hungria?", options:["1806","1848","1867","1914"], answer:2, note:"1867, o ano da coroação de Francisco José e da Sissi em Budapeste — e do Danúbio Azul." },
+    { q:"O que era a monarquia dupla?", options:["Dois imperadores rivais","Duas metades com governos próprios e o mesmo imperador","Um império com duas moedas de ouro","Áustria e Prússia juntas"], answer:1, note:"Metade austríaca, de Viena; metade húngara, de Budapeste. Exército, moeda e política externa comuns." },
+    { q:"Bratislava ficava em qual metade da Áustria-Hungria?", options:["Na austríaca","Na húngara","Fora do império","Na metade italiana"], answer:1, note:"Na húngara, com Budapeste, a Transilvânia e a Croácia." },
+    { q:"Que assassinato, em 1914, acendeu a Primeira Guerra Mundial?", options:["O da Sissi","O do arquiduque Francisco Ferdinando, em Sarajevo","O de Francisco José","O de Carlos I"], answer:1, note:"O herdeiro do trono, assassinado em Sarajevo, na Bósnia anexada." },
+    { q:"Quem foi o último imperador da Áustria-Hungria?", options:["Francisco José","Carlos I","Napoleão","Carlos VI"], answer:1, note:"Carlos I, sobrinho-neto de Francisco José, que renunciou em novembro de 1918 e morreu exilado na Madeira." },
+    { q:"Qual é a música de fundo do áudio desta página?", options:["Sarabande, de Handel","Danúbio Azul, de Johann Strauss II","Aragón, de Albéniz","Eine kleine Nachtmusik, de Mozart"], answer:1, note:"A valsa de 1867, o ano do nascimento da Áustria-Hungria." }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já atravessam mil anos de impérios de olhos fechados. 👑';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Viena, Budapeste e Bratislava vão ganhar outra camada agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam o esquema dos três impérios e tentem outra vez.';
+    } else {
+      msg = 'Três impérios em mil anos confundem mesmo! Releiam o esquema com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
