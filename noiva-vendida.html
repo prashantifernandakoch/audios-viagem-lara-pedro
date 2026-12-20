@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Noiva Vendida — a ópera de 11 de janeiro em Viena</title>
+<meta name="description" content="A história completa de A Noiva Vendida, de Smetana: os três atos, os personagens, o truque do contrato e curiosidades, para a noite de 11 de janeiro na Ópera Estatal de Viena.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:var(--teal);
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+
+  /* Modelo aprovado 20 dez 2026: verde + azul + dourado, cores lisas, sem degradê */
+  :root{
+    --navy:#123a5f; --blue-deep:#1b4f7a; --blue:#2f6f9f; --blue-soft:#dcebf6;
+    --gold:#b98a2e; --gold-bright:#d9b45c; --gold-soft:#f7ecd2; --gold-pale:#fff8e8;
+    --teal-dark:#0e4f4a; --teal:#14655e; --green:#2e7d6b; --green-soft:#dcefe6;
+    --beige:#edf3f1; --beige-card:#ffffff; --card:#ffffff; --ink:#20302e; --muted:#52665f;
+  }
+  body{background:#e9f1ee}
+  header{background:#14655e;border-bottom:6px solid var(--gold-bright);box-shadow:0 10px 28px rgba(14,79,74,.25)}
+  header .eyebrow,.eyebrow{color:#f3d98b}
+  header .subtitle,.subtitle{color:#e3eef7}
+  h2{color:var(--teal-dark)}
+  h2::after{content:"";display:block;width:64px;height:4px;border-radius:999px;background:var(--gold-bright);margin-top:8px}
+  .card{border:1px solid #d5e4dc;box-shadow:0 3px 14px rgba(14,79,74,.09)}
+  .card.dark{background:#14655e;color:#f4f8fc;border-color:#0e4f4a}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft);border-color:#bcdccf}
+  .card.dark h3{color:#f3d98b}
+  .dark .place-tag{background:rgba(217,180,92,.22);color:#ffe9b8}
+  .blue .place-tag{background:var(--blue-deep);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .tag,.plan .tag{background:var(--green);color:#fff}
+  .btn,.link-btn,.cross-btn,.hear-btn,.links a,.duo a{background:var(--blue-deep);color:#fff!important;border:2px solid var(--gold-bright)}
+  .btn:active,.link-btn:active,.cross-btn:active,.hear-btn:active{background:var(--navy)}
+  .duo a span{color:#dcebf6}.duo a.current{background:#14655e}
+  section.audio-top .card{border:3px solid var(--gold-bright);box-shadow:0 8px 24px rgba(185,138,46,.22)}
+  .quiz-bar{background:var(--blue-soft)} .quiz-bar>div{background:var(--gold-bright)}
+  .quiz-option,.number-btn{background:var(--blue-soft);border-color:var(--blue);color:var(--ink)}
+  input,select,textarea{background:var(--blue-soft);border:2px solid var(--blue);color:var(--ink)}
+  .quiz-option.correct{background:#e2f0e4;border-color:#2e7d5b}
+  .quiz-feedback{background:var(--gold-pale);border:1px solid #e8d5a8}
+  .quiz-result .score{color:var(--teal-dark)}
+  .path{border-left-color:var(--gold-bright)} .dot{background:var(--gold-bright);border-color:#fff} .arrow{color:var(--gold)}
+  ul.audios li{border-bottom-color:#d7e4ef}
+  details summary,h3 a{color:var(--teal-dark)}
+  .back,.back a,footer a{color:var(--teal)}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffe9b8}
+  figure.photo img{border:3px solid #fff;outline:1px solid #d7e4ef}
+  .ev:before{background:var(--gold-bright)} .ev.blue:before{background:var(--blue)} .ev .yr{color:var(--gold)}
+  .connection{background:var(--gold-pale);border-color:#e8d5a8}
+  .grid .cell,.cal{background:var(--blue-soft)}
+  .card.blue .step .num{background:var(--blue-deep);color:#fff}
+
+  /* Esquemas dos três Carlos — cores lisas, sem degradê */
+  .tres{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0}
+  @media (min-width:640px){.tres{grid-template-columns:1fr 1fr 1fr}}
+  .carlos{border-radius:16px;padding:18px;border:2px solid}
+  .carlos .seculo{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .carlos .nome{font-size:1.7rem;font-weight:700;line-height:1.2;margin:4px 0 2px}
+  .carlos .datas{font-weight:600;margin-bottom:10px}
+  .carlos p{font-size:.98rem}
+  .carlos.c1{background:#dcefe6;border-color:#2e7d6b;color:#173f35}
+  .carlos.c2{background:#fbe9e5;border-color:#c65b4e;color:#5a241c}
+  .carlos.c3{background:#dcebf6;border-color:#1b4f7a;color:#123a5f}
+  .ligacao{background:#f7ecd2;border:2px solid #d9b45c;border-radius:16px;padding:16px 18px;margin:6px 0 4px}
+  .linha-tempo{margin:14px 0 18px}
+  .lt-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .lt-label{flex:0 0 76px;font-weight:700;font-size:.95rem}
+  .lt-track{position:relative;flex:1;height:18px;background:#eef3f1;border-radius:999px}
+  .lt-bar{position:absolute;top:0;height:18px;border-radius:999px}
+  .lt-bar.b1{background:#2e7d6b}.lt-bar.b2{background:#c65b4e}.lt-bar.b3{background:#1b4f7a}
+  .lt-datas{flex:0 0 86px;font-size:.88rem;color:var(--muted);font-weight:600}
+  .lt-axis{display:flex;justify-content:space-between;margin-left:86px;margin-right:96px;font-size:.8rem;color:var(--muted)}
+  .tree{margin:14px 0 18px;text-align:center}
+  .tree .node{background:#fff;border:2px solid #bcdccf;border-radius:14px;padding:12px 16px;max-width:480px;margin:0 auto}
+  .tree .node span{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
+  .tree .node.casal{background:#f7ecd2;border-color:#d9b45c}
+  .tree .node.destaque{color:#fff}
+  .tree .node.destaque span{color:#f2f8f5}
+  .tree .node.destaque.verde{background:#14655e;border-color:#0e4f4a}
+  .tree .node.destaque.vermelho{background:#b04a3e;border-color:#8c372d}
+  .tree .node.destaque.azul{background:#1b4f7a;border-color:#123a5f}
+  .tree .arrow{color:#b98a2e;font-weight:700;font-size:.92rem;padding:6px 0}
+  .ramos{display:grid;grid-template-columns:1fr;gap:12px;max-width:640px;margin:0 auto}
+  @media (min-width:640px){.ramos{grid-template-columns:1fr 1fr}}
+  .ramo{border-radius:14px;padding:14px 16px;text-align:left;border:2px solid}
+  .ramo span{display:block;font-size:.88rem;font-weight:600;margin:2px 0 8px}
+  .ramo p{font-size:.95rem;margin:0}
+  .ramo.espanhol{background:#fbe9e5;border-color:#c65b4e;color:#5a241c}
+  .ramo.austriaco{background:#dcebf6;border-color:#1b4f7a;color:#123a5f}
+  .card.dark .timeline .year{flex:0 0 92px}
+
+.tres{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0}
+@media(min-width:640px){.tres{grid-template-columns:1fr 1fr 1fr}}
+.ato{border-radius:16px;padding:18px;border:2px solid}
+.ato .seculo{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.ato .nome{font-size:1.55rem;font-weight:700;line-height:1.2;margin:4px 0}
+.ato.a1{background:#dcefe6;border-color:#2e7d6b;color:#173f35}
+.ato.a2{background:#f7ecd2;border-color:#d9b45c;color:#5a4510}
+.ato.a3{background:#dcebf6;border-color:#1b4f7a;color:#123a5f}
+.ligacao{background:#f7ecd2;border:2px solid #d9b45c;border-radius:16px;padding:16px 18px;margin:6px 0 4px}
+.quem{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.quem{grid-template-columns:1fr 1fr}}
+.pessoa{background:#fff;border:2px solid #bcdccf;border-radius:14px;padding:14px 16px}
+.pessoa b{font-size:1.08rem}.pessoa span{display:block;color:var(--muted);font-size:.9rem;font-weight:600;margin:2px 0 6px}
+.pessoa p{font-size:.96rem;margin:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Página escondida da viagem · Viena, 11 de janeiro, 19h</div>
+  <h1>🎭 A Noiva Vendida</h1>
+  <p class="subtitle">A ópera cômica de Bedřich Smetana explicada todinha — para vocês entrarem na Ópera Estatal de Viena já sabendo quem engana quem</p>
+</header>
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca">
+    <h2 id="ouca">🎧 Ouça a história da ópera</h2>
+    <div class="card chapter blue">
+      <h3>Do contrato de casamento ao urso dançante</h3>
+      <p class="meta">A explicação completa, para ouvir antes da noite de ópera · <span id="dur">~10 min</span></p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/noiva-vendida-historia.mp3"></audio>
+      <p class="meta" style="margin-top:12px">🎵 A música de fundo desta história: <em>Dança Eslava nº 2</em> (1886), de <strong>Antonín Dvořák</strong> — o herdeiro tcheco de Smetana. Gravação dos Strolling Strings da Força Aérea dos Estados Unidos, domínio público, via Wikimedia Commons.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="noite">
+    <h2 id="noite">1 · A noite de vocês</h2>
+    <div class="card">
+      <figure class="photo"><img src="img/mozart-opera-viena.jpg" alt="A Ópera Estatal de Viena" loading="lazy"><figcaption>A Ópera Estatal de Viena, na Ringstrasse, inaugurada em 1869. É aqui, em 11 de janeiro às 19h, que vocês assistem a <em>A Noiva Vendida</em>.</figcaption></figure>
+      <p>Lara, Pedro Henrique: no dia <strong>11 de janeiro, às 19h</strong>, vocês têm noite de ópera na <strong>Ópera Estatal de Viena</strong> — um dos teatros de ópera mais famosos do mundo. A obra é <strong><em>A Noiva Vendida</em></strong>, do compositor tcheco <strong>Bedřich Smetana</strong> (1824–1884). Em tcheco chama-se <em>Prodaná nevěsta</em>; em alemão, <em>Die verkaufte Braut</em> — e é <strong>em alemão</strong> que Viena a canta, numa versão nova do texto, feita para ficar mais perto da poesia simples do original. A récita dura cerca de <strong>três horas e um quarto, com um intervalo</strong>, e termina por volta das 22h15.</p>
+      <p>Não se preocupem com a língua: esta página conta a história inteira, ato por ato, para vocês acompanharem tudo pelo palco — quem entra, quem sai, quem está mentindo e por que a aldeia inteira está rindo. É uma comédia: ninguém morre, ninguém fica louco de amor. No fim, todo mundo dança.</p>
+      <div class="ligacao"><strong>🎯 A história em uma frase:</strong> numa aldeia da Boêmia em dia de festa, uma moça prometida em casamento ao filho de um fazendeiro rico, para pagar uma dívida do pai, luta para casar com quem ama — e o namorado dela, que todos acham um pobretão, resolve tudo com um truque de contrato digno de advogado.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="esquema">
+    <h2 id="esquema">2 · O esquema: três atos, três confusões</h2>
+    <div class="card">
+      <div class="tres">
+        <div class="ato a1"><div class="seculo">Ato I · A promessa</div><div class="nome">A noiva prometida</div><p>Mařenka ama Jeník, mas os pais querem casá-la com Vašek, filho do rico Mícha, para cancelar uma dívida. O casamenteiro Kecal chega para fechar o negócio. Mařenka diz não.</p></div>
+        <div class="ato a2"><div class="seculo">Ato II · O truque</div><div class="nome">A noiva “vendida”</div><p>Mařenka espanta Vašek falando mal de si mesma, sem ele saber quem ela é. E Jeník “vende” a noiva a Kecal por 300 florins — com uma condição esperta escondida no contrato.</p></div>
+        <div class="ato a3"><div class="seculo">Ato III · A revelação</div><div class="nome">O filho escondido</div><p>Chega um circo ambulante, Vašek vira urso dançante, e Jeník revela quem realmente é: o filho mais velho do próprio Mícha. O contrato, lido ao pé da letra, entrega a noiva a ele.</p></div>
+      </div>
+      <p>Guardem a pergunta que move a ópera inteira: <strong>quem é Jeník, afinal?</strong> Ele aparece como um rapaz pobre, trabalhador de fazenda, que fugiu de casa por causa da madrasta. A resposta só vem nos últimos minutos — e é ela que desfaz o nó.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="quem">
+    <h2 id="quem">3 · Quem é quem</h2>
+    <div class="card">
+      <div class="quem">
+        <div class="pessoa"><b>💃 Mařenka</b><span>soprano · a noiva</span><p>Moça da aldeia, apaixonada por Jeník. Não é uma heroína que espera ser salva: ela mesma arma o plano para espantar o noivo imposto.</p></div>
+        <div class="pessoa"><b>🧑‍🌾 Jeník</b><span>tenor · o namorado</span><p>Rapaz pobre que trabalha numa fazenda vizinha. Calmo, esperto e dono do segredo que resolve a história.</p></div>
+        <div class="pessoa"><b>🤝 Kecal</b><span>baixo · o casamenteiro</span><p>O vilão cômico: arranja casamentos por comissão e fala sem parar. Acha-se o mais esperto da aldeia — e é o mais enganado.</p></div>
+        <div class="pessoa"><b>😬 Vašek</b><span>tenor · o noivo imposto</span><p>Filho mais novo do rico Mícha. Tímido, gagueja, tem medo da mãe e da noiva que nunca viu. No fundo, também é vítima do arranjo.</p></div>
+        <div class="pessoa"><b>👨‍👩‍👧 Krušina e Ludmila</b><span>barítono e soprano · os pais dela</span><p>Camponeses endividados com Mícha. Querem o casamento porque ele apaga a dívida — mas amam a filha, e isso pesa no fim.</p></div>
+        <div class="pessoa"><b>💰 Tobiáš Mícha e Háta</b><span>baixo e mezzo-soprano · os pais dele</span><p>O fazendeiro rico e a esposa. Háta é a madrasta de quem Jeník fugiu anos atrás. Mícha tem dois filhos — e quase ninguém na aldeia viu os dois.</p></div>
+        <div class="pessoa"><b>🎪 O diretor do circo e Esmeralda</b><span>tenor e soprano · os comediantes</span><p>A trupe ambulante do terceiro ato, com dançarina, acrobatas e um urso que precisa de substituto.</p></div>
+        <div class="pessoa"><b>🎉 O coro</b><span>a aldeia inteira</span><p>Vizinhos em festa do padroeiro: cantam, dançam polca, bebem cerveja e comentam tudo. Nesta ópera, a aldeia é um personagem.</p></div>
+      </div>
+      <p><strong>Para não confundir os nomes em alemão:</strong> na versão cantada em Viena, Jeník pode aparecer como <strong>Hans</strong>, Mařenka como <strong>Marie</strong>, Vašek como <strong>Wenzel</strong> e Kecal como <strong>Kezal</strong>. É a mesma gente, com nomes traduzidos.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ato1">
+    <h2 id="ato1">4 · Ato I — A promessa</h2>
+    <div class="card green">
+      <span class="place-tag">Aldeia da Boêmia · festa do padroeiro</span>
+      <p>A ópera abre com uma das aberturas mais alegres do repertório: as cordas correm em fuga, uma atrás da outra, como se a aldeia inteira estivesse falando ao mesmo tempo. Quando a cortina sobe, é dia de festa — o coro canta a primavera, a juventude e o amor, e todos dançam uma <strong>polca</strong>. Todos, menos uma pessoa: <strong>Mařenka</strong> está triste no meio da festa.</p>
+      <p>Ela conta a <strong>Jeník</strong>, seu namorado, o motivo: os pais dela estão para casá-la com um rapaz que ela nunca viu. Anos atrás, o pai, <strong>Krušina</strong>, contraiu uma dívida com o fazendeiro rico <strong>Tobiáš Mícha</strong>. Para saldá-la, prometeu a mão da filha a um filho de Mícha. Jeník consola Mařenka e jura fidelidade — mas reparem: ele conta que também teve de fugir de casa, expulso pela madrasta, e que nem sabe mais da família. Ele está contando a verdade… só não está contando <em>toda</em> a verdade.</p>
+      <p>Entram os pais de Mařenka com <strong>Kecal</strong>, o casamenteiro, que vem fechar o contrato. Krušina pergunta pelo noivo — ouviu dizer que Mícha tem <strong>dois filhos</strong>, mas nunca viu nenhum dos dois. Kecal desconversa: o mais velho, diz ele, é um vagabundo de quem ninguém sabe o paradeiro; o noivo certo é o mais novo, <strong>Vašek</strong>, um rapaz “perfeito” — e Kecal canta um elogio tão exagerado que já desconfiamos. Mařenka, chamada a aceitar, responde com um dueto delicioso e firme: ela já tem um noivo, e é Jeník. Kecal, vendo sua comissão escapar, decide ir à taberna “conversar” com o rapaz. O ato termina com a aldeia dançando — e o casamenteiro tramando.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ato2">
+    <h2 id="ato2">5 · Ato II — O truque</h2>
+    <div class="card">
+      <span class="place-tag" style="background:var(--blue-deep);color:#fff">A taberna da aldeia</span>
+      <p>O segundo ato começa na taberna, com os homens brindando: o coro celebra a <strong>cerveja</strong>, Jeník celebra o <strong>amor</strong> e Kecal, sozinho, celebra o <strong>dinheiro</strong>. Três filosofias de vida em três minutos de música — guardem essa cena, é a ópera inteira em miniatura. Depois vem o <strong>furiant</strong>, dança tcheca de ritmos cruzados, pura energia.</p>
+      <p>Então aparece, enfim, <strong>Vašek</strong>: tímido, gaguejando, apavorado porque a mãe quer casá-lo com uma desconhecida. Mařenka o reconhece na hora — mas ele não sabe quem ela é. E ela aproveita: apresenta-se como uma moça da aldeia e pinta “a tal Mařenka” como uma criatura terrível, mandona, que vai fazer da vida dele um inferno. Em compensação, insinua que há outra moça, doce e apaixonada por ele… ela mesma, claro. Vašek, aliviado e encantado, jura que jamais casará com a tal Mařenka. <strong>Um noivo a menos</strong> — e ele nem percebeu o que aconteceu.</p>
+      <p>Enquanto isso, Kecal aborda Jeník com uma proposta: desistir de Mařenka em troca de dinheiro — e ainda arranja outra noiva rica para ele. Jeník finge pensar, recusa, negocia… e o preço sobe: 100, 200, <strong>300 florins</strong>. A aldeia ouve, horrorizada: Jeník vendeu a noiva! Mas reparem na condição que ele exige, escrita no contrato diante de testemunhas: <strong>Mařenka só poderá casar com um filho de Tobiáš Mícha</strong> — e a dívida do pai dela fica cancelada. Kecal assina rindo, certo de que “filho de Mícha” só pode ser Vašek. Jeník guarda o dinheiro e o segredo. O ato termina com Mařenka sabendo da “venda” — e o coração partido.</p>
+      <div class="ligacao"><strong>📜 O truque, explicado:</strong> Jeník não vendeu Mařenka a Vašek. Ele vendeu o direito de casar com ela <em>exclusivamente a um filho de Mícha</em>. Se existir outro filho de Mícha… o contrato entrega a noiva a ele. E existe.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ato3">
+    <h2 id="ato3">6 · Ato III — A revelação</h2>
+    <div class="card blue">
+      <span class="place-tag">A praça da aldeia · chega o circo</span>
+      <p>Vašek está sozinho, ainda assustado com a “terrível Mařenka”, quando entra a salvação disfarçada de confusão: uma <strong>trupe de comediantes ambulantes</strong>, com diretor falastrão, a dançarina <strong>Esmeralda</strong> e números de circo. O urso dançante da trupe não pode se apresentar — e Esmeralda, com um sorriso, convence Vašek a vestir a pele do urso e dançar no lugar dele. Vašek, que tinha medo de tudo, descobre que adora ser o centro das atenções. Dança-se a <strong>skočná</strong>, a dança saltitante, e a aldeia inteira assiste.</p>
+      <p>Mařenka, magoada com a “venda”, canta a ária mais triste da ópera — é o único momento de verdadeira dor numa comédia, e vale prestar atenção: Smetana mostra que, por trás da brincadeira, há uma moça que se sente traída por quem ama. Os pais e Kecal pressionam: ela aceita, enfim, casar com Vašek? Desesperada, ela diz que sim — qualquer coisa, menos Jeník, o “vendedor de noivas”.</p>
+      <p>É então que Jeník pede a palavra diante de todos — e revela o segredo guardado desde o primeiro ato: <strong>ele é o filho mais velho de Tobiáš Mícha</strong>, do primeiro casamento, o rapaz que fugiu da madrasta Háta e de quem ninguém tinha notícias. Pelo contrato que Kecal assinou, Mařenka só pode casar com um filho de Mícha — e ela escolhe, é claro, este. A dívida de Krušina está cancelada pelo mesmo contrato. Mícha reconhece o filho, os pais abençoam, e Vašek, libertado do casamento que temia, aparece ainda vestido de urso, feliz da vida, para o espanto dos pais. Kecal, desmascarado diante da aldeia, sai sob risadas e vaias. Final: coro de festa, o casal unido — e os 300 florins ficam com Jeník, o dote que ele mesmo negociou.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="smetana">
+    <h2 id="smetana">7 · Quem foi Smetana</h2>
+    <div class="card">
+      <figure class="photo portrait"><img src="img/noiva-vendida-smetana.jpg" alt="Retrato de Bedřich Smetana" loading="lazy"><figcaption>Bedřich Smetana (1824–1884), o pai da música tcheca. Fotografia de época, domínio público (Wikimedia Commons).</figcaption></figure>
+      <p><strong>Bedřich Smetana</strong> nasceu em 1824 em Litomyšl, na Boêmia — então parte do Império Austríaco, o mesmo império da Sissi. Filho de um mestre cervejeiro, cresceu falando <strong>alemão</strong>, a língua da escola e das cidades, e só aprendeu a escrever bem em <strong>tcheco</strong> já adulto. Mesmo assim — ou por isso mesmo — virou o grande criador de uma música nacional tcheca: óperas em tcheco, danças da Boêmia, histórias do seu povo.</p>
+      <p><em>A Noiva Vendida</em> estreou em <strong>Praga, em 1866</strong>, numa versão em dois atos com diálogos falados. Smetana a retrabalhou várias vezes até a versão definitiva de <strong>1870</strong>, em três atos e toda cantada — é essa que vocês vão ouvir. A ópera virou a obra nacional dos tchecos: em Praga, ela é quase um hino de família. Depois dela, Smetana compôs o ciclo <em>Minha Pátria</em>, com o famoso <em>Moldava</em>, que descreve o rio de Praga — e compôs já <strong>completamente surdo</strong>, como Beethoven. Morreu em 1884, meses depois de ver a 100ª récita da sua <em>Noiva</em> em Praga.</p>
+      <p>Um fio para a viagem de vocês: quando Smetana estreou esta ópera, a Boêmia pertencia ao império de <strong>Francisco José e Sissi</strong>. Viena era a capital que mandava em Praga — e é em Viena, na casa de ópera do imperador, que vocês vão ouvir a comédia da aldeia tcheca, cantada em alemão. A história se entrelaça até na programação da noite.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="curiosidades">
+    <h2 id="curiosidades">8 · Curiosidades para a noite</h2>
+    <div class="card green">
+      <ul>
+        <li><strong>🎻 A abertura é uma fuga.</strong> As cordas entram uma atrás da outra imitando o mesmo tema rapidíssimo. É música “séria” de conservatório disfarçada de festa de aldeia — Smetana mostrando que sabia tudo de contraponto e preferia rir.</li>
+        <li><strong>🍺 Cerveja, amor e dinheiro.</strong> No coro da taberna, cada grupo defende um valor. Kecal defende o dinheiro sozinho — e perde para os outros dois no fim da ópera.</li>
+        <li><strong>💬 A gagueira de Vašek está na partitura.</strong> Não é improviso do cantor: Smetana escreveu as repetições sílaba a sílaba. É cômico, mas também é o retrato de um rapaz tímido esmagado pelos pais.</li>
+        <li><strong>🐻 O urso é o deus ex machina.</strong> Sem o circo e sem a pele de urso, Vašek continuaria preso ao casamento arranjado. A comédia resolve com festa o que o contrato resolve com papel.</li>
+        <li><strong>📝 O libretista teve um fim sombrio.</strong> Karel Sabina, autor do texto, foi depois acusado de ser informante da polícia austríaca e morreu pobre e desacreditado. A ópera alegre dele sobreviveu a tudo.</li>
+        <li><strong>🏛️ Praga tem duas óperas de Smetana como símbolos.</strong> A solene <em>Libuše</em> inaugurou o Teatro Nacional em 1881; a cômica <em>Noiva Vendida</em> é a queridinha do povo. Uma é o hino, a outra é a festa.</li>
+        <li><strong>🎼 Dvořák veio depois.</strong> As <em>Danças Eslavas</em> de Antonín Dvořák, que vocês ouvem de fundo no áudio desta página, só existiram porque Smetana provou que dança tcheca era música de concerto.</li>
+        <li><strong>🇩🇪 Viena canta em alemão, com texto novo.</strong> A montagem da Ópera Estatal usa uma versão alemã recém-escrita, mais fiel à simplicidade poética do tcheco original — e o cenário transforma a aldeia numa feira colorida, com tenda de circo. Reparem como o circo, que no original só chega no terceiro ato, contamina a encenação inteira.</li>
+        <li><strong>👂 Smetana surdo compôs o Moldava.</strong> Ele perdeu a audição em 1874, oito anos depois da estreia da <em>Noiva</em>. A alegria desta ópera é de um homem ainda ouvindo o mundo — e a aldeia inteira cantando.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="ouvir">
+    <h2 id="ouvir">9 · O que reparar durante a récita</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Na abertura:</strong> fechem os olhos por dez segundos e ouçam as cordas correndo. É a aldeia acordando em dia de festa.</li>
+        <li><strong>No primeiro dueto de Mařenka e Jeník:</strong> ela triste, ele consolando — e escondendo o segredo. A música dos dois já soa como casal.</li>
+        <li><strong>Na polca do fim do Ato I e no furiant do Ato II:</strong> são as danças que fizeram a ópera famosa. Se o pé começar a bater sozinho, é Smetana funcionando.</li>
+        <li><strong>Na negociação dos 300 florins:</strong> Kecal e Jeník cantam rápido, um interrompendo o outro, como numa feira. É a cena do título: a “venda” da noiva.</li>
+        <li><strong>Na ária triste de Mařenka, no Ato III:</strong> o único momento de dor de verdade. A comédia para, respira — e depois o circo salva tudo.</li>
+        <li><strong>No final:</strong> quando Jeník se revela, ouçam a aldeia reagir em coro, surpresa sobre surpresa, até a festa explodir. E procurem o urso.</li>
+      </ul>
+      <p>E uma dica prática de quem já foi: cheguem um pouco antes para ver o saguão e a escadaria da Ópera Estatal — o prédio, de 1869, é metade do espetáculo. No intervalo, espiem o terraço e a Ringstrasse iluminada.</p>
+      <a class="link-btn" href="viena.html">🎻 Voltar para a página de Viena →</a>
+      <a class="link-btn" href="mozart.html">🎼 Conhecer Mozart, o outro gênio da cidade →</a>
+      <a class="link-btn" href="sissi.html">👑 A Imperatriz Sissi, dona do império de Smetana →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="fontes">
+    <h2 id="fontes">Fontes e referências</h2>
+    <div class="card">
+      <ul>
+        <li><a href="https://www.wiener-staatsoper.at/en/calendar/detail/the-bartered-bride/2027-01-11/" target="_blank" rel="noopener">Ópera Estatal de Viena — <em>A Noiva Vendida</em>, 11 de janeiro de 2027, 19h</a>: data, horário e produção.</li>
+        <li><a href="https://operavision.eu/performance/bartered-bride" target="_blank" rel="noopener">OperaVision — <em>The Bartered Bride</em></a>: sinopse e personagens.</li>
+        <li><a href="https://www.operatoday.com/content/2006/03/smetana_die_ver.php" target="_blank" rel="noopener">Opera Today — Smetana, <em>Die verkaufte Braut</em></a>: personagens, vozes e sinopse por atos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz da Noiva Vendida</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">São 21 perguntas curiosas sobre a ópera, Smetana e os bastidores — várias vão além do que contamos aqui em cima. Comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem — para ouvir antes da noite de ópera.</p>
+    <p style="margin-top:10px"><a href="viena.html">← Viena</a> · <a href="mozart.html">Mozart</a> · <a href="beethoven.html">Beethoven</a> · <a href="sissi.html">Sissi</a> · <a href="mapa.html">Mapa do caminho</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+var questions = [{"q": "Em que ano estreou A Noiva Vendida, em Praga?", "options": ["1848", "1866", "1881", "1901"], "answer": 1, "note": "Estreou em 30 de maio de 1866, no Teatro Provisório de Praga — ainda em dois atos e com diálogos falados."}, {"q": "Como era a primeira versão da ópera?", "options": ["Três atos, tudo cantado", "Um ato só, sem coro", "Dois atos, com diálogos falados entre os números", "Uma ópera-balé sem cantores"], "answer": 2, "note": "Smetana foi retrabalhando a obra; a versão definitiva, em três atos e com recitativos cantados, é de 1870."}, {"q": "Quem escreveu o libreto, o texto da ópera?", "options": ["Karel Sabina", "Antonín Dvořák", "Božena Němcová", "Leoš Janáček"], "answer": 0, "note": "Karel Sabina, escritor e jornalista tcheco. A vida dele teve um capítulo sombrio: mais tarde foi acusado de informante da polícia austríaca."}, {"q": "Que dança abre a festa da aldeia no primeiro ato?", "options": ["Uma valsa vienense", "Um tango", "Uma mazurca polonesa", "Uma polca tcheca"], "answer": 3, "note": "A polca é dança da Boêmia que conquistou a Europa no século XIX. Reparem: quase tudo nesta ópera dança."}, {"q": "Como se chama a dança rápida e fogosa do segundo ato, depois da cena da taberna?", "options": ["Furiant", "Minueto", "Bolero", "Csárdás"], "answer": 0, "note": "O furiant é uma dança tcheca de ritmos cruzados — a orquestra parece tropeçar de propósito, sem cair."}, {"q": "E a dança dos comediantes no terceiro ato?", "options": ["Uma gavota", "A skočná, dança saltitante tcheca", "Um fandango", "Uma tarantela"], "answer": 1, "note": "Skočná vem de “saltar”. É a música do circo ambulante que invade a aldeia."}, {"q": "Por que Vašek fala gaguejando?", "options": ["Ele está bêbado", "É um disfarce", "Smetana escreveu a gagueira na partitura: é o traço cômico e tímido dele", "Ele perdeu a voz"], "answer": 2, "note": "A gagueira de Vašek está escrita nota a nota. Na montagem de Viena, reparem como o tenor a faz sem virar caricatura cruel."}, {"q": "Que animal Vašek acaba interpretando no circo?", "options": ["Um cavalo", "Um leão", "Um macaco", "Um urso dançante"], "answer": 3, "note": "O urso da trupe fugiu ou adoeceu, e Esmeralda convence Vašek a vestir a pele do urso. É assim que ele entra, sem querer, no desfecho."}, {"q": "Quanto Kecal oferece a Jeník para desistir de Mařenka — e por quanto fecham?", "options": ["Começa em 100 florins e fecham em 300", "Começa em 10 e fecham em 20", "Um cavalo e uma casa", "Mil florins de uma vez"], "answer": 0, "note": "A negociação é uma das cenas mais engraçadas: Kecal vai subindo o preço achando que está vencendo."}, {"q": "Qual é a condição exata que Jeník impõe no contrato?", "options": ["Mařenka só casa com um nobre", "Mařenka só pode casar com um filho de Tobiáš Mícha", "O casamento tem de ser em Praga", "Kecal tem de dançar na festa"], "answer": 1, "note": "É a armadilha perfeita: Kecal assina sem saber que Jeník é, ele mesmo, o filho mais velho de Mícha."}, {"q": "Como os personagens se chamam na versão alemã tradicional?", "options": ["Hans, Marie, Wenzel e Kezal", "Fritz, Anna, Otto e Karl", "Jan, Eva, Petr e Tomáš", "Ludwig, Clara, Emil e Hugo"], "answer": 0, "note": "Jeník vira Hans, Mařenka vira Marie, Vašek vira Wenzel e Kecal vira Kezal. Viena canta uma nova versão alemã, mais próxima do original tcheco."}, {"q": "Smetana cresceu falando qual língua em casa?", "options": ["Tcheco apenas", "Francês", "Alemão — ele aprendeu a escrever tcheco já adulto", "Húngaro"], "answer": 2, "note": "Na Boêmia dos Habsburgo, a língua da escola e da cidade era o alemão. Smetana, o pai da música tcheca, teve de estudar a própria língua materna."}, {"q": "Qual é a obra mais famosa de Smetana fora da ópera?", "options": ["A Sinfonia do Novo Mundo", "O Moldava (Vltava), do ciclo Minha Pátria", "O Bolero", "A Marcha Turca"], "answer": 1, "note": "O Moldava descreve o rio que atravessa Praga. Se ouvirem uma melodia que parece água correndo, é ele."}, {"q": "O que aconteceu com a audição de Smetana no fim da vida?", "options": ["Ele ficou completamente surdo, como Beethoven", "Ele ouvia melhor que nunca", "Ele só ouvia de um ouvido desde criança", "Nada, isso é lenda"], "answer": 0, "note": "Smetana perdeu a audição em 1874 e compôs Minha Pátria já surdo. A Noiva Vendida, porém, é de antes, dos anos 1860."}, {"q": "Com qual ópera o Teatro Nacional de Praga foi inaugurado, em 1881?", "options": ["A Noiva Vendida", "Rusalka", "Libuše, de Smetana", "Jenůfa"], "answer": 2, "note": "Libuše, ópera solene sobre a fundadora mítica de Praga. A Noiva Vendida é a irmã cômica e popular dela."}, {"q": "Por que a abertura da ópera é tão admirada?", "options": ["Porque é silenciosa", "Porque dura meia hora", "Porque não tem violinos", "Porque é uma fuga alegre e rapidíssima, como uma aldeia inteira falando ao mesmo tempo"], "answer": 3, "note": "As cordas correm em imitação umas atrás das outras. É o retrato musical da festa antes de a cortina subir."}, {"q": "Quem era o pai de Smetana?", "options": ["Um cervejeiro", "Um conde", "Um maestro de Viena", "Um pintor"], "answer": 0, "note": "Ele nasceu em Litomyšl, filho de um mestre cervejeiro — cerveja, aliás, é celebrada em coro no segundo ato."}, {"q": "Qual compositor tcheco mais jovem herdou o caminho aberto por Smetana?", "options": ["Gustav Mahler", "Antonín Dvořák", "Arnold Schönberg", "Franz Lehár"], "answer": 1, "note": "Dvořák levou as danças tchecas para o mundo com as Danças Eslavas. Smetana abriu a porta; Dvořák atravessou."}, {"q": "O que Mařenka faz para espantar Vašek sem ele saber quem ela é?", "options": ["Finge ser um fantasma", "Esconde-se no celeiro", "Descreve a si mesma como uma moça terrível que vai atormentá-lo", "Manda uma carta anônima"], "answer": 2, "note": "Ela se apresenta como uma “amiga” e pinta Mařenka como um monstro — e Vašek jura nunca casar com aquela moça."}, {"q": "Por que o pai de Mařenka quer casá-la com o filho de Mícha?", "options": ["Por uma aposta", "Porque Mícha é prefeito", "Porque as famílias são vizinhas", "Por uma dívida antiga com Mícha, que o casamento cancelaria"], "answer": 3, "note": "Krušina devia dinheiro a Tobiáš Mícha. O casamento arranjado era, no fundo, um pagamento — daí o título: a noiva “vendida”."}, {"q": "No fim, quem sai humilhado da história?", "options": ["Kecal, o casamenteiro, enganado pela própria esperteza", "Mařenka", "Vašek, expulso da aldeia", "O pai de Mařenka, preso"], "answer": 0, "note": "Kecal é desmascarado diante da aldeia inteira e sai de cena sob risadas. O amor vence — e ainda fica com os 300 florins."}];
+  var current = 0; var score = 0; var answered = false;
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+  function renderQuestion(){
+    answered = false; var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback'; elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'quiz-option'; btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+  function answer(chosen, btn){
+    if (answered) return; answered = true; var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){ b.disabled = true; if (i === item.answer) b.classList.add('correct'); });
+    var ok = (chosen === item.answer);
+    if (ok) { score++; } else { btn.classList.add('wrong'); }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML = '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') + '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show'; elNext.className = 'btn show';
+  }
+  function showResult(){
+    elPlay.style.display = 'none'; elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) msg = 'Perfeito! Kecal não enganaria vocês nem com 300 florins. 🎭';
+    else if (score >= 16) msg = 'Muito bem! Vocês vão acompanhar a récita como quem já viu a aldeia inteira.';
+    else if (score >= 11) msg = 'Bom começo! Releiam o esquema dos três atos e tentem outra vez.';
+    else msg = 'A aldeia é confusa mesmo! Releiam com calma e joguem de novo.';
+    elMessage.textContent = msg;
+  }
+  elNext.addEventListener('click', function(){ current++; if (current < questions.length) renderQuestion(); else showResult(); });
+  elAgain.addEventListener('click', function(){ current = 0; score = 0; elResult.className = 'quiz-result'; elPlay.style.display = ''; renderQuestion(); });
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
