@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Madrid — Lara e Pedro Henrique</title>
-<meta name="description" content="A história de Madrid para a Lara e o Pedro Henrique: Prado, Guernica, Plaza Mayor, Palácio Real, Retiro, áudio e quiz.">
+<title>Madrid, o gran finale — Lara e Pedro Henrique</title>
+<meta name="description" content="Madrid no retorno da Lara e do Pedro Henrique, 17 a 21 de janeiro: Prado, Guernica, Toledo, despedida, áudio e quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@
   }
   .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
   header{
-    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    background:var(--teal);
     color:#fff;
     padding:44px 20px 36px;
     text-align:center;
@@ -155,31 +155,78 @@
   /* contraste: texto pequeno/legendas em cartões escuros */
   .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
   .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+
+  /* Modelo aprovado 20 dez 2026: verde + azul + dourado, cores lisas, sem degradê */
+  :root{
+    --navy:#123a5f; --blue-deep:#1b4f7a; --blue:#2f6f9f; --blue-soft:#dcebf6;
+    --gold:#b98a2e; --gold-bright:#d9b45c; --gold-soft:#f7ecd2; --gold-pale:#fff8e8;
+    --teal-dark:#0e4f4a; --teal:#14655e; --green:#2e7d6b; --green-soft:#dcefe6;
+    --beige:#edf3f1; --beige-card:#ffffff; --card:#ffffff; --ink:#20302e; --muted:#52665f;
+  }
+  body{background:#e9f1ee}
+  header{background:#14655e;border-bottom:6px solid var(--gold-bright);box-shadow:0 10px 28px rgba(14,79,74,.25)}
+  header .eyebrow,.eyebrow{color:#f3d98b}
+  header .subtitle,.subtitle{color:#e3eef7}
+  h2{color:var(--teal-dark)}
+  h2::after{content:"";display:block;width:64px;height:4px;border-radius:999px;background:var(--gold-bright);margin-top:8px}
+  .card{border:1px solid #d5e4dc;box-shadow:0 3px 14px rgba(14,79,74,.09)}
+  .card.dark{background:#14655e;color:#f4f8fc;border-color:#0e4f4a}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft);border-color:#bcdccf}
+  .card.dark h3{color:#f3d98b}
+  .dark .place-tag{background:rgba(217,180,92,.22);color:#ffe9b8}
+  .blue .place-tag{background:var(--blue-deep);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .tag,.plan .tag{background:var(--green);color:#fff}
+  .btn,.link-btn,.cross-btn,.hear-btn,.links a,.duo a{background:var(--blue-deep);color:#fff!important;border:2px solid var(--gold-bright)}
+  .btn:active,.link-btn:active,.cross-btn:active,.hear-btn:active{background:var(--navy)}
+  .duo a span{color:#dcebf6}.duo a.current{background:#14655e}
+  section.audio-top .card{border:3px solid var(--gold-bright);box-shadow:0 8px 24px rgba(185,138,46,.22)}
+  .quiz-bar{background:var(--blue-soft)} .quiz-bar>div{background:var(--gold-bright)}
+  .quiz-option,.number-btn{background:var(--blue-soft);border-color:var(--blue);color:var(--ink)}
+  input,select,textarea{background:var(--blue-soft);border:2px solid var(--blue);color:var(--ink)}
+  .quiz-option.correct{background:#e2f0e4;border-color:#2e7d5b}
+  .quiz-feedback{background:var(--gold-pale);border:1px solid #e8d5a8}
+  .quiz-result .score{color:var(--teal-dark)}
+  .path{border-left-color:var(--gold-bright)} .dot{background:var(--gold-bright);border-color:#fff} .arrow{color:var(--gold)}
+  ul.audios li{border-bottom-color:#d7e4ef}
+  details summary,h3 a{color:var(--teal-dark)}
+  .back,.back a,footer a{color:var(--teal)}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffe9b8}
+  figure.photo img{border:3px solid #fff;outline:1px solid #d7e4ef}
+  .ev:before{background:var(--gold-bright)} .ev.blue:before{background:var(--blue)} .ev .yr{color:var(--gold)}
+  .connection{background:var(--gold-pale);border-color:#e8d5a8}
+  .grid .cell,.cal{background:var(--blue-soft)}
+  .card.blue .step .num{background:var(--blue-deep);color:#fff}
 </style>
 </head>
 <body>
 
 <header>
   <div class="eyebrow">Página escondida da viagem</div>
-  <h1>Madrid</h1>
-  <p class="subtitle">Lara e Pedro Henrique, bem-vindos à capital dos reis — o começo e o gran finale da viagem</p>
+  <h1>Madrid, o gran finale</h1>
+  <p class="subtitle">17 a 21 de janeiro · o retorno à capital dos reis, com Toledo e despedida</p>
 </header>
 
 <div class="wrap">
 
   <section class="audio-top" aria-labelledby="ouca">
-    <h2 id="ouca">🎧 Ouça a história de Madrid</h2>
+    <h2 id="ouca">🎧 Ouça Madrid, o gran finale</h2>
     <div class="card chapter blue">
-      <h3>Madrid, a capital dos reis</h3>
-      <p class="meta">A história da cidade para ouvir no caminho · ~7:43 min</p>
-      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/01-madrid.mp3"></audio>
+      <h3>Madrid, o retorno: amarrando os fios</h3>
+      <p class="meta">Para ouvir no retorno, 17–21 de janeiro · a cidade, os pontos turísticos e a história · ~5:50 min</p>
+      <audio controls preload="none" src="madrid-final.mp3"></audio>
       <p class="meta" style="font-size:.85rem;margin-top:8px">🎵 Música de fundo: <em>Minueto do Quinteto Op. 11 nº 5</em> (1771), de Luigi Boccherini — gravação de Rafael Krux, <a href="https://commons.wikimedia.org/wiki/File:Boccerini_Op11_n%C2%B05_G275_Satz3_Minuett.ogg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC0.</p>
+      <p class="meta" style="font-size:.85rem;margin-top:4px">🗣️ Narração em voz jovem masculina, com sotaque paulistano.</p>
     </div>
   </section>
 
   <section aria-labelledby="paginas-escondidas">
     <h2 id="paginas-escondidas">✨ Páginas escondidas</h2>
     <p style="margin:0 4px 16px">Para ir direto, sem procurar na página: as histórias e páginas especiais ligadas a esta cidade.</p>
+    <div class="card green"><span class="place-tag">Madrid em duas partes</span><h3>Toledo, no dia 19 de janeiro</h3><p>O bate-volta do gran finale: a cidade sobre o Tejo, das três culturas, de El Greco e do marzipã — com áudio e quiz próprios para ouvir no caminho.</p><a class="link-btn" href="toledo.html">Conhecer Toledo →</a></div>
+    <div class="card dark"><span class="place-tag">Áudio específico · Museu</span><h3>Os quadros do Prado</h3><p>Áudio próprio para ouvir <strong>quando estiverem indo para o Museu do Prado</strong>: os quadros essenciais, as salas e o que reparar em cada um.</p><a class="link-btn" href="#prado-quadros">Ouvir o áudio do Prado →</a></div>
+    <div class="card blue"><span class="place-tag">Madrid em duas partes</span><h3>Rever a chegada</h3><p>Esta é a página do <strong>retorno</strong>. A primeira passagem, <strong>29 e 30 de dezembro</strong>, tem página e áudio próprios, de primeiras impressões.</p><a class="link-btn" href="madrid.html">Rever Madrid, a chegada →</a></div>
     <div class="card blue">
       <span class="place-tag">Destaque · Página escondida</span>
       <h3>Francisco Goya, o gigante do Prado</h3>
@@ -226,17 +273,28 @@
     </div>
   </section>
 
+  <section id="prado-quadros" aria-labelledby="prado-quadros-titulo">
+    <h2 id="prado-quadros-titulo">🖼️ Os quadros do Prado</h2>
+    <div class="card chapter blue">
+      <h3>Para ouvir a caminho do museu</h3>
+      <p class="meta">Áudio específico dos quadros do Prado, com as salas · ~4:57 min · as salas podem mudar com remontagens</p>
+      <audio controls preload="none" src="prado-quadros.mp3"></audio>
+      <p class="meta" style="font-size:.85rem;margin-top:8px">🎵 Música de fundo: <em>Minueto do Quinteto Op. 11 nº 5</em> (1771), de Luigi Boccherini — gravação de Rafael Krux, <a href="https://commons.wikimedia.org/wiki/File:Boccerini_Op11_n%C2%B05_G275_Satz3_Minuett.ogg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC0.</p>
+      <p class="meta" style="font-size:.85rem;margin-top:4px">🗣️ Narração em voz jovem masculina, com sotaque paulistano.</p>
+    </div>
+  </section>
+
   <section aria-labelledby="pontos">
     <h2 id="pontos">Pontos importantes para conhecer</h2>
-    <p style="margin:0 4px 16px">Madrid abre e fecha a viagem de vocês: 29 e 30 de dezembro, na chegada, e de novo de 17 a 21 de janeiro, no gran finale. É uma capital feita por reis: em 1561, <strong>Felipe II</strong> transferiu a corte para cá, e a cidadezinha do interior virou o coração de um império onde, dizia-se, o sol nunca se punha.</p>
+    <p style="margin:0 4px 16px">Vocês voltam a Madrid de 17 a 21 de janeiro, depois de atravessar Espanha, Hungria, Eslováquia, Áustria e Itália — agora é hora de amarrar os fios, rever os museus com calma, fazer o bate-volta a Toledo no dia 19 e se despedir no dia 20. Madrid é uma capital feita por reis: em 1561, <strong>Felipe II</strong> transferiu a corte para cá, e a cidadezinha do interior virou o coração de um império onde, dizia-se, o sol nunca se punha.</p>
 
     <div class="card dark">
       <span class="place-tag">Museu do Prado</span>
       <figure class="photo portrait"><img src="img/madrid-meninas.jpg" alt="Las Meninas, de Velázquez, com a infanta Margarita no centro" loading="lazy"><figcaption><em>Las Meninas</em> (1656), de Diego Velázquez — a infanta Margarita no centro, o pintor à esquerda e os reis refletidos no espelho ao fundo. Domínio público (Wikimedia Commons).</figcaption></figure>
       <h3>Las Meninas e o espelho dos reis</h3>
       <p>O Prado guarda a coleção de pintura dos reis da Espanha — e a estrela é <strong><em>Las Meninas</em></strong>, pintada por <strong>Diego Velázquez</strong> em 1656. Reparem no truque: a infanta <strong>Margarita Teresa</strong> posa no centro, cercada pelas damas de companhia (as <em>meninas</em>), enquanto Velázquez se pinta a si mesmo, de paleta na mão. E no espelho ao fundo aparecem, borrados, o rei Felipe IV e a rainha — ou seja, quem está no lugar deles, olhando a cena, são vocês. É um quadro sobre olhar e ser olhado, e ninguém resolveu todos os seus mistérios até hoje.</p>
-      <h3>Os principais quadros para ver no Prado</h3>
-      <p>Se o tempo apertar, procurem estes — as salas podem mudar com remontagens, mas esta é a referência atual do museu:</p>
+      <h3>Referência rápida: quadros e salas</h3>
+      <p>O detalhe de cada quadro está no <a href="#prado-quadros">áudio específico do Prado</a>, para ouvir a caminho do museu. Aqui fica só a referência rápida — as salas podem mudar com remontagens:</p>
       <ul>
         <li><strong><em>Las Meninas</em>, Velázquez (sala 12)</strong> — a infanta Margarita, o pintor dentro do quadro e os reis no espelho: quem ocupa o lugar deles são vocês.</li>
         <li><strong><em>O Jardim das Delícias</em>, Hieronymus Bosch (sala 56A)</strong> — um tríptico do fim do século XV: do Paraíso ao prazer terreno e ao Inferno, cheio de criaturas impossíveis para caçar com os olhos.</li>
@@ -362,7 +420,7 @@
   </section>
 
   <section aria-labelledby="quiz">
-    <h2 id="quiz">Quiz de Madrid</h2>
+    <h2 id="quiz">Quiz de Madrid, o gran finale</h2>
     <div class="card" id="quiz-card">
       <p style="margin-bottom:18px">Respondam às 21 perguntas sobre a capital dos reis e comparem o score no final. Boa sorte, Lara e Pedro Henrique!</p>
       <div id="quiz-play">
