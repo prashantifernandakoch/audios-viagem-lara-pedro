@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ludwig van Beethoven — Página escondida da viagem</title>
+<meta name="description" content="A história de Ludwig van Beethoven: de Bonn a Viena atrás de Mozart, aluno de Haydn, a surdez e o Testamento de Heiligenstadt, a Eroica, a Quinta e a Nona sinfonias, Fidelio e a Ode à Alegria, com áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Ludwig van Beethoven</h1>
+  <p class="subtitle">O rapaz de Bonn que foi a Viena atrás de Mozart — e compôs a Ode à Alegria quase sem ouvir</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca-beethoven">
+    <h2 id="ouca-beethoven">🎧 Ouça a história de Beethoven</h2>
+    <div class="card chapter blue">
+      <h3>De Bonn a Viena: o gênio que venceu o silêncio</h3>
+      <p class="meta">A história completa, para ouvir com calma no caminho · ~6 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/beethoven-historia.mp3"></audio>
+      <p class="meta" style="margin-top:12px">🎵 A música desta história: o primeiro movimento (<em>Adagio sostenuto</em>) da <em>Sonata ao Luar</em> (Sonata para Piano nº 14, Op. 27 nº 2, 1801), de Beethoven — piano de Paul Pitman, gravação do Musopen liberada em domínio público, via Wikimedia Commons.</p>
+      <p>Aquelas tercinas suaves, repetidas como água sob o luar, foram escritas quando a surdez já avançava. O apelido “ao luar” nem foi de Beethoven: veio anos depois, de um crítico que comparou o movimento ao luar sobre um lago. É a calma luminosa de quem já sabia que o silêncio vinha — e decidiu compor mesmo assim.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p><strong>Ludwig van Beethoven</strong> é a ponte entre dois mundos da viagem: ele foi a Viena atrás de <strong>Mozart</strong>, virou aluno de <strong>Haydn</strong> e acabou abrindo caminho para o romantismo — a época da <strong>Sissi</strong>. E fez tudo isso perdendo a audição: a <strong>Nona Sinfonia</strong>, com a <em>Ode à Alegria</em> que hoje é o <strong>hino da União Europeia</strong>, nasceu quando ele já quase não ouvia.</p>
+      <p>Nesta página está a história dele inteira: a infância difícil em Bonn, o encontro (talvez) com Mozart, o Testamento de Heiligenstadt, a Eroica riscada, Fidelio e o funeral que parou Viena.</p>
+      <a class="link-btn" href="viena.html">Ver a página de Viena →</a>
+      <a class="link-btn" href="mozart.html">Ver a página do Mozart →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="bonn">
+    <h2 id="bonn">O rapaz de Bonn</h2>
+    <div class="card">
+      <figure class="photo portrait"><img src="img/beethoven-retrato.jpg" alt="Retrato de Ludwig van Beethoven com a partitura da Missa Solene" loading="lazy"><figcaption>Beethoven em 1820, com a partitura da <em>Missa Solene</em>, em retrato de Joseph Karl Stieler. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Beethoven foi <strong>batizado em 17 de dezembro de 1770</strong>, em <strong>Bonn</strong> — a data exata do nascimento é incerta, e tradicionalmente celebra-se 16 de dezembro. O pai, <strong>Johann</strong>, era cantor da corte e um professor duro, que sonhava fazer do filho um novo Mozart, criança-prodígio em turnê pela Europa.</p>
+      <p>Não foi bem assim: o talento era enorme, mas a infância foi difícil, com um pai cada vez mais dominado pelo álcool. Quem realmente formou o jovem Beethoven foi o professor <strong>Christian Gottlob Neefe</strong>, que lhe apresentou Bach e o incentivou a compor.</p>
+      <figure class="photo portrait"><img src="img/beethoven-casa-bonn.jpg" alt="Casa natal de Beethoven, em Bonn" loading="lazy"><figcaption>A casa natal de Beethoven, em Bonn — hoje museu. Foto: Lemmi257, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="mozart-haydn">
+    <h2 id="mozart-haydn">Atrás de Mozart, aluno de Haydn</h2>
+    <div class="card green">
+      <p>Em <strong>1787</strong>, aos 16 anos, Beethoven viajou a Viena com um sonho: estudar com <strong>Mozart</strong>, o maior compositor vivo. A <strong>tradição</strong> conta que Mozart, depois de ouvi-lo improvisar ao piano, teria dito aos amigos: <em>“Fiquem de olho nesse rapaz — um dia ele vai fazer barulho no mundo.”</em> É uma história linda, mas é <strong>tradição, não fato comprovado</strong>: nenhum documento da época confirma o encontro. E a viagem foi curta — a mãe de Beethoven adoeceu, e ele precisou voltar correndo para Bonn. Mozart morreu quatro anos depois.</p>
+      <p>Em <strong>1792</strong>, Beethoven voltou a Viena, agora para ficar — e nunca mais saiu. Virou aluno de <strong>Joseph Haydn</strong>, o mestre mais respeitado da cidade, de quem Mozart tinha sido amigo. O aluno era talentoso e teimoso, e logo conquistou a aristocracia vienense como <strong>pianista virtuoso e improvisador genial</strong>. Viena adotou Beethoven, e ele fez da cidade a sua casa por 35 anos.</p>
+      <a class="link-btn" href="mozart.html">Conhecer a história do Mozart →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="surdez">
+    <h2 id="surdez">A surdez e o Testamento de Heiligenstadt</h2>
+    <div class="card blue">
+      <p>No fim dos vinte anos, começou o drama que marcaria a vida dele: a audição foi falhando — zumbidos, dificuldade para entender conversas, o medo de tocar em público.</p>
+      <p>Em <strong>1802</strong>, durante uma temporada em <strong>Heiligenstadt</strong>, então um vilarejo nos arredores de Viena, Beethoven escreveu uma carta desesperada aos irmãos, hoje conhecida como o <strong>Testamento de Heiligenstadt</strong>. Nela, ele confessa que pensou em tirar a própria vida — e que só a arte o segurou: não podia deixar o mundo antes de compor tudo o que sentia dentro de si. A carta nunca foi enviada; foi encontrada entre os papéis dele depois da morte.</p>
+      <p>E foi justamente depois dessa crise que ele compôs como nunca. 🎹</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="obras">
+    <h2 id="obras">Eroica, Quinta, Fidelio — e a Nona</h2>
+    <div class="card">
+      <ul>
+        <li><strong><em>Sonata ao Luar</em> (1801)</strong> — o primeiro movimento hipnótico que acompanha esta página; o apelido veio depois, não foi dele.</li>
+        <li><strong>Sinfonia <em>Eroica</em> (1803–1804)</strong> — dedicada a Napoleão, com a dedicatória riscada, furioso, quando Napoleão se coroou imperador: ficou “à memória de um grande homem”.</li>
+        <li><strong>Quinta Sinfonia (1808)</strong> — as quatro notas que o mundo inteiro reconhece: tan-tan-tan-taaan.</li>
+        <li><strong><em>Fidelio</em> (1805)</strong> — a única ópera dele: uma mulher corajosa se disfarça para libertar o marido da prisão. Estreou no <strong>Theater an der Wien</strong>.</li>
+        <li><strong>Nona Sinfonia (1824)</strong> — já praticamente surdo, comunicando-se por <strong>cadernos de conversação</strong>, ele fez vozes humanas cantarem pela primeira vez numa sinfonia: a <em>Ode à Alegria</em>, de Schiller — “todos os homens se tornam irmãos”. Hoje é o <strong>hino da União Europeia</strong>.</li>
+      </ul>
+      <p>Conta-se que, no fim da estreia da Nona, Beethoven, de costas para a plateia e sem ouvir os aplausos, precisou ser virado por uma cantora para ver a ovação de pé.</p>
+      <figure class="photo"><img src="img/beethoven-theater-an-der-wien.jpg" alt="O Theater an der Wien em pintura de época" loading="lazy"><figcaption>O Theater an der Wien, palco da estreia de <em>Fidelio</em> (1805), em pintura de Jakob Alt. Domínio público (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="morte">
+    <h2 id="morte">A morte e o funeral que parou Viena</h2>
+    <div class="card dark">
+      <p>Beethoven morreu em Viena em <strong>26 de março de 1827</strong>, aos <strong>56 anos</strong>. O funeral, três dias depois, parou a cidade: <strong>milhares de pessoas</strong> acompanharam o cortejo, e o jovem <strong>Schubert</strong>, que o admirava profundamente, foi um dos que carregaram tochas.</p>
+      <p>Décadas depois, os restos de Beethoven foram transferidos para o <strong>Cemitério Central de Viena</strong>, onde ele descansa pertinho de Schubert — e não muito longe do memorial de Mozart, o mestre que ele foi procurar quando era só um rapaz de 16 anos.</p>
+      <figure class="photo"><img src="img/beethoven-tumulo-viena.jpg" alt="Túmulos de Beethoven e Schubert no Cemitério Central de Viena" loading="lazy"><figcaption>Os túmulos de Beethoven e Schubert, lado a lado no Cemitério Central de Viena. Foto: Gerd Eichmann, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+    <div class="card dark">
+      <h3>Beethoven em sete datas</h3>
+      <ul class="timeline">
+        <li><span class="year">1770</span><span class="what">Batizado em 17 de dezembro, em Bonn.</span></li>
+        <li><span class="year">1787</span><span class="what">Aos 16 anos, vai a Viena atrás de Mozart — o encontro é tradição, não fato comprovado.</span></li>
+        <li><span class="year">1792</span><span class="what">Muda-se de vez para Viena e vira aluno de Haydn.</span></li>
+        <li><span class="year">1802</span><span class="what">O Testamento de Heiligenstadt: a carta sobre a surdez, nunca enviada.</span></li>
+        <li><span class="year">1804</span><span class="what">A Eroica — e a dedicatória a Napoleão, riscada. No ano seguinte, Fidelio estreia no Theater an der Wien.</span></li>
+        <li><span class="year">1824</span><span class="what">A Nona Sinfonia e a Ode à Alegria, hoje hino da União Europeia.</span></li>
+        <li><span class="year">1827</span><span class="what">Morre em Viena, em 26 de março, aos 56 anos; o funeral para a cidade.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">O que ver de Beethoven em Viena</h2>
+    <div class="card green">
+      <span class="place-tag">Viena · 9 a 12 de janeiro</span>
+      <h3>A cidade que ele adotou</h3>
+      <ul>
+        <li><strong>Pasqualatihaus, Mölker Bastei nº 8</strong> — o apartamento sobre as antigas muralhas onde ele morou por anos e compôs a Quinta e a Sexta sinfonias, <em>Para Elisa</em> e <em>Fidelio</em>; hoje é um pequeno museu do Wien Museum.</li>
+        <li><strong>Theater an der Wien</strong> — palco da estreia de <em>Fidelio</em> (1805), pertinho do Naschmarkt; Beethoven também morou lá por um tempo.</li>
+        <li><strong>Catedral de Santo Estêvão</strong> — o coração da cidade velha que Beethoven atravessava todos os dias, a poucos minutos da Pasqualatihaus; é também onde Mozart se casou.</li>
+        <li><strong>Beethovenplatz</strong> — a estátua monumental de 1880, de Kaspar von Zumbusch, com Beethoven sentado como um gigante pensativo.</li>
+        <li><strong>Heiligenstadt</strong> — a casa da Probusgasse, hoje museu, onde ele passou o verão de 1802 e escreveu o Testamento; o passeio pelo Beethovengang, junto ao riacho, é dos mais bonitos de Viena.</li>
+        <li><strong>Cemitério Central</strong> — o túmulo de Beethoven, pertinho do de Schubert e do memorial de Mozart.</li>
+      </ul>
+      <figure class="photo"><img src="img/beethoven-pasqualatihaus.jpg" alt="A Pasqualatihaus, na Mölker Bastei, em Viena" loading="lazy"><figcaption>A Pasqualatihaus, na Mölker Bastei: Beethoven morou aqui de 1804 a 1808 e de 1810 a 1814. Foto: Welleschik, CC BY-SA 3.0 (Wikimedia Commons).</figcaption></figure>
+      <figure class="photo"><img src="img/beethoven-estatua-beethovenplatz.jpg" alt="Estátua de Beethoven na Beethovenplatz, em Viena" loading="lazy"><figcaption>O monumento a Beethoven na Beethovenplatz (1880), de Kaspar von Zumbusch. Foto: C.Stadler/Bwag, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <figure class="photo"><img src="img/viena-catedral-santo-estevao.jpg" alt="Catedral de Santo Estêvão, em Viena, com torre alta e telhado colorido" loading="lazy"><figcaption>A catedral de Santo Estêvão, coração da Viena de Beethoven — e de Mozart. Foto: C.Stadler/Bwag, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="viena.html">Pontos importantes de Viena →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="destaque">
+    <h2 id="destaque">Para continuar a história</h2>
+    <div class="card blue">
+      <span class="place-tag">Destaque · Páginas escondidas</span>
+      <h3>Mozart, Maria Teresa e Sissi: a mesma Viena</h3>
+      <p>Beethoven chegou a Viena atrás de <strong>Mozart</strong>, que tinha tocado menino para a imperatriz <strong>Maria Teresa</strong> em Schönbrunn. E, décadas depois da morte dele, a cidade ganharia outra figura lendária: a imperatriz <strong>Sissi</strong>. As três histórias se cruzam nas mesmas ruas — e cada uma tem a sua página escondida.</p>
+      <a class="link-btn" href="mozart.html">Conhecer a história do Mozart →</a>
+      <a class="link-btn" href="maria-teresa.html">Conhecer a história de Maria Teresa →</a>
+      <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz do Beethoven</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Respondam às 21 perguntas sobre o gênio que venceu o silêncio — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="mozart.html">← Mozart</a> · <a href="viena.html">Viena →</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+var questions = [
+    { q:"Em que cidade nasceu Ludwig van Beethoven, em 1770?", options:["Viena", "Bonn", "Salzburgo", "Berlim"], answer:1, note:"Bonn, onde foi batizado em 17 de dezembro de 1770. A data exata do nascimento é incerta; tradicionalmente celebra-se 16 de dezembro." },
+    { q:"Quem o pai de Beethoven, Johann, sonhava que o filho se tornasse?", options:["Um novo Haydn", "Um novo Mozart, criança-prodígio em turnê", "Um cantor de ópera", "Um maestro da corte"], answer:1, note:"Johann era cantor da corte de Bonn e tentou fazer do filho um prodígio como Mozart — com uma infância bem mais difícil." },
+    { q:"Quem foi o professor que realmente formou o jovem Beethoven em Bonn?", options:["Christian Gottlob Neefe", "Joseph Haydn", "Antonio Salieri", "Johann Sebastian Bach"], answer:0, note:"Neefe apresentou Bach ao jovem Beethoven e o incentivou a compor." },
+    { q:"Com quantos anos Beethoven viajou a Viena, em 1787, sonhando estudar com Mozart?", options:["12 anos", "16 anos", "21 anos", "25 anos"], answer:1, note:"16 anos. A viagem foi curta: a mãe adoeceu e ele precisou voltar a Bonn." },
+    { q:"A famosa frase de Mozart sobre Beethoven — “fiquem de olho nesse rapaz, um dia ele vai fazer barulho no mundo” — é…", options:["Um fato documentado em carta da época", "Uma tradição, sem documento da época que a confirme", "Uma invenção do filme Amadeus", "Uma frase do próprio Beethoven"], answer:1, note:"É tradição, não fato comprovado: nenhum documento da época confirma o encontro dos dois." },
+    { q:"Em que ano Beethoven se mudou de vez para Viena?", options:["1787", "1792", "1802", "1814"], answer:1, note:"1792 — e nunca mais saiu: Viena foi a casa dele por 35 anos." },
+    { q:"De quem Beethoven virou aluno ao chegar a Viena?", options:["Mozart", "Haydn", "Schubert", "Gluck"], answer:1, note:"Joseph Haydn, o mestre mais respeitado da cidade e amigo que Mozart tinha tido." },
+    { q:"O que é o Testamento de Heiligenstadt, de 1802?", options:["O testamento com a divisão dos bens", "Uma carta desesperada aos irmãos, sobre a surdez, nunca enviada", "A partitura da Eroica", "Um contrato com a corte"], answer:1, note:"Escrita em Heiligenstadt, a carta confessa o desespero com a surdez — e que só a arte o segurou. Foi achada após a morte dele." },
+    { q:"Qual sonata para piano, de 1801, ficou conhecida como Sonata ao Luar?", options:["A Patética", "A Appassionata", "A Op. 27 nº 2, em dó sustenido menor", "A Hammerklavier"], answer:2, note:"A Op. 27 nº 2. O apelido “ao luar” não foi dele: veio depois, de um crítico que comparou o 1º movimento ao luar sobre um lago." },
+    { q:"Por que Beethoven riscou a dedicatória da Sinfonia Eroica a Napoleão?", options:["Napoleão não pagou a encomenda", "Napoleão se coroou imperador", "A sinfonia foi proibida em Paris", "Haydn achou a dedicatória imprópria"], answer:1, note:"Furioso com a coroação de Napoleão como imperador, ele rasgou a página do título; a obra ficou “à memória de um grande homem”." },
+    { q:"Quantas óperas Beethoven compôs?", options:["Nenhuma", "Uma: Fidelio", "Cinco", "Mais de vinte"], answer:1, note:"Só uma: Fidelio, sobre uma mulher que se disfarça para libertar o marido da prisão." },
+    { q:"Onde Fidelio estreou, em 1805?", options:["Na Ópera Estatal", "No Theater an der Wien", "Em Schönbrunn", "No Burgtheater"], answer:1, note:"No Theater an der Wien — que continua lá, pertinho do Naschmarkt." },
+    { q:"Em qual casa vienense Beethoven compôs a Quinta e a Sexta sinfonias e Para Elisa?", options:["Pasqualatihaus, na Mölker Bastei", "Hofburg", "Casa de Mozart, na Domgasse", "Palácio Belvedere"], answer:0, note:"A Pasqualatihaus, onde morou por anos, sobre as antigas muralhas da cidade." },
+    { q:"Como as quatro notas famosas da Quinta Sinfonia são descritas na tradição?", options:["O destino batendo à porta", "Um pássaro cantando", "Sinos de igreja", "O galope de um cavalo"], answer:0, note:"“Assim o destino bate à porta” — frase atribuída a Beethoven pelo biógrafo Schindler, que nem sempre é confiável. Mas a imagem colou para sempre." },
+    { q:"Como Beethoven se comunicava nos últimos anos, já praticamente surdo?", options:["Por cadernos de conversação, onde os visitantes escreviam", "Por língua de sinais", "Só por gestos", "Ele não recebia visitas"], answer:0, note:"Os cadernos de conversação sobreviveram e são uma janela fascinante para a vida dele." },
+    { q:"O que torna o final da Nona Sinfonia revolucionário?", options:["Usa instrumentos elétricos", "Pela primeira vez, vozes humanas cantam numa sinfonia", "Não tem orquestra", "Dura só dois minutos"], answer:1, note:"Coro e solistas cantando a Ode à Alegria, de Schiller — “todos os homens se tornam irmãos”." },
+    { q:"Hoje, a melodia da Ode à Alegria é…", options:["O hino nacional da Áustria", "O hino da União Europeia", "A abertura dos Jogos Olímpicos", "O toque dos sinos de Santo Estêvão"], answer:1, note:"Hino da União Europeia (e do Conselho da Europa), em versão instrumental." },
+    { q:"Conta-se que, na estreia da Nona, em 1824, Beethoven…", options:["Regia de costas e não ouviu os aplausos, sendo virado por uma cantora para ver a ovação", "Saiu antes do final", "Tocou piano o tempo todo", "Foi vaiado pelo público"], answer:0, note:"De costas para a plateia e sem ouvir a ovação, ele teria sido virado pela contralto Caroline Unger para ver o público de pé." },
+    { q:"Em que ano e onde Beethoven morreu?", options:["1827, em Viena", "1828, em Viena", "1791, em Viena", "1827, em Bonn"], answer:0, note:"26 de março de 1827, em Viena, aos 56 anos. O funeral, três dias depois, parou a cidade." },
+    { q:"Qual jovem compositor, admirador de Beethoven, carregou tocha no funeral dele?", options:["Mozart", "Schubert", "Brahms", "Strauss"], answer:1, note:"Franz Schubert, que morreria no ano seguinte — hoje descansa pertinho de Beethoven no Cemitério Central." },
+    { q:"Onde fica hoje o túmulo de Beethoven?", options:["Numa vala comum, sem localização conhecida", "No Cemitério Central de Viena, pertinho de Schubert", "Na catedral de Santo Estêvão", "Em Bonn, sua cidade natal"], answer:1, note:"Transferido décadas depois para o Cemitério Central, no setor dos grandes compositores — não longe do memorial de Mozart." }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita à Viena de Beethoven. 🎹';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Beethoven aprovaria — Viena vai soar ainda melhor agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam a história do Beethoven e tentem outra vez.';
+    } else {
+      msg = 'Beethoven compôs a Nona quase sem ouvir — imaginem vocês na segunda tentativa. Releiam com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>

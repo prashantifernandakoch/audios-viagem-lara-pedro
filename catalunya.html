@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A história da Catalunya — Página escondida da viagem</title>
+<meta name="description" content="A história da Catalunya: condes de Barcelona, união com Aragão em 1137, império do Mediterrâneo, queda de 1714, Renaixença de Gaudí, Guerra Civil, Franco, democracia, senyera, Diada e Sant Jordi, com áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>A história da Catalunya</h1>
+  <p class="subtitle">Dos condes de Barcelona ao império do Mediterrâneo, de 1714 à Renaixença de Gaudí — o povo que perdeu tudo duas vezes e se levantou falando a própria língua</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca-catalunya">
+    <h2 id="ouca-catalunya">🎧 Ouça a história da Catalunya</h2>
+    <div class="card chapter blue">
+      <h3>Mil anos de história catalã, dos condes de Barcelona a hoje</h3>
+      <p class="meta">A história completa, para ouvir com calma no caminho · ~6:01 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/catalunya-historia.mp3"></audio>
+      <p class="meta" style="margin-top:12px">🎵 A música de fundo é <em>Cataluña</em> (Curranda), a segunda peça da <em>Suíte Espanhola</em> Op. 47 (1886), de <strong>Isaac Albéniz</strong> — nacionalismo espanhol: uma dança catalã sonhada ao piano. Gravação de Chris Breemer (piano), CC0, via IMSLP.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p>A <strong>Catalunya</strong> é a terra onde vocês passam o Ano Novo — e a história dela explica quase tudo o que se vê em Barcelona: as <strong>bandeiras nas sacadas</strong>, a <strong>língua nos letreiros</strong>, a arquitetura de <strong>Gaudí</strong> e até o orgulho com que um catalão fala da sua terra.</p>
+      <p>É a história de um povo que construiu um <strong>império comercial no Mediterrâneo</strong>, perdeu suas instituições e sua língua em <strong>1714</strong>, renasceu no século XIX, foi esmagado de novo pela ditadura de <strong>Franco</strong> — e nas duas vezes se levantou falando catalão.</p>
+      <a class="link-btn" href="barcelona.html">Ver a página de Barcelona →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="condes">
+    <h2 id="condes">Os condes de Barcelona e a senyera</h2>
+    <div class="card">
+      <p>No século IX, a região era uma <strong>faixa de fronteira</strong> entre o mundo cristão e o mundo muçulmano, governada por condes ligados aos reis francos, do outro lado dos Pireneus. Um deles, <strong>Guifré, o Peludo</strong>, virou o herói fundador da lenda: ferido em batalha, ele teria mergulhado os dedos no <strong>próprio sangue</strong> e desenhado <strong>quatro listras vermelhas</strong> num escudo dourado.</p>
+      <p>É a origem lendária da <strong>senyera</strong>, a bandeira catalã de quatro listras que vocês vão ver pendurada nas sacadas de Barcelona. Lenda ou não, o fato é que os condes de Barcelona foram ficando <strong>independentes</strong>, e a cidade virou uma potência comercial do Mediterrâneo.</p>
+      <figure class="photo"><img src="img/catalunya-senyera.jpg" alt="Bandeira senyera, de quatro listras vermelhas sobre fundo amarelo, pendurada numa sacada" loading="lazy"><figcaption>A senyera nas sacadas: quatro listras vermelhas sobre ouro, a bandeira que a lenda atribui aos dedos ensanguentados de Guifré, o Peludo. Foto: Horchatamivida, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="uniao">
+    <h2 id="uniao">1137: a união com Aragão e o império do Mediterrâneo</h2>
+    <div class="card green">
+      <p>O grande salto veio em <strong>1137</strong>: <strong>Ramon Berenguer IV</strong>, conde de Barcelona, casou-se com <strong>Petronila</strong>, herdeira do reino de Aragão — o reino que a Lara tanto queria conhecer, e a terra de <strong>Fernando, o Católico</strong>, antepassado do Pedro Henrique. Nasceu a <strong>Coroa de Aragão</strong>: uma união em que cada parte mantinha <strong>suas leis e sua língua</strong>.</p>
+      <p>Os catalães entraram com os <strong>navios, o comércio e o dinheiro</strong>; Aragão, com o título de reino e o exército de terra. Juntos conquistaram as <strong>ilhas Baleares, Valência, a Sicília, a Sardenha e Nápoles</strong>, e mercadores catalães tinham consulados e feitorias por todo o Mediterrâneo, de Alexandria a Constantinopla.</p>
+      <p>Barcelona era uma das cidades mais ricas da Europa, com instituições próprias: as <strong>Corts</strong>, um dos parlamentos mais antigos do continente, e a <strong>Generalitat</strong>, que existe até hoje.</p>
+      <figure class="photo"><img src="img/aragao-mapa.jpg" alt="Mapa da Coroa de Aragão por volta de 1450, com territórios ao redor do Mediterrâneo" loading="lazy"><figcaption>A Coroa de Aragão por volta de 1450: da Catalunya a Nápoles, um império catalão-aragonês ao redor do Mediterrâneo. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="aragao.html">Conhecer a história do Reino de Aragão →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="declinio">
+    <h2 id="declinio">O declínio e a Espanha unificada</h2>
+    <div class="card blue">
+      <p>Depois veio o declínio: <strong>pragas</strong>, guerras civis e a rota do comércio se deslocando para o <strong>Atlântico</strong> depois da descoberta da América. Em <strong>1469</strong>, Fernando de Aragão casou-se com <strong>Isabel de Castela</strong>, e a Espanha começou a se unificar — mas a Catalunya manteve <strong>suas leis próprias</strong> por mais dois séculos.</p>
+      <p>Foi Fernando, aliás, quem trouxe os <strong>Habsburgo</strong> ao trono espanhol, ao casar a filha Joana com Filipe, o Belo — a família à qual a <strong>Sissi</strong> pertenceria, séculos depois, em Viena. As histórias desta viagem se cruzam o tempo todo.</p>
+      <a class="link-btn" href="ligacoes.html">Descobrir como essas histórias se ligam →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="mil-setecentos">
+    <h2 id="mil-setecentos">1714: a queda de Barcelona</h2>
+    <div class="card dark">
+      <p>O golpe veio na <strong>Guerra da Sucessão Espanhola</strong>. Morto <strong>Carlos II</strong>, o último rei Habsburgo da Espanha, sem filhos, dois candidatos disputaram o trono: <strong>Felipe V</strong>, dos Bourbon franceses, e o arquiduque <strong>Carlos</strong>, dos Habsburgo de Viena. Os catalães apoiaram Carlos, porque ele prometia <strong>respeitar as instituições catalãs</strong> — e em 1705 ele foi proclamado rei em Barcelona.</p>
+      <p>Mas os aliados abandonaram a Catalunya no <strong>Tratado de Utrecht (1713)</strong>. Barcelona resistiu sozinha a um <strong>cerco de 14 meses</strong> e caiu em <strong>11 de setembro de 1714</strong>, com o comandante <strong>Rafael Casanova</strong> ferido no assalto final.</p>
+      <p>O castigo: com os <strong>decretos de Nova Planta</strong>, Felipe V aboliu as instituições e as leis catalãs, fechou a universidade e proibiu o catalão nos documentos oficiais. Para vigiar a cidade vencida, mandou construir a fortaleza da <strong>Ciutadella</strong> — hoje um parque. E o <strong>11 de setembro</strong> virou a <strong>Diada</strong>, o dia nacional da Catalunya: não comemora uma vitória, mas uma derrota e a vontade de continuar sendo catalão.</p>
+      <figure class="photo"><img src="img/catalunya-born-1714.jpg" alt="Ruínas das casas de 1714 preservadas sob o antigo mercado do Born, em Barcelona" loading="lazy"><figcaption>As ruínas de 1714 sob o antigo mercado do Born: as ruas e os alicerces da Barcelona demolida depois da queda. Foto: Suicasmo, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="renaixenca">
+    <h2 id="renaixenca">A Renaixença e Gaudí</h2>
+    <div class="card green">
+      <p>A Catalunya não morreu. No século XIX, com a <strong>industrialização</strong> — Barcelona virou a grande cidade fabril da Espanha —, nasceu a <strong>Renaixença</strong>, o renascimento da língua e da cultura catalãs: poesia em catalão, jornais em catalão, orgulho em catalão.</p>
+      <p>É dessa época o <strong>modernismo de Gaudí</strong>: a <strong>Sagrada Família</strong>, a <strong>Casa Batlló</strong> e o <strong>Park Güell</strong> são, no fundo, um manifesto de identidade em pedra e cerâmica colorida — um povo dizendo, sem palavras, quem ele é. Em <strong>1931</strong>, com a República espanhola, a Catalunya recuperou a <strong>Generalitat</strong> e um estatuto de autonomia.</p>
+      <figure class="photo"><img src="img/gaudi-sagrada.jpg" alt="A Sagrada Família, de Gaudí, em Barcelona" loading="lazy"><figcaption>A Sagrada Família: a Renaixença em pedra, o símbolo maior da identidade catalã. Foto: Julian Lupyan, CC0 (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="gaudi.html">Conhecer a história do Gaudí →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="guerra-civil">
+    <h2 id="guerra-civil">A Guerra Civil e a ditadura de Franco</h2>
+    <div class="card dark">
+      <p>Veio então o <strong>segundo golpe</strong>. Na <strong>Guerra Civil Espanhola (1936–1939)</strong>, Barcelona foi bastião da República — foi esse horror que fez Picasso pintar a <strong><em>Guernica</em></strong>, que vocês veem em Madrid.</p>
+      <p>Com a vitória do general <strong>Franco</strong>, começou uma ditadura de quase <strong>40 anos</strong>: a autonomia foi abolida e o catalão proibido nas escolas, nos documentos e até nos <strong>nomes das crianças</strong>. Muita gente manteve a língua viva em casa, baixinho, como quem guarda uma chama.</p>
+      <a class="link-btn" href="picasso.html">Conhecer a história de Pablo Picasso →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="democracia">
+    <h2 id="democracia">A democracia e a Catalunya de hoje</h2>
+    <div class="card blue">
+      <p>Com a morte de Franco, em <strong>1975</strong>, voltou a democracia. Em <strong>1979</strong>, a Catalunya recuperou a <strong>autonomia</strong>, a Generalitat e o <strong>ensino em catalão</strong>. Hoje o catalão é língua oficial ao lado do espanhol, falado por milhões de pessoas — é a língua dos letreiros, da escola e da TV que vocês vão ouvir em Barcelona.</p>
+      <p>A identidade catalã continua sendo tema vivo, inclusive com um <strong>movimento de independência</strong>: reparem nas <strong>esteladas</strong>, as bandeiras com estrela, ao lado das senyeras nas sacadas.</p>
+      <figure class="photo"><img src="img/catalunya-palau-generalitat.jpg" alt="Palau de la Generalitat, sede do governo catalão, em Barcelona" loading="lazy"><figcaption>O Palau de la Generalitat, no bairro gótico: sede do governo catalão, instituição nascida na Idade Média e restaurada com a democracia. Foto: Reda Kerbouche, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+    <div class="card dark">
+      <h3>A Catalunya em oito datas</h3>
+      <ul class="timeline">
+        <li><span class="year">Séc. IX</span><span class="what">Guifré, o Peludo, conde de Barcelona — e a lenda das quatro listras da senyera.</span></li>
+        <li><span class="year">1137</span><span class="what">União da Catalunya com Aragão: nasce a Coroa de Aragão, império do Mediterrâneo.</span></li>
+        <li><span class="year">1469</span><span class="what">Fernando de Aragão casa-se com Isabel de Castela; a Espanha começa a se unificar.</span></li>
+        <li><span class="year">1714</span><span class="what">Barcelona cai em 11 de setembro; Felipe V abole as instituições e a língua oficiais.</span></li>
+        <li><span class="year">Séc. XIX</span><span class="what">Industrialização e Renaixença: renascem a língua, a cultura e o modernismo de Gaudí.</span></li>
+        <li><span class="year">1931</span><span class="what">A República devolve à Catalunya a Generalitat e a autonomia.</span></li>
+        <li><span class="year">1939</span><span class="what">Franco vence a Guerra Civil; 40 anos de ditadura e catalão proibido.</span></li>
+        <li><span class="year">1979</span><span class="what">Com a democracia, a Catalunya recupera autonomia, Generalitat e ensino em catalão.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="identidade">
+    <h2 id="identidade">Sant Jordi, castells e o jeito catalão de ser</h2>
+    <div class="card green">
+      <p>Há o lado festivo dessa identidade. No <strong>23 de abril</strong>, dia de <strong>Sant Jordi</strong>, padroeiro da Catalunya, Barcelona se enche de <strong>rosas e livros</strong>: a tradição manda dar uma rosa e um livro a quem se ama. A <strong>Casa Batlló</strong>, com o telhado em forma de lombo de dragão, lembra a lenda do cavaleiro que matou o dragão para salvar a princesa.</p>
+      <p>E os <strong>castells</strong>, torres humanas de até dez andares de gente, são <strong>Patrimônio da Humanidade</strong>: força, equilíbrio, coragem e bom senso, como diz o lema. Poucas coisas resumem melhor a Catalunya: ninguém sobe sozinho.</p>
+      <figure class="photo"><img src="img/catalunya-sant-jordi.jpg" alt="Sant Jordi em Barcelona: rosas, livros ou a Casa Batlló enfeitada" loading="lazy"><figcaption>Sant Jordi, 23 de abril: rosas e livros para quem se ama, na festa mais querida da Catalunya. Foto: Francis Lenn, CC BY 2.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">O que ver dessa história em Barcelona</h2>
+    <div class="card blue">
+      <span class="place-tag">Barcelona · 31 de dezembro a 5 de janeiro</span>
+      <h3>Mil anos de Catalunya a pé</h3>
+      <ul>
+        <li><strong>Ruínas do Born (El Born CCM)</strong> — as casas de 1714 sob o antigo mercado, pertinho de Santa Maria del Mar.</li>
+        <li><strong>Parc de la Ciutadella</strong> — a fortaleza de Felipe V transformada em parque, com o Arco do Triunfo ao lado.</li>
+        <li><strong>Palau de la Generalitat e bairro gótico</strong> — a sede do governo catalão, entre ruelas medievais.</li>
+        <li><strong>Sagrada Família, Casa Batlló e Park Güell</strong> — a Renaixença de Gaudí em pedra e cor.</li>
+        <li><strong>MNAC, em Montjuïc</strong> — mil anos de arte catalã, do românico ao modernismo.</li>
+        <li><strong>As sacadas da cidade</strong> — senyeras e esteladas: a história pendurada nas varandas.</li>
+      </ul>
+      <a class="link-btn" href="barcelona.html">Pontos importantes de Barcelona →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz da Catalunya</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Respondam às 21 perguntas sobre mil anos de história catalã — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="barcelona.html">← Voltar para Barcelona</a> · <a href="aragao.html">Reino de Aragão →</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+
+var questions = [
+    { q:"Quem é o herói fundador da lenda da bandeira catalã?", options:["Ramon Berenguer IV","Guifré, o Peludo","Rafael Casanova","Fernando, o Católico"], answer:1, note:"Guifré, o Peludo, conde de Barcelona do século IX — ferido, teria desenhado as quatro listras com o próprio sangue." },
+    { q:"Como se chama a bandeira catalã de quatro listras vermelhas sobre fundo dourado?", options:["Estelada","Senyera","Diada","Renaixença"], answer:1, note:"A senyera — vocês vão vê-la pendurada nas sacadas de Barcelona." },
+    { q:"Em que ano a Catalunya se uniu ao reino de Aragão?", options:["1035","1137","1469","1714"], answer:1, note:"1137: Ramon Berenguer IV, conde de Barcelona, casou-se com Petronila, herdeira de Aragão." },
+    { q:"Na Coroa de Aragão, o que os catalães traziam para a união?", options:["O exército de terra","Os navios, o comércio e o dinheiro","A língua oficial","O título de reino"], answer:1, note:"Catalunya entrava com marinha e comércio; Aragão, com o título de reino e o exército de terra." },
+    { q:"Qual destes territórios fez parte do império catalão-aragonês no Mediterrâneo?", options:["A Sicília","Portugal","A Bretanha","O Marrocos"], answer:0, note:"Baleares, Valência, Sicília, Sardenha e Nápoles — mercadores catalães iam de Alexandria a Constantinopla." },
+    { q:"Como se chamava o parlamento catalão medieval, um dos mais antigos da Europa?", options:["Generalitat","Corts","Diada","Ciutadella"], answer:1, note:"As Corts. E a Generalitat, o governo catalão nascido na Idade Média, existe até hoje." },
+    { q:"Quem se casou com Isabel de Castela em 1469, começando a unificação da Espanha?", options:["Felipe V","Carlos V","Fernando de Aragão","Ramon Berenguer IV"], answer:2, note:"Fernando, o Católico — o antepassado do Pedro Henrique, segundo a história da família." },
+    { q:"Na Guerra da Sucessão Espanhola, qual candidato os catalães apoiaram?", options:["Felipe V, dos Bourbon","O arquiduque Carlos, dos Habsburgo","O rei da França","O rei de Portugal"], answer:1, note:"O arquiduque Carlos, dos Habsburgo — a família da Sissi — porque prometia respeitar as instituições catalãs." },
+    { q:"Por que a Catalunya foi abandonada à própria sorte em 1713?", options:["Barcelona se rendeu sem lutar","Os aliados fizeram as pazes com Felipe V no Tratado de Utrecht","O arquiduque Carlos morreu","Uma peste esvaziou a cidade"], answer:1, note:"Inglaterra e Holanda assinaram a paz em Utrecht e deixaram Barcelona resistindo sozinha." },
+    { q:"Quanto tempo durou o cerco de Barcelona, até a queda em 11 de setembro de 1714?", options:["14 dias","14 semanas","14 meses","14 anos"], answer:2, note:"14 meses de cerco — e o comandante Rafael Casanova foi ferido no assalto final." },
+    { q:"O que os decretos de Nova Planta fizeram com a Catalunya?", options:["Deram autonomia total","Aboliram as instituições e leis catalãs e proibiram o catalão nos documentos oficiais","Criaram a Generalitat","Tornaram Barcelona capital da Espanha"], answer:1, note:"Felipe V centralizou tudo — e ainda fechou a universidade de Barcelona." },
+    { q:"O que a Diada, o dia nacional catalão, comemora?", options:["Uma grande vitória militar","A fundação de Barcelona","Uma derrota — e a vontade de continuar sendo catalão","A coroação de Guifré"], answer:2, note:"11 de setembro de 1714: memória e identidade, não festa de vitória." },
+    { q:"Para que foi construída a fortaleza da Ciutadella, hoje um parque de Barcelona?", options:["Para defender a cidade dos piratas","Para vigiar a Barcelona vencida, com canhões apontados para dentro","Para guardar o tesouro da Coroa","Para abrigar a universidade"], answer:1, note:"Felipe V mandou construí-la para controlar a cidade — hoje é um parque verde onde os barceloneses passeiam." },
+    { q:"Como se chamou o renascimento da língua e da cultura catalãs no século XIX?", options:["Diada","Renaixença","Nova Planta","Modernismo"], answer:1, note:"A Renaixença — poesia, jornais e orgulho em catalão, junto com a industrialização de Barcelona." },
+    { q:"Qual arquiteto é o rosto mais famoso desse renascimento catalão?", options:["Picasso","Dalí","Gaudí","Velázquez"], answer:2, note:"Gaudí: Sagrada Família, Casa Batlló e Park Güell são a identidade catalã em pedra e cerâmica." },
+    { q:"Em que ano a República espanhola devolveu à Catalunya a Generalitat e a autonomia?", options:["1714","1931","1939","1979"], answer:1, note:"1931 — mas a alegria durou pouco: em 1936 começou a Guerra Civil." },
+    { q:"Durante a ditadura de Franco, o que aconteceu com a língua catalã?", options:["Virou a única língua oficial da Espanha","Foi proibida nas escolas, nos documentos e até nos nomes das crianças","Só podia ser falada em Barcelona","Foi ensinada em todas as escolas do país"], answer:1, note:"Quase 40 anos de proibição — a língua sobreviveu em casa, baixinho, como uma chama guardada." },
+    { q:"Em que ano a Catalunya recuperou a autonomia e o ensino em catalão, já na democracia?", options:["1939","1975","1979","2006"], answer:2, note:"1979, depois da morte de Franco em 1975. Hoje o catalão é língua oficial ao lado do espanhol." },
+    { q:"O que se dá de presente no dia de Sant Jordi, 23 de abril, na Catalunya?", options:["Chocolate e vinho","Uma rosa e um livro","Uma senyera","Castanhas e panellets"], answer:1, note:"Rosas e livros para quem se ama — Barcelona se enche de bancas nas ruas." },
+    { q:"O que são os castells, Patrimônio da Humanidade?", options:["Castelos medievais catalães","Torres humanas de até dez andares de gente","Danças tradicionais com bastões","Doces típicos de Sant Jordi"], answer:1, note:"Força, equilíbrio, coragem e bom senso — ninguém sobe sozinho." },
+    { q:"Onde dá para ver as ruínas das casas da Barcelona de 1714?", options:["Sob o antigo mercado do Born","Dentro da Sagrada Família","No Park Güell","Na praia da Barceloneta"], answer:0, note:"No El Born CCM, pertinho de Santa Maria del Mar: ruas e alicerces da cidade demolida depois da queda." }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita por Barcelona. 🏰';
+    } else if (score >= 16) {
+      msg = 'Muito bem! As sacadas de Barcelona vão contar essa história para vocês.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam a história da Catalunya e tentem outra vez.';
+    } else {
+      msg = 'Mil anos de história não cabem numa leitura só — releiam com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
