@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria Teresa — Página escondida da viagem</title>
+<meta name="description" content="A história de Maria Teresa: a Sanção Pragmática, a guerra que quase destruiu o império, a coroação em Bratislava, os 16 filhos, as reformas e Schönbrunn, com áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Maria Teresa</h1>
+  <p class="subtitle">A imperatriz que salvou o império dos Habsburgo — coroada em Bratislava, senhora de Viena por 40 anos</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca-maria-teresa">
+    <h2 id="ouca-maria-teresa">🎧 Ouça a história de Maria Teresa</h2>
+    <div class="card chapter blue">
+      <h3>De Bratislava a Viena: os 40 anos de governo de Maria Teresa</h3>
+      <p class="meta">A história completa, para ouvir com calma no caminho · ~5 min 40</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/maria-teresa-historia.mp3"></audio>
+      <p class="meta" style="margin-top:12px">🎵 A música desta história: <em>Concerto para Violoncelo nº 1 em Dó maior</em>, I. Moderato, de <strong>Joseph Haydn</strong> (c. 1761–1765), classicismo inicial — gravação da Metropolitan Chamber Orchestra, em domínio público (Wikimedia Commons).</p>
+      <p>Haydn trabalhava então para os príncipes <strong>Esterházy</strong>, uma das grandes famílias do império de Maria Teresa. É o som da corte que ela governava: elegante, luminoso e cheio de energia — a Viena dela estava virando a capital da música.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p><strong>Maria Teresa (1717–1780)</strong> é a personagem que liga duas paradas da viagem: ela foi <strong>coroada rainha da Hungria em Bratislava</strong>, em 1741, e governou por <strong>40 anos</strong> a partir de <strong>Viena</strong>, onde transformou Schönbrunn e o Hofburg nos palácios que vocês vão visitar.</p>
+      <p>Ela herdou um império à beira do colapso, defendeu esse império contra quase toda a Europa, teve <strong>16 filhos</strong> — entre eles <strong>Maria Antonieta</strong> — e ainda é <strong>trisavó de Francisco José</strong>, o imperador marido da Sissi. Nesta página está a história dela inteira.</p>
+      <a class="link-btn" href="bratislava.html">Ver a página de Bratislava →</a>
+      <a class="link-btn" href="viena.html">Ver a página de Viena →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="habsburgo">
+    <h2 id="habsburgo">Quem eram os Habsburgo?</h2>
+    <div class="card">
+      <figure class="photo portrait"><img src="img/maria-teresa-retrato.jpg" alt="Retrato de Maria Teresa jovem, de vestido azul e verde com rendas, ao lado das coroas sobre uma almofada vermelha" loading="lazy"><figcaption>Maria Teresa jovem, com as coroas dos seus reinos sobre a almofada ao lado. Retrato da oficina de Martin van Meytens, domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Os <strong>Habsburgo</strong> eram a família que, por casamento e herança, foi juntando terras como um quebra-cabeça gigante: a <strong>Áustria</strong>, a <strong>Hungria</strong>, a <strong>Boêmia</strong> (hoje a República Tcheca), pedaços da Itália e dos Bálcãs. De Viena, governavam esse mosaico de povos, línguas e religiões. O lema deles era casar bem: enquanto outros faziam guerra, os Habsburgo faziam casamentos — e herdavam reinos.</p>
+      <p>Maria Teresa nasceu em <strong>13 de maio de 1717</strong>, no <strong>Hofburg</strong>, em Viena, filha do imperador <strong>Carlos VI</strong>. Como ele não tinha filhos homens — e, pelas regras da época, mulher não herdava —, Carlos fez toda a Europa assinar um documento chamado <strong>Sanção Pragmática</strong> (1713), que garantia que a filha poderia herdar as terras da família. No papel, estava tudo resolvido.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="guerra">
+    <h2 id="guerra">A guerra que quase acabou com tudo</h2>
+    <div class="card green">
+      <p>Na prática, quando Carlos VI morreu, em <strong>1740</strong>, os vizinhos rasgaram a promessa. Começou a <strong>Guerra da Sucessão Austríaca</strong>: a Prússia de <strong>Frederico, o Grande</strong>, invadiu a rica província da <strong>Silésia</strong>, e França, Baviera e Espanha também quiseram um pedaço do império. Maria Teresa tinha <strong>23 anos</strong>, estava grávida e o tesouro estava vazio.</p>
+      <p>Foi aí que <strong>Bratislava</strong> entrou na história. Na época, a cidade se chamava <strong>Pozsony</strong> em húngaro e <strong>Pressburg</strong> em alemão, e era a capital do Reino da Hungria — Budapeste ainda estava se recuperando do domínio otomano. Em <strong>25 de junho de 1741</strong>, Maria Teresa foi <strong>coroada rainha da Hungria</strong> na <strong>Catedral de São Martinho</strong>, aos pés do castelo.</p>
+      <p>Meses depois, ela se apresentou diante dos nobres húngaros reunidos na cidade e pediu ajuda. Conta a tradição que apareceu <strong>de luto, com o bebê José nos braços</strong>, e que os nobres desembainharam as espadas gritando em latim <em>“Vitam et sanguinem!”</em> — “A nossa vida e o nosso sangue!”. Os historiadores acham que a cena foi enfeitada com o tempo, mas o apoio húngaro foi real e decisivo: com aqueles soldados, ela salvou o trono. 👑</p>
+      <figure class="photo"><img src="img/bratislava-sao-martinho.jpg" alt="Catedral de São Martinho, em Bratislava, com sua torre e telhado vermelho" loading="lazy"><figcaption>A Catedral de São Martinho, em Bratislava: foi aqui que Maria Teresa foi coroada rainha da Hungria, em 1741. Foto: Jorge Láscar, CC BY 2.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="reformas">
+    <h2 id="reformas">A governante incansável</h2>
+    <div class="card blue">
+      <p>A guerra durou oito anos. Maria Teresa perdeu a Silésia para a Prússia — uma perda que nunca aceitou —, mas manteve o resto do império. O marido, <strong>Francisco Estêvão de Lorena</strong>, foi coroado imperador em 1745, mas <strong>quem mandava de verdade era ela</strong>: nos documentos, assinava como “imperatriz”, e os embaixadores sabiam com quem falar.</p>
+      <p>E ela mandava muito. Em 40 anos de governo, Maria Teresa:</p>
+      <ul>
+        <li><strong>Centralizou a administração</strong> e fez <strong>nobres e Igreja pagarem impostos</strong>, algo impensável até então.</li>
+        <li><strong>Reorganizou o exército</strong> e criou academias militares e o colégio Theresianum, em Viena.</li>
+        <li>Em <strong>1774</strong>, tornou o <strong>ensino primário obrigatório</strong> — revolucionário para a época.</li>
+        <li>Mandou <strong>vacinar os próprios filhos contra a varíola</strong>, para dar o exemplo à população.</li>
+        <li>Limitou os abusos dos senhores sobre os camponeses e <strong>proibiu a tortura</strong> nos tribunais (1776).</li>
+      </ul>
+      <p>Não era uma democrata, longe disso — era uma monarca absoluta e católica fervorosa. Mas era uma governante incansável, que lia relatórios até de madrugada e conhecia os funcionários pelo nome.</p>
+      <figure class="photo"><img src="img/viena-hofburg.jpg" alt="O palácio do Hofburg, em Viena" loading="lazy"><figcaption>O Hofburg, a residência de inverno dos Habsburgo no coração de Viena — onde Maria Teresa nasceu, governou e morreu. Foto: Diego Delso, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="familia">
+    <h2 id="familia">Dezesseis filhos e um tabuleiro de xadrez</h2>
+    <div class="card">
+      <p>Maria Teresa teve <strong>16 filhos em 19 anos</strong> — e usou os casamentos deles como peças de xadrez no tabuleiro da Europa, na velha tradição dos Habsburgo. Filhas foram casadas com reis da França, de Nápoles e de Parma; filhos herdaram ducados na Itália.</p>
+      <p>A caçula das filhas, <strong>Maria Antonieta</strong>, nasceu no Hofburg em <strong>1755</strong> e foi casada aos 14 anos com o futuro <strong>Luís XVI</strong>, da França. A mãe escreveu cartas e mais cartas tentando orientá-la em Versalhes — “seja mais séria, gaste menos, conquiste o marido”. Não adiantou: Maria Antonieta acabaria na <strong>guilhotina em 1793</strong>, treze anos depois da morte da mãe.</p>
+      <p>O filho mais velho, <strong>José II</strong>, virou co-governante em 1765 e sucessor em 1780, sempre impaciente com o conservadorismo da mãe — os dois discutiam por carta, morando no mesmo palácio. E a linhagem seguiu: Maria Teresa é <strong>trisavó de Francisco José</strong>, o imperador marido da <strong>Sissi</strong>. Os palácios da Sissi foram, um século antes, a casa e o escritório da trisavó do marido dela.</p>
+      <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="schonbrunn">
+    <h2 id="schonbrunn">Schönbrunn, a casa amarela dela</h2>
+    <div class="card green">
+      <p><strong>Schönbrunn</strong> é a cara de Maria Teresa: foi ela quem transformou o palácio de verão dos Habsburgo no <strong>amarelo imperial</strong> que vocês vão ver, com jardins imensos, a Gloriette no alto da colina e salas de baile para a corte inteira. Era a casa de verão e, ao mesmo tempo, o centro do poder: ela governava de lá nos meses quentes, entre reuniões e os filhos correndo pelos jardins.</p>
+      <p>Foi em Schönbrunn que, em <strong>1762</strong>, um menino de 6 anos chamado <strong>Wolfgang Amadeus Mozart</strong> tocou para ela — e, reza a lenda, pulou no colo da imperatriz e lhe deu um beijo. A Viena de Maria Teresa estava virando a <strong>capital da música</strong>: Haydn compunha para os Esterházy, Mozart brilhava nas cortes, e <strong>Beethoven</strong>, nascido em 1770, chegaria à cidade em 1792, doze anos depois da morte dela, para encontrar um mundo que ela tinha ajudado a construir.</p>
+      <figure class="photo"><img src="img/viena-schonbrunn.jpg" alt="O palácio de Schönbrunn, amarelo, com seus jardins, em Viena" loading="lazy"><figcaption>Schönbrunn, o palácio de verão amarelo dos Habsburgo, na forma que Maria Teresa lhe deu. Foto: Diego Delso, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="mozart.html">Conhecer a história de Mozart →</a>
+      <a class="link-btn" href="beethoven.html">Conhecer a história de Beethoven →</a>
+    </div>
+    <div class="card dark">
+      <h3>Maria Teresa em sete datas</h3>
+      <ul class="timeline">
+        <li><span class="year">1717</span><span class="what">Nasce em 13 de maio, no Hofburg, em Viena, filha do imperador Carlos VI.</span></li>
+        <li><span class="year">1740</span><span class="what">O pai morre; os vizinhos rasgam a Sanção Pragmática e começa a Guerra da Sucessão Austríaca.</span></li>
+        <li><span class="year">1741</span><span class="what">É coroada rainha da Hungria na Catedral de São Martinho, em Pozsony — a Bratislava de hoje.</span></li>
+        <li><span class="year">1748</span><span class="what">A guerra termina: perde a Silésia, mas salva o império e começa as grandes reformas.</span></li>
+        <li><span class="year">1762</span><span class="what">O pequeno Mozart, de 6 anos, toca para ela em Schönbrunn.</span></li>
+        <li><span class="year">1774</span><span class="what">Torna o ensino primário obrigatório em todo o império.</span></li>
+        <li><span class="year">1780</span><span class="what">Morre em 29 de novembro, no Hofburg, após 40 anos de governo.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">O que ver de Maria Teresa na viagem</h2>
+    <div class="card blue">
+      <span class="place-tag">Viena · 9 a 12 de janeiro</span>
+      <h3>A capital que ela transformou</h3>
+      <ul>
+        <li><strong>Schönbrunn</strong> — o palácio de verão amarelo na forma que ela lhe deu: salas de baile, jardins e a Gloriette. Foi aqui que o menino Mozart tocou para ela, em 1762.</li>
+        <li><strong>Hofburg</strong> — a residência de inverno onde ela nasceu, governou e morreu; hoje abriga também o Museu Sisi.</li>
+        <li><strong>Cripta dos Capuchinhos (Kapuzinergruft)</strong> — o túmulo dos Habsburgo: o sarcófago de Maria Teresa, ao lado do marido Francisco Estêvão, é o mais grandioso de todos, com o casal esculpido acordando para a eternidade. A Sissi e Francisco José também estão lá.</li>
+        <li><strong>Maria-Theresien-Platz</strong> — a praça com o nome dela, entre os museus gêmeos de História da Arte e de História Natural: no meio, a estátua enorme dela no trono, cercada de generais e conselheiros.</li>
+      </ul>
+      <figure class="photo"><img src="img/maria-teresa-praca-viena.jpg" alt="Monumento a Maria Teresa na praça que leva seu nome, em Viena, com o museu ao fundo" loading="lazy"><figcaption>O monumento a Maria Teresa na Maria-Theresien-Platz, entre os dois museus gêmeos de Viena. Foto: Hubertl, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <figure class="photo"><img src="img/maria-teresa-cripta-capuchinhos.jpg" alt="O grande sarcófago esculpido de Maria Teresa e Francisco Estêvão na Cripta dos Capuchinhos, em Viena" loading="lazy"><figcaption>O sarcófago de Maria Teresa e Francisco Estêvão na Cripta dos Capuchinhos — o mais grandioso do túmulo dos Habsburgo. Foto: Dguendel, CC BY 4.0 (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="viena.html">Pontos importantes de Viena →</a>
+    </div>
+    <div class="card green">
+      <span class="place-tag">Bratislava · 8 a 9 de janeiro</span>
+      <h3>A cidade que a coroou e a salvou</h3>
+      <ul>
+        <li><strong>Castelo de Bratislava</strong> — o castelo branco de quatro torres sobre o Danúbio, reconstruído como residência real no tempo de Maria Teresa (a filha dela, Maria Cristina, morou lá). Um incêndio o destruiu em 1811; o que se vê hoje é a reconstrução do século XX.</li>
+        <li><strong>Catedral de São Martinho</strong> — onde ela foi coroada rainha da Hungria em 1741. Reparem na <strong>réplica dourada da coroa húngara</strong> no alto da torre, no lugar da cruz: sinal de que ali coroavam reis.</li>
+        <li><strong>Porta de São Miguel</strong> — a única porta preservada das muralhas medievais, com a torre verde do arcanjo Miguel. Sobre o arco, há uma <strong>placa em homenagem a Maria Teresa</strong>: a lembrança da cidade que a acolheu quando o império quase desmoronou. Sob o arco fica também a placa do “quilômetro zero” da Eslováquia.</li>
+      </ul>
+      <figure class="photo"><img src="img/bratislava-castelo.jpg" alt="O castelo branco de quatro torres de Bratislava sobre o rio Danúbio" loading="lazy"><figcaption>O castelo de Bratislava, com suas quatro torres, vigiando o Danúbio. Foto: Ingo Mehling, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <figure class="photo portrait"><img src="img/bratislava-porta-de-sao-miguel.jpg" alt="Arco da Porta de São Miguel, em Bratislava, com placa de Maria Teresa" loading="lazy"><figcaption>Passando pela Porta de São Miguel: reparem na placa de Maria Teresa sobre o arco. Foto: Radler59, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="bratislava.html">Pontos importantes de Bratislava →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="destaque">
+    <h2 id="destaque">Para continuar a história</h2>
+    <div class="card green">
+      <span class="place-tag">Destaque · Página escondida</span>
+      <h3>A Sissi, a imperatriz que herdou o mundo dela</h3>
+      <p>Um século depois, Viena ganharia outra imperatriz lendária: a <strong>Sissi</strong>, casada com <strong>Francisco José</strong>, trisneto de Maria Teresa. Ela viveu no Hofburg e em Schönbrunn — os palácios da trisavó do marido — e está enterrada na mesma Cripta dos Capuchinhos. A história dela também tem página escondida, com audiobook.</p>
+      <a class="link-btn" href="sissi.html">Conhecer a história da Sissi →</a>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Destaque · Página escondida</span>
+      <h3>Como todas essas histórias se ligam</h3>
+      <p>Maria Teresa, Mozart, Beethoven, a Sissi, Goya, Gaudí… A viagem é cheia de personagens que se cruzam entre as cidades. A página das ligações mostra quem conheceu quem — e onde.</p>
+      <a class="link-btn" href="ligacoes.html">Ver as ligações da viagem →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz da Maria Teresa</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Respondam às 21 perguntas sobre a imperatriz que salvou o império — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="bratislava.html">← Voltar para Bratislava</a> · <a href="viena.html">Viena →</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+var questions = [
+    { q:"Em que ano nasceu Maria Teresa, no Hofburg, em Viena?", options:["1683","1717","1755","1780"], answer:1, note:"13 de maio de 1717. Ela governaria por 40 anos, de 1740 a 1780." },
+    { q:"Quem eram os Habsburgo?", options:["Uma família de banqueiros de Veneza","A família que governava um mosaico de terras a partir de Viena","Os reis da Prússia","Uma ordem de cavaleiros medievais"], answer:1, note:"Áustria, Hungria, Boêmia, pedaços da Itália e dos Bálcãs — juntados por casamento e herança." },
+    { q:"Como se chamava o documento que garantia a herança de Maria Teresa?", options:["Sanção Pragmática","Carta Magna","Tratado de Utrecht","Bula de Ouro"], answer:0, note:"A Sanção Pragmática, de 1713. No papel, toda a Europa tinha assinado…" },
+    { q:"O que aconteceu quando o pai dela, Carlos VI, morreu em 1740?", options:["Ela foi coroada sem oposição","Os vizinhos rasgaram a promessa e invadiram suas terras","O império foi dividido pacificamente","Ela abdicou em favor do marido"], answer:1, note:"Começou a Guerra da Sucessão Austríaca — ela tinha 23 anos e estava grávida." },
+    { q:"Qual província rica a Prússia de Frederico, o Grande, tomou dela?", options:["A Boêmia","A Hungria","A Silésia","O Tirol"], answer:2, note:"A Silésia. Maria Teresa nunca aceitou a perda e tentou recuperá-la por décadas." },
+    { q:"Em que cidade Maria Teresa foi coroada rainha da Hungria, em 1741?", options:["Budapeste","Pozsony, a Bratislava de hoje","Viena","Praga"], answer:1, note:"Pozsony em húngaro, Pressburg em alemão — a Bratislava de hoje, então capital da Hungria." },
+    { q:"Em qual igreja de Bratislava aconteceu a coroação?", options:["Igreja Azul","Catedral de São Martinho","Igreja dos Franciscanos","Igreja de Santa Isabel"], answer:1, note:"A Catedral de São Martinho, aos pés do castelo — palco de 19 coroações húngaras." },
+    { q:"O que os nobres húngaros teriam gritado ao prometer ajuda a ela?", options:["“Viva a imperatriz!”","“Vitam et sanguinem!” — nossa vida e nosso sangue","“Deus salve a Hungria!”","“Abaixo a Prússia!”"], answer:1, note:"Conta a tradição que ela apareceu de luto, com o bebê José nos braços. A cena foi enfeitada, mas o apoio foi real." },
+    { q:"Quem era o marido de Maria Teresa, coroado imperador em 1745?", options:["José II","Francisco Estêvão de Lorena","Carlos VI","Francisco José"], answer:1, note:"Francisco Estêvão era o imperador no título — mas quem mandava de verdade era ela." },
+    { q:"Qual destas reformas foi obra de Maria Teresa?", options:["Ensino primário obrigatório, em 1774","Voto feminino","Abolição da monarquia","Reforma agrária completa"], answer:0, note:"Ensino obrigatório em 1774 — revolucionário para a época. Ela também taxou nobres e Igreja." },
+    { q:"Como ela deu o exemplo na campanha contra a varíola?", options:["Fechou as fronteiras do império","Mandou vacinar os próprios filhos","Proibiu festas na corte","Construiu um hospital em cada cidade"], answer:1, note:"Vacinou os filhos publicamente para convencer a população desconfiada." },
+    { q:"Quantos filhos Maria Teresa teve?", options:["5","10","16","21"], answer:2, note:"16 filhos em 19 anos — e os casamentos deles viraram peças de xadrez na Europa." },
+    { q:"Qual filha de Maria Teresa virou rainha da França e acabou na guilhotina?", options:["Maria Cristina","Maria Carolina","Maria Antonieta","Maria Amália"], answer:2, note:"Maria Antonieta, casada aos 14 anos com o futuro Luís XVI. A mãe tentou orientá-la por cartas, sem sucesso." },
+    { q:"Quem foi o filho mais velho e sucessor de Maria Teresa?", options:["Leopoldo II","José II","Fernando III","Maximiliano"], answer:1, note:"José II, co-governante desde 1765 — discutia com a mãe por carta, morando no mesmo palácio." },
+    { q:"Qual palácio de verão ganhou o amarelo imperial pelas mãos de Maria Teresa?", options:["Belvedere","Schönbrunn","Hofburg","Mirabell"], answer:1, note:"Schönbrunn, com jardins imensos e a Gloriette no alto da colina." },
+    { q:"Que menino prodígio tocou para Maria Teresa em Schönbrunn, em 1762?", options:["Beethoven","Haydn","Mozart, aos 6 anos","Schubert"], answer:2, note:"O pequeno Mozart — reza a lenda que pulou no colo da imperatriz e lhe deu um beijo." },
+    { q:"Maria Teresa é trisavó de qual imperador, marido da Sissi?", options:["Francisco José","Rodolfo","Carlos I","Fernando I"], answer:0, note:"Francisco José. Os palácios da Sissi foram, um século antes, a casa da trisavó do marido dela." },
+    { q:"Onde fica o túmulo de Maria Teresa, em Viena?", options:["Catedral de Santo Estêvão","Cripta dos Capuchinhos","Cemitério Central","Igreja dos Agostinianos"], answer:1, note:"Na Kapuzinergruft, o túmulo dos Habsburgo — o sarcófago dela é o mais grandioso de todos." },
+    { q:"O que há no alto da torre da Catedral de São Martinho, em Bratislava, no lugar da cruz?", options:["Uma águia de bronze","Uma réplica dourada da coroa húngara","Um galo dourado","A estátua de São Martinho"], answer:1, note:"A coroa húngara dourada sobre uma almofada — sinal de que ali coroavam reis." },
+    { q:"Na Porta de São Miguel, em Bratislava, o que lembra a passagem de Maria Teresa?", options:["Uma estátua dela a cavalo","Uma placa em sua homenagem sobre o arco","O brasão dela no portão","Uma fonte com seu nome"], answer:1, note:"A placa sobre o arco da única porta medieval preservada da cidade." },
+    { q:"Por quantos anos Maria Teresa governou, até morrer em 1780?", options:["20 anos","30 anos","40 anos","55 anos"], answer:2, note:"40 anos, de 1740 a 1780 — deixou um império mais forte e a Viena da música pronta para Mozart e Beethoven." }
+  ];
+
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita a Bratislava e Viena. 👑';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Maria Teresa aprovaria — Bratislava e Viena vão ganhar outra camada agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam a história da Maria Teresa e tentem outra vez.';
+    } else {
+      msg = 'Maria Teresa governou por 40 anos — a história é longa! Releiam com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+
+</script>
+</body>
+</html>
