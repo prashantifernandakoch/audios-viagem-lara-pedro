@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablo Picasso — Página escondida da viagem</title>
+<meta name="description" content="A história de Pablo Picasso: de Málaga aos Quatre Gats de Barcelona, período azul e rosa, o cubismo com Braque, o Guernica e o bombardeio de 1937, as Meninas depois de Velázquez, a ligação com Goya e o exílio na França, com áudio e quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0e4f4a;
+    --teal:#14655e;
+    --green:#2e7d6b;
+    --blue:#2f6f8f;
+    --blue-soft:#dcebf2;
+    --green-soft:#dcefe6;
+    --beige:#f6f1e6;
+    --beige-card:#fffdf7;
+    --ink:#20302e;
+    --muted:#5a6b68;
+    --radius:20px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend',system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,var(--teal-dark),var(--teal) 70%,var(--blue));
+    color:#fff;
+    padding:44px 20px 36px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    margin-bottom:var(--gap);
+  }
+  header .eyebrow{
+    font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#bfe3d8;margin-bottom:10px;
+  }
+  header h1{font-size:2.1rem;font-weight:700;line-height:1.2}
+  header .subtitle{margin-top:10px;font-size:1.05rem;color:#e6f2ee}
+  section{margin-bottom:var(--gap)}
+  .card{
+    background:var(--beige-card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    margin-bottom:var(--gap);
+    box-shadow:0 2px 10px rgba(14,79,74,.08);
+  }
+  .card:last-child{margin-bottom:0}
+  .card.dark{background:var(--teal);color:#f2f8f5}
+  .card.blue{background:var(--blue-soft)}
+  .card.green{background:var(--green-soft)}
+  h2{
+    font-size:1.45rem;font-weight:700;color:var(--teal-dark);
+    margin:8px 4px 16px;line-height:1.3;
+  }
+  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .card.dark h3{color:#fff}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 4px 20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+  .place-tag{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .dark .place-tag{background:rgba(255,255,255,.18);color:#dff2ea}
+  .blue .place-tag{background:var(--blue);color:#fff}
+  .green .place-tag{background:var(--green);color:#fff}
+  .timeline{list-style:none;margin:6px 0 0}
+  .timeline li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25);
+  }
+  .timeline li:last-child{border-bottom:none;padding-bottom:0}
+  .timeline .year{
+    flex:0 0 62px;font-weight:700;font-size:1.05rem;color:#ffe9b8;line-height:1.4;
+  }
+  .timeline .what{flex:1}
+  .chapter{margin-bottom:var(--gap)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  audio{width:100%;height:52px;display:block}
+  .quiz-progress{
+    font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .quiz-bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .quiz-bar > div{height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+  .quiz-question{font-size:1.2rem;font-weight:600;line-height:1.45;margin-bottom:18px}
+  .quiz-options{display:flex;flex-direction:column;gap:12px}
+  .quiz-option{
+    font-family:inherit;font-size:1.02rem;text-align:left;cursor:pointer;
+    background:#fff;color:var(--ink);
+    border:2px solid var(--blue-soft);border-radius:16px;
+    padding:16px 18px;min-height:56px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .quiz-option:active{transform:scale(.99)}
+  .quiz-option:disabled{cursor:default;opacity:1}
+  .quiz-option.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  .quiz-option.wrong{background:#fbe3e0;border-color:#c65b4e}
+  .quiz-feedback{
+    display:none;margin-top:18px;padding:16px 18px;border-radius:16px;
+    background:var(--beige);font-size:1rem;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback .verdict{font-weight:700;margin-bottom:6px}
+  .quiz-feedback .verdict.ok{color:var(--green)}
+  .quiz-feedback .verdict.no{color:#b04a3e}
+  .btn{
+    display:none;font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:999px;
+    padding:16px 28px;min-height:56px;width:100%;margin-top:18px;
+  }
+  .btn.show{display:block}
+  .btn:active{background:var(--teal-dark)}
+  .quiz-result{display:none;text-align:center;padding:8px 0 4px}
+  .quiz-result.show{display:block}
+  .quiz-result .score{font-size:2rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .quiz-result p{margin-bottom:6px}
+  figure.photo{margin:0 0 18px}
+  figure.photo img{width:100%;height:auto;display:block;border-radius:14px}
+  figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+  figure.photo.portrait img{max-width:420px;margin:0 auto}
+  footer{
+    text-align:center;color:var(--muted);font-size:.92rem;
+    padding:8px 16px 0;line-height:1.6;
+  }
+  @media (min-width:640px){
+    header h1{font-size:2.6rem}
+    .card{padding:28px 30px}
+  }
+
+  .card a{color:inherit;font-weight:600}
+  .link-btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--teal);color:#fff!important;border-radius:999px;padding:16px 28px;min-height:56px;margin-top:16px}
+  footer a{color:var(--teal);font-weight:600;text-decoration:none}
+
+  /* Áudio em destaque no topo da página */
+  section.audio-top{margin-bottom:var(--gap)}
+  section.audio-top h2{font-size:1.6rem;margin-top:0}
+  section.audio-top .card{border:3px solid var(--teal);box-shadow:0 6px 20px rgba(14,79,74,.18)}
+  section.audio-top audio{height:56px}
+
+  /* contraste: texto pequeno/legendas em cartões escuros */
+  .card.dark figure.photo figcaption,.card.dark figcaption,.card.dark .caption,.card.dark small,.card.dark .meta,.card.dark .chapter .meta{color:#eef7f2;font-size:.92rem;font-weight:500}
+  .card.dark a:not(.link-btn):not(.cross-btn){color:#ffffff;text-decoration:underline}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Página escondida da viagem</div>
+  <h1>Pablo Picasso</h1>
+  <p class="subtitle">O adolescente dos Quatre Gats de Barcelona que reinventou a pintura — e fez o Guernica esperar a democracia para voltar a Madrid</p>
+</header>
+
+<div class="wrap">
+
+  <section class="audio-top" aria-labelledby="ouca-picasso">
+    <h2 id="ouca-picasso">🎧 Ouça a história de Picasso</h2>
+    <div class="card chapter blue">
+      <h3>De Málaga a Barcelona, do cubismo ao Guernica</h3>
+      <p class="meta">A história completa, para ouvir com calma no caminho · ~6 min</p>
+      <audio controls preload="none" src="https://prashantifernandakoch.github.io/audios-viagem-lara-pedro/picasso-historia.mp3"></audio>
+      <p class="meta" style="margin-top:12px">🎵 A música de fundo é <em>Granada</em> (Serenata), a peça que abre a <em>Suíte Espanhola</em> Op. 47 (1886), de <strong>Isaac Albéniz</strong> — nacionalismo espanhol: uma Andaluzia sonhada ao piano, a terra onde Picasso nasceu. Gravação de Chris Breemer (piano), CC0, via IMSLP.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Para começar</h2>
+    <div class="card">
+      <p><strong>Pablo Picasso</strong> é o fio que liga duas paradas da viagem: ele <strong>virou artista em Barcelona</strong> e o quadro mais famoso dele, o <strong><em>Guernica</em></strong>, mora em <strong>Madrid</strong>. Em <strong>91 anos de vida</strong>, reinventou a pintura várias vezes — período azul, período rosa, cubismo — e deixou dezenas de milhares de obras.</p>
+      <p>Nesta página está a história dele inteira: o menino de Málaga, o adolescente do café Els Quatre Gats, a invenção do cubismo com Braque, o bombardeio que gerou o <em>Guernica</em>, o exílio na França durante a ditadura de Franco e a conversa dele com Velázquez e Goya.</p>
+      <a class="link-btn" href="barcelona.html">Ver a página de Barcelona →</a>
+      <a class="link-btn" href="madrid.html">Ver a página de Madrid →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="malaga-barcelona">
+    <h2 id="malaga-barcelona">De Málaga a Barcelona</h2>
+    <div class="card">
+      <figure class="photo portrait"><img src="img/picasso-retrato-1908.jpg" alt="Fotografia de Pablo Picasso jovem, de casaco grosso, em 1908" loading="lazy"><figcaption>Picasso em 1908, já em Paris, um ano depois de <em>As Senhoritas de Avignon</em>. Fotografia anônima, domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Pablo Ruiz Picasso nasceu em <strong>25 de outubro de 1881</strong>, em <strong>Málaga</strong>, na Andaluzia, numa casa da <strong>praça de la Merced</strong>. O pai, <strong>José Ruiz Blasco</strong>, era professor de desenho — e o menino desenhava antes mesmo de falar direito. Conta-se que a primeira palavra dele foi «piz», de <em>lápiz</em>, lápis em espanhol. ✏️</p>
+      <p>Em <strong>1895</strong>, a família se mudou para <strong>Barcelona</strong>, e o adolescente Picasso entrou para a escola de Belas-Artes, a <strong>Llotja</strong>, onde desenhava como um mestre clássico. É essa base perfeita que torna o resto da história tão impressionante: ele sabia todas as regras antes de quebrá-las.</p>
+      <figure class="photo"><img src="img/picasso-casa-natal-malaga.jpg" alt="Edifício da casa natal de Picasso na praça de la Merced, em Málaga" loading="lazy"><figcaption>A casa natal de Picasso, na praça de la Merced, em Málaga. Foto: Palickap, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="quatre-gats">
+    <h2 id="quatre-gats">Els Quatre Gats: o café que o lançou</h2>
+    <div class="card green">
+      <p>A partir de <strong>1899</strong>, Picasso passou a frequentar o café <strong>Els Quatre Gats</strong> («Os Quatro Gatos», em catalão), no térreo da <strong>Casa Martí</strong>, um prédio modernista de Puig i Cadafalch na rua Montsió. Era o ponto de encontro dos artistas do <em>modernisme</em> catalão — a mesma Barcelona de Gaudí —, com exposições, concertos e teatro de sombras.</p>
+      <p>Em <strong>fevereiro de 1900</strong>, com <strong>18 anos</strong>, Picasso fez ali a sua <strong>primeira exposição individual</strong>: uma parede de retratos dos frequentadores do café, presos sem moldura. Também desenhou o cartaz e o cardápio da casa. O café fechou em 1903, mas o prédio continua lá — e hoje funciona um restaurante com o mesmo nome e a mesma decoração.</p>
+      <figure class="photo portrait"><img src="img/picasso-casa-marti-quatre-gats.jpg" alt="Fachada da Casa Martí, em Barcelona, com a escultura de São José e a janela trabalhada" loading="lazy"><figcaption>A Casa Martí, na rua Montsió nº 3: no térreo ficava o Els Quatre Gats. Foto: Jose Luis Filpo Cabana, CC BY 3.0 (Wikimedia Commons).</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="cubismo">
+    <h2 id="cubismo">Azul, rosa e a invenção do cubismo</h2>
+    <div class="card blue">
+      <p>Depois veio <strong>Paris</strong> — e, no começo, anos de pobreza. No <strong>período azul (1901–1904)</strong>, Picasso pintava mendigos, cegos e prisioneiros, tudo em tons de azul e verde. No <strong>período rosa (1904–1906)</strong>, a paleta esquentou e entraram os artistas de circo.</p>
+      <p>Em <strong>1907</strong>, ele pintou <strong><em>As Senhoritas de Avignon</em></strong>, um quadro tão estranho para a época que até os amigos acharam que ele tinha enlouquecido. Dali nasceu, junto com o francês <strong>Georges Braque</strong>, o <strong>cubismo</strong>: em vez de mostrar um objeto de um ângulo só, os dois quebravam as formas em pedaços geométricos e mostravam <strong>vários lados ao mesmo tempo</strong>, como se a gente pudesse andar em volta da coisa pintada. Braque dizia que os dois trabalhavam <strong>amarrados na mesma corda</strong>, como alpinistas.</p>
+      <figure class="photo portrait"><img src="img/picasso-juan-gris-1912.jpg" alt="Retrato cubista de Pablo Picasso pintado por Juan Gris em 1912, em planos geométricos" loading="lazy"><figcaption><em>Retrato de Pablo Picasso</em> (1912), de Juan Gris: o próprio Picasso virando cubismo, com a paleta na mão. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <p>Picasso nunca parou de mudar: clássico, surrealista, escultor, ceramista. Ele gostava de dizer que levou <strong>quatro anos para pintar como Rafael</strong> e <strong>uma vida inteira para pintar como uma criança</strong> — liberdade conquistada depois de dominar todas as regras.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="guernica">
+    <h2 id="guernica">Guernica: o quadro que esperou a democracia</h2>
+    <div class="card dark">
+      <p>Em <strong>1936</strong> começou a <strong>Guerra Civil Espanhola</strong>. Em <strong>26 de abril de 1937</strong>, aviões da <strong>Legião Condor</strong> — a aviação da Alemanha nazista que apoiava o general <strong>Franco</strong> — bombardearam a cidadezinha basca de <strong>Gernika</strong>, em dia de feira, matando centenas de civis.</p>
+      <p>Picasso vivia em Paris e tinha sido encomendado pelo governo da <strong>República espanhola</strong> para pintar um grande painel para o pavilhão da Espanha na <strong>Exposição Internacional de Paris</strong>. Ao ver as fotos do bombardeio nos jornais, mudou tudo: em pouco mais de um mês (1º de maio a 4 de junho de 1937), pintou o <strong><em>Guernica</em></strong> — uma tela de <strong>3,49 × 7,76 metros</strong>, só em <strong>preto, branco e cinza</strong>, como uma fotografia de jornal.</p>
+      <p>Não há aviões no quadro: há uma <strong>mãe gritando com o filho morto no colo</strong>, um <strong>cavalo ferido</strong>, um <strong>touro</strong>, uma lâmpada como um olho. É a guerra vista por quem sofre — e virou o símbolo antibélico mais famoso do século XX.</p>
+      <figure class="photo portrait"><img src="img/picasso-gernika.jpg" alt="Casa de Juntas de Gernika, no País Basco" loading="lazy"><figcaption>A Casa de Juntas de Gernika, a cidadezinha basca bombardeada em 26 de abril de 1937. Foto: Gontzal86, CC BY-SA 3.0 es (Wikimedia Commons).</figcaption></figure>
+      <p>Franco venceu a guerra, e Picasso, contra a ditadura, <strong>nunca mais voltou a morar na Espanha</strong>: viveu o resto da vida em exílio na França. O <em>Guernica</em> ficou guardado no <strong>Museu de Arte Moderna de Nova York</strong>, porque Picasso só permitia que ele fosse para a Espanha quando o país voltasse a ser uma <strong>democracia</strong>.</p>
+      <p>Picasso morreu em <strong>8 de abril de 1973</strong>, aos <strong>91 anos</strong>, no sul da França, sem ver esse dia. Franco morreu em 1975, a democracia voltou — e em <strong>1981</strong> o <em>Guernica</em> finalmente chegou a Madrid. Desde <strong>1992</strong>, ele está no <strong>Museu Reina Sofía</strong>.</p>
+    </div>
+    <div class="card dark">
+      <h3>Picasso em oito datas</h3>
+      <ul class="timeline">
+        <li><span class="year">1881</span><span class="what">Nasce em 25 de outubro, em Málaga, na praça de la Merced.</span></li>
+        <li><span class="year">1895</span><span class="what">A família se muda para Barcelona; ele entra para a Llotja.</span></li>
+        <li><span class="year">1900</span><span class="what">Primeira exposição individual, aos 18 anos, no café Els Quatre Gats.</span></li>
+        <li><span class="year">1907</span><span class="what">As Senhoritas de Avignon; nasce o cubismo, com Georges Braque.</span></li>
+        <li><span class="year">1937</span><span class="what">Bombardeio de Gernika (26 de abril) e a pintura do Guernica, em Paris.</span></li>
+        <li><span class="year">1957</span><span class="what">A série de 58 variações de Las Meninas, de Velázquez.</span></li>
+        <li><span class="year">1973</span><span class="what">Morre em 8 de abril, aos 91 anos, no sul da França.</span></li>
+        <li><span class="year">1981</span><span class="what">O Guernica chega a Madrid; desde 1992, está no Reina Sofía.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="meninas-goya">
+    <h2 id="meninas-goya">A conversa com Velázquez e Goya</h2>
+    <div class="card green">
+      <p>Picasso também conversava com os mestres espanhóis de outros séculos. Em <strong>1957</strong>, já com 75 anos, pintou uma série inteira de variações de <strong><em>Las Meninas</em></strong>, o quadro de <strong>Velázquez</strong> que vocês vão ver no <strong>Museu do Prado</strong>: foram <strong>58 obras</strong> refazendo a cena da infanta Margarita do jeito dele. A série foi doada ao <strong>Museu Picasso de Barcelona</strong> — ou seja, vocês podem ver o original em Madrid e as releituras em Barcelona.</p>
+      <figure class="photo portrait"><img src="img/madrid-meninas.jpg" alt="Las Meninas, de Velázquez, com a infanta Margarita no centro" loading="lazy"><figcaption><em>Las Meninas</em> (1656), de Diego Velázquez — o quadro que Picasso refez 58 vezes em 1957. Domínio público (Wikimedia Commons).</figcaption></figure>
+    </div>
+    <div class="card blue">
+      <p>E há outra ligação, mais sombria: <strong>Goya</strong>, um século antes, também tinha pintado a <strong>guerra e a invasão da Espanha</strong> — no <em>Três de Maio de 1808</em>, com o homem de camisa branca diante do pelotão francês, e nos <em>Desastres da Guerra</em>. Goya e Picasso, os dois, olharam para a violência e <strong>se recusaram a enfeitá-la</strong>. Não por acaso, o próprio Reina Sofía aponta Goya entre as influências do <em>Guernica</em>.</p>
+      <figure class="photo"><img src="img/goya-3-maio.jpg" alt="O Três de Maio de 1808, de Goya: homem de camisa branca diante do pelotão de fuzilamento francês" loading="lazy"><figcaption><em>O Três de Maio de 1808</em> (1814), de Goya: a guerra pintada sem enfeite, um século antes do <em>Guernica</em>. Domínio público (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="goya.html">Conhecer a história do Goya →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que-ver">
+    <h2 id="o-que-ver">O que ver de Picasso na viagem</h2>
+    <div class="card green">
+      <span class="place-tag">Barcelona</span>
+      <h3>A cidade onde ele virou artista</h3>
+      <ul>
+        <li><strong>Museu Picasso, rua Montcada nº 15–23</strong> — nos palácios medievais do bairro gótico, a coleção mostra o percurso inteiro: os desenhos perfeitos do adolescente, os anos dos Quatre Gats, o período azul e a série das <em>Meninas</em> de 1957. <strong>Aberto de terça a domingo, das 10h às 19h; fechado às segundas-feiras.</strong></li>
+        <li><strong>Els Quatre Gats, rua Montsió nº 3</strong> — a Casa Martí onde ficava o café da primeira exposição dele; hoje é restaurante com o mesmo nome. Vale passar na frente e espiar a fachada.</li>
+      </ul>
+      <figure class="photo"><img src="img/picasso-museu-barcelona-pati.jpg" alt="Pátio de pedra com arcos do Museu Picasso de Barcelona" loading="lazy"><figcaption>O pátio de um dos palácios medievais do Museu Picasso, na rua Montcada. Foto: Enric, CC BY-SA 4.0 (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="barcelona.html">Pontos importantes de Barcelona →</a>
+    </div>
+    <div class="card blue">
+      <span class="place-tag">Madrid</span>
+      <h3>A cidade do Guernica</h3>
+      <ul>
+        <li><strong>Museu Reina Sofía, sala 205.10</strong> — no segundo andar do edifício Sabatini, o <em>Guernica</em> ocupa a sala dele, cercado pelos estudos e esboços que Picasso fez para o quadro. É o encontro mais forte da viagem com a história do século XX.</li>
+        <li><strong>Museu do Prado</strong> — <em>Las Meninas</em>, de Velázquez, o original que Picasso refez 58 vezes; e os Goyas, o outro pintor espanhol da guerra.</li>
+      </ul>
+      <figure class="photo"><img src="img/picasso-reina-sofia.jpg" alt="Fachada do edifício Sabatini do Museu Reina Sofía, em Madrid" loading="lazy"><figcaption>O edifício Sabatini do Museu Reina Sofía: o <em>Guernica</em> fica na sala 205.10, no segundo andar. Foto: Luis García (Zaqarbal), CC BY-SA 3.0 es (Wikimedia Commons).</figcaption></figure>
+      <a class="link-btn" href="madrid.html">Pontos importantes de Madrid →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="destaque">
+    <h2 id="destaque">Para continuar a história</h2>
+    <div class="card green">
+      <span class="place-tag">Destaque · Página escondida</span>
+      <h3>Como essas histórias se ligam</h3>
+      <p>Picasso conversa com Goya e Velázquez em Madrid, com Gaudí na Barcelona modernista — e todas as histórias da viagem se cruzam de algum jeito. A página das ligações mostra esses fios.</p>
+      <a class="link-btn" href="ligacoes.html">Ver como as histórias se ligam →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="quiz">
+    <h2 id="quiz">Quiz do Picasso</h2>
+    <div class="card" id="quiz-card">
+      <p style="margin-bottom:18px">Respondam às 21 perguntas sobre o pintor que reinventou a arte — e comparem o score no final. Boa sorte!</p>
+      <div id="quiz-play">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-bar"><div id="quiz-bar-fill" style="width:0%"></div></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn" id="quiz-next" type="button">Próxima pergunta</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score" id="quiz-score"></div>
+        <p id="quiz-message"></p>
+        <button class="btn show" id="quiz-again" type="button">Jogar de novo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Página escondida da viagem — para ouvir no trem e no ônibus.</p>
+    <p style="margin-top:10px"><a href="barcelona.html">← Voltar para Barcelona</a> · <a href="madrid.html">Madrid →</a></p>
+    <p style="margin-top:10px"><a href="https://laraepedroeuropa2027.my.canva.site/">← Voltar para o site da viagem</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+
+var questions = [
+    { q:"Em que cidade nasceu Pablo Picasso, em 1881?", options:["Barcelona", "Madrid", "Málaga", "Paris"], answer:2, note:"Málaga, na Andaluzia, numa casa da praça de la Merced — em 25 de outubro de 1881." },
+    { q:"Qual era o ofício do pai de Picasso, José Ruiz Blasco?", options:["Professor de desenho", "Toureiro", "Comerciante de vinhos", "Arquiteto"], answer:0, note:"Professor de desenho — o menino desenhava antes mesmo de falar direito." },
+    { q:"Para qual cidade a família Picasso se mudou em 1895, onde ele virou artista?", options:["Madrid", "Barcelona", "Valência", "Sevilha"], answer:1, note:"Barcelona: escola de Belas-Artes (a Llotja) e o café Els Quatre Gats." },
+    { q:"Como se chamava o café dos artistas modernistas que o jovem Picasso frequentava em Barcelona?", options:["Els Quatre Gats", "Café Gijón", "Els Quatre Barres", "La Rambla"], answer:0, note:"Els Quatre Gats, os Quatro Gatos, na Casa Martí, rua Montsió nº 3." },
+    { q:"Com quantos anos Picasso fez sua primeira exposição individual, nos Quatre Gats?", options:["14 anos", "18 anos", "25 anos", "30 anos"], answer:1, note:"18 anos, em fevereiro de 1900: uma parede de retratos dos frequentadores do café." },
+    { q:"Como se chama o período de Picasso pintado em tons de azul e verde, com mendigos e cegos?", options:["Período rosa", "Período azul", "Cubismo", "Surrealismo"], answer:1, note:"O período azul (1901–1904), dos anos de pobreza em Paris." },
+    { q:"Quem vem logo depois do período azul, mais quente e cheio de artistas de circo?", options:["O período rosa", "O período negro", "O fauvismo", "O dadaísmo"], answer:0, note:"O período rosa (1904–1906), luminoso e cheio de saltimbancos." },
+    { q:"Qual quadro de 1907 chocou até os amigos de Picasso e abriu caminho para o cubismo?", options:["Guernica", "As Senhoritas de Avignon", "Las Meninas", "O Três de Maio"], answer:1, note:"As Senhoritas de Avignon (1907) — os amigos acharam que ele tinha enlouquecido." },
+    { q:"Com quem Picasso criou o cubismo, trabalhando 'amarrados na mesma corda'?", options:["Salvador Dalí", "Joan Miró", "Georges Braque", "Henri Matisse"], answer:2, note:"Georges Braque, o francês — a comparação com alpinistas é dele." },
+    { q:"Qual é a ideia central do cubismo?", options:["Pintar só com cores primárias", "Mostrar vários lados do objeto ao mesmo tempo, em pedaços geométricos", "Copiar fotografias", "Pintar apenas paisagens"], answer:1, note:"Quebrar as formas e mostrar vários ângulos ao mesmo tempo, como andar em volta da coisa pintada." },
+    { q:"O que aconteceu em 26 de abril de 1937, durante a Guerra Civil Espanhola?", options:["Picasso nasceu", "O bombardeio de Gernika pela Legião Condor alemã", "O fim da ditadura de Franco", "A inauguração do Reina Sofía"], answer:1, note:"Aviões da Alemanha nazista, que apoiava Franco, bombardearam a cidadezinha basca em dia de feira." },
+    { q:"Para onde Picasso pintou o Guernica, encomendado pelo governo da República espanhola?", options:["Para o Museu do Prado", "Para a Exposição Internacional de Paris de 1937", "Para a catedral de Barcelona", "Para o palácio de Franco"], answer:1, note:"Para o pavilhão espanhol da Exposição Internacional de Paris — e ele mudou o tema depois do bombardeio." },
+    { q:"Como é o Guernica?", options:["Colorido e pequeno", "Enorme, só em preto, branco e cinza, como foto de jornal", "Uma escultura de bronze", "Um afresco de teto"], answer:1, note:"Quase oito metros de largura, em preto, branco e cinza — sem aviões: mãe com filho morto, cavalo ferido, touro." },
+    { q:"Por que o Guernica ficou décadas no Museu de Arte Moderna de Nova York?", options:["Porque ninguém o queria", "Porque Picasso só permitia a ida à Espanha quando o país fosse uma democracia", "Porque era grande demais para viajar", "Porque Franco o tinha comprado"], answer:1, note:"Picasso fez questão: o quadro só voltaria para uma Espanha livre. Chegou a Madrid em 1981." },
+    { q:"Picasso voltou a morar na Espanha depois da Guerra Civil?", options:["Sim, em Barcelona", "Sim, em Málaga", "Não: viveu o resto da vida na França, contra a ditadura de Franco", "Só nos verões"], answer:2, note:"Exílio na França até morrer, em 1973, aos 91 anos — sem ver a democracia voltar." },
+    { q:"Em que ano o Guernica finalmente chegou a Madrid?", options:["1937", "1973", "1981", "2000"], answer:2, note:"1981, depois da morte de Franco (1975) e da volta da democracia. Desde 1992 está no Reina Sofía." },
+    { q:"Em qual sala do Museu Reina Sofía fica o Guernica?", options:["Sala 205.10", "Sala das Meninas", "Sala Goya", "Porão"], answer:0, note:"Sala 205.10, no segundo andar do edifício Sabatini — é diante dele que vocês vão ficar." },
+    { q:"Qual quadro de Velázquez Picasso refez numa série de 58 obras, em 1957?", options:["O Três de Maio", "Las Meninas", "A Maja Vestida", "As Fiandeiras"], answer:1, note:"Las Meninas — a série foi doada ao Museu Picasso de Barcelona; o original está no Prado." },
+    { q:"Qual pintor espanhol, um século antes, também pintou a guerra e a invasão da Espanha?", options:["Velázquez", "El Greco", "Goya", "Murillo"], answer:2, note:"Goya, no Três de Maio e nos Desastres da Guerra. Os dois se recusaram a enfeitar a violência." },
+    { q:"Onde fica o Museu Picasso de Barcelona, e quando ele fecha?", options:["Na rua Montcada; fecha às segundas-feiras", "Na Rambla; fecha aos domingos", "Em Montjuïc; nunca fecha", "Na Sagrada Família; fecha às terças"], answer:0, note:"Nos palácios medievais da rua Montcada nº 15–23, no bairro gótico; aberto de terça a domingo, fechado às segundas." },
+    { q:"O que Picasso gostava de dizer sobre aprender a pintar?", options:["Que nunca aprendeu nada", "Que levou 4 anos para pintar como Rafael e uma vida inteira para pintar como uma criança", "Que só pintava de olhos fechados", "Que odiava desenhar"], answer:1, note:"Liberdade depois de dominar todas as regras — boa chave para olhar os quadros dele sem medo." }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var elProgress = document.getElementById('quiz-progress');
+  var elBar = document.getElementById('quiz-bar-fill');
+  var elQuestion = document.getElementById('quiz-question');
+  var elOptions = document.getElementById('quiz-options');
+  var elFeedback = document.getElementById('quiz-feedback');
+  var elNext = document.getElementById('quiz-next');
+  var elPlay = document.getElementById('quiz-play');
+  var elResult = document.getElementById('quiz-result');
+  var elScore = document.getElementById('quiz-score');
+  var elMessage = document.getElementById('quiz-message');
+  var elAgain = document.getElementById('quiz-again');
+
+  function renderQuestion(){
+    answered = false;
+    var item = questions[current];
+    elProgress.textContent = 'Pergunta ' + (current + 1) + ' de ' + questions.length;
+    elBar.style.width = (current / questions.length * 100) + '%';
+    elQuestion.textContent = item.q;
+    elFeedback.className = 'quiz-feedback';
+    elFeedback.innerHTML = '';
+    elNext.className = 'btn';
+    elNext.textContent = (current === questions.length - 1) ? 'Ver meu score' : 'Próxima pergunta';
+    elOptions.innerHTML = '';
+    item.options.forEach(function(text, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = text;
+      btn.addEventListener('click', function(){ answer(i, btn); });
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function answer(chosen, btn){
+    if (answered) return;
+    answered = true;
+    var item = questions[current];
+    var buttons = elOptions.querySelectorAll('.quiz-option');
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (i === item.answer) b.classList.add('correct');
+    });
+    var ok = (chosen === item.answer);
+    if (ok) {
+      score++;
+    } else {
+      btn.classList.add('wrong');
+    }
+    elBar.style.width = ((current + 1) / questions.length * 100) + '%';
+    elFeedback.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? 'Acertou! 🎉' : 'Não foi dessa vez.') +
+      '</div><div>' + item.note + '</div>';
+    elFeedback.className = 'quiz-feedback show';
+    elNext.className = 'btn show';
+  }
+
+  function showResult(){
+    elPlay.style.display = 'none';
+    elResult.className = 'quiz-result show';
+    elScore.textContent = 'Você acertou ' + score + ' de ' + questions.length;
+    var msg;
+    if (score === questions.length) {
+      msg = 'Perfeito! Vocês já podem guiar a visita ao Museu Picasso e ao Reina Sofía. 🎨';
+    } else if (score >= 16) {
+      msg = 'Muito bem! Picasso aprovaria — Barcelona e Madrid vão fazer ainda mais sentido agora.';
+    } else if (score >= 11) {
+      msg = 'Bom começo! Releiam a história do Picasso e tentem outra vez.';
+    } else {
+      msg = 'A vida do Picasso foi longa e cheia de fases — 91 anos! Releiam com calma e joguem de novo.';
+    }
+    elMessage.textContent = msg;
+  }
+
+  elNext.addEventListener('click', function(){
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  elAgain.addEventListener('click', function(){
+    current = 0;
+    score = 0;
+    elResult.className = 'quiz-result';
+    elPlay.style.display = '';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
